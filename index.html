@@ -1,0 +1,3669 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<meta name="description" content="FoodAI — Pan-Arab Food & Nutrition Database">
+<title>FoodAI — Pan-Arab Food Database</title>
+
+<style>
+:root{
+  --purple:#6d28d9;
+  --purple2:#9333ea;
+  --pink:#ec4899;
+  --blue:#2563eb;
+  --green:#059669;
+  --orange:#f97316;
+  --red:#dc2626;
+  --bg:#f7f7fb;
+  --card:#ffffff;
+  --text:#171421;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --shadow:0 12px 35px rgba(30,20,60,.08);
+  --radius:20px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:
+    radial-gradient(circle at top left,rgba(147,51,234,.08),transparent 30%),
+    radial-gradient(circle at top right,rgba(236,72,153,.07),transparent 25%),
+    var(--bg);
+  color:var(--text);
+}
+
+button,input,select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+header{
+  background:linear-gradient(135deg,#5b21b6,#7c3aed,#c026d3);
+  color:white;
+  padding:28px 20px 36px;
+  position:relative;
+  overflow:hidden;
+}
+
+header:before{
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  background:rgba(255,255,255,.08);
+  border-radius:50%;
+  top:-180px;
+  right:-80px;
+}
+
+.header-inner{
+  max-width:1250px;
+  margin:auto;
+  position:relative;
+  z-index:2;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:35px;
+}
+
+.logo{
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.logo span{
+  opacity:.8;
+}
+
+.lang-btn{
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);
+  color:white;
+  padding:9px 15px;
+  border-radius:999px;
+  font-weight:700;
+}
+
+.hero{
+  max-width:850px;
+}
+
+.hero h1{
+  font-size:clamp(32px,6vw,58px);
+  line-height:1.02;
+  margin:0 0 15px;
+  letter-spacing:-2px;
+}
+
+.hero p{
+  font-size:18px;
+  line-height:1.6;
+  margin:0;
+  max-width:750px;
+  opacity:.92;
+}
+
+.container{
+  width:min(1250px,calc(100% - 30px));
+  margin:0 auto;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:-28px;
+  position:relative;
+  z-index:3;
+}
+
+.stat{
+  background:var(--card);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,.7);
+}
+
+.stat-number{
+  font-size:30px;
+  font-weight:900;
+  color:var(--purple);
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:3px;
+}
+
+.controls{
+  background:white;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:20px;
+  margin:25px 0;
+}
+
+.search{
+  position:relative;
+  margin-bottom:15px;
+}
+
+.search input{
+  width:100%;
+  padding:16px 18px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  outline:none;
+  font-size:16px;
+  background:#fafafa;
+}
+
+.search input:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(109,40,217,.1);
+}
+
+.filters{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:12px;
+}
+
+select{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:white;
+  outline:none;
+}
+
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin:30px 0 15px;
+}
+
+.section-title h2{
+  margin:0;
+  font-size:25px;
+}
+
+.result-count{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  padding-bottom:60px;
+}
+
+.card{
+  background:white;
+  border-radius:20px;
+  border:1px solid var(--border);
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(30,20,60,.05);
+  transition:.2s ease;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
+}
+
+.card-top{
+  padding:20px 20px 10px;
+}
+
+.food-emoji{
+  width:54px;
+  height:54px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  background:linear-gradient(135deg,#f3e8ff,#fce7f3);
+  margin-bottom:13px;
+}
+
+.food-name{
+  font-size:20px;
+  font-weight:850;
+  margin-bottom:5px;
+}
+
+.food-ar{
+  color:var(--purple);
+  font-size:16px;
+  font-weight:700;
+  direction:rtl;
+  margin-bottom:10px;
+}
+
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.tag{
+  font-size:11px;
+  padding:5px 8px;
+  border-radius:999px;
+  background:#f3f4f6;
+  color:#4b5563;
+  font-weight:700;
+}
+
+.country-tag{
+  background:#ede9fe;
+  color:#6d28d9;
+}
+
+.verified{
+  background:#d1fae5;
+  color:#047857;
+}
+
+.estimate{
+  background:#fef3c7;
+  color:#92400e;
+}
+
+.pending{
+  background:#dbeafe;
+  color:#1d4ed8;
+}
+
+.card-body{
+  padding:10px 20px 20px;
+}
+
+.calories{
+  font-size:25px;
+  font-weight:900;
+  color:#111827;
+  margin-bottom:12px;
+}
+
+.calories small{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:600;
+}
+
+.macro-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+}
+
+.macro{
+  background:#f9fafb;
+  border-radius:10px;
+  padding:9px;
+  text-align:center;
+}
+
+.macro strong{
+  display:block;
+  font-size:14px;
+}
+
+.macro span{
+  font-size:10px;
+  color:var(--muted);
+}
+
+.card-bottom{
+  padding:14px 20px;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.details-btn{
+  border:0;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:white;
+  border-radius:11px;
+  padding:9px 13px;
+  font-weight:800;
+}
+
+.source{
+  color:var(--muted);
+  font-size:11px;
+  text-align:right;
+}
+
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  background:white;
+  border-radius:20px;
+  padding:60px 20px;
+  color:var(--muted);
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(15,10,25,.65);
+  z-index:100;
+  padding:20px;
+  overflow:auto;
+}
+
+.modal.show{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-card{
+  width:min(850px,100%);
+  background:white;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 25px 80px rgba(0,0,0,.25);
+  max-height:92vh;
+  overflow-y:auto;
+}
+
+.modal-header{
+  padding:25px;
+  background:linear-gradient(135deg,#6d28d9,#9333ea);
+  color:white;
+  position:relative;
+}
+
+.close{
+  position:absolute;
+  right:18px;
+  top:18px;
+  border:0;
+  background:rgba(255,255,255,.18);
+  color:white;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  font-size:20px;
+}
+
+.modal-header h2{
+  margin:0 45px 7px 0;
+  font-size:30px;
+}
+
+.modal-header .arabic{
+  direction:rtl;
+  font-size:19px;
+  font-weight:700;
+}
+
+.modal-content{
+  padding:25px;
+}
+
+.detail-section{
+  margin-bottom:25px;
+}
+
+.detail-section h3{
+  margin:0 0 12px;
+  font-size:18px;
+}
+
+.ingredients{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.ingredient{
+  background:#f3f4f6;
+  padding:8px 11px;
+  border-radius:10px;
+  font-size:13px;
+}
+
+.nutrition-table{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  border:1px solid var(--border);
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.nutrient{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:11px 13px;
+  border-bottom:1px solid var(--border);
+}
+
+.nutrient:nth-child(odd){
+  border-right:1px solid var(--border);
+}
+
+.nutrient-name{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.nutrient-value{
+  font-weight:800;
+  font-size:13px;
+}
+
+.disclaimer{
+  background:#fffbeb;
+  border:1px solid #fde68a;
+  color:#78350f;
+  border-radius:14px;
+  padding:13px;
+  font-size:12px;
+  line-height:1.5;
+}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:30px 20px 45px;
+  font-size:12px;
+}
+
+html[dir="rtl"] .source{
+  text-align:left;
+}
+
+html[dir="rtl"] .close{
+  right:auto;
+  left:18px;
+}
+
+html[dir="rtl"] .modal-header h2{
+  margin-right:0;
+  margin-left:45px;
+}
+
+@media(max-width:950px){
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .filters{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:650px){
+  .container{
+    width:min(100% - 20px,1250px);
+  }
+
+  header{
+    padding:22px 15px 32px;
+  }
+
+  .topbar{
+    margin-bottom:25px;
+  }
+
+  .hero h1{
+    font-size:37px;
+  }
+
+  .hero p{
+    font-size:15px;
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-top:-20px;
+  }
+
+  .stat{
+    padding:15px;
+  }
+
+  .stat-number{
+    font-size:24px;
+  }
+
+  .filters{
+    grid-template-columns:1fr;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .nutrition-table{
+    grid-template-columns:1fr;
+  }
+
+  .nutrient:nth-child(odd){
+    border-right:0;
+  }
+
+  .section-title{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <div class="topbar">
+      <div class="logo">Food<span>AI</span></div>
+
+      <button class="lang-btn" onclick="toggleLanguage()">
+        <span id="langButton">العربية</span>
+      </button>
+    </div>
+
+    <div class="hero">
+      <h1 id="heroTitle">Pan-Arab Food Intelligence</h1>
+      <p id="heroText">
+        Explore traditional foods from all 22 Arab countries with bilingual names,
+        ingredients, serving sizes and nutrition information.
+      </p>
+    </div>
+
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-number" id="countryCount">22</div>
+      <div class="stat-label" id="countryLabel">Arab Countries</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-number" id="foodCount">0</div>
+      <div class="stat-label" id="foodLabel">Foods</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-number" id="verifiedCount">0</div>
+      <div class="stat-label" id="verifiedLabel">Verified / sourced</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-number" id="categoryCount">0</div>
+      <div class="stat-label" id="categoryLabel">Categories</div>
+    </div>
+  </section>
+
+  <section class="controls">
+
+    <div class="search">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search food in English or Arabic..."
+        oninput="renderFoods()"
+      >
+    </div>
+
+    <div class="filters">
+
+      <select id="countryFilter" onchange="renderFoods()">
+        <option value="">All Arab Countries</option>
+      </select>
+
+      <select id="categoryFilter" onchange="renderFoods()">
+        <option value="">All Categories</option>
+      </select>
+
+      <select id="qualityFilter" onchange="renderFoods()">
+        <option value="">All Data Quality</option>
+        <option value="verified">Verified / sourced</option>
+        <option value="estimate">Recipe estimate</option>
+        <option value="pending">AI pending</option>
+      </select>
+
+      <select id="sortFilter" onchange="renderFoods()">
+        <option value="name">Name A–Z</option>
+        <option value="caloriesHigh">Calories high → low</option>
+        <option value="caloriesLow">Calories low → high</option>
+        <option value="country">Country</option>
+      </select>
+
+    </div>
+
+  </section>
+
+  <div class="section-title">
+    <h2 id="sectionTitle">Arab Foods</h2>
+    <div class="result-count" id="resultCount"></div>
+  </div>
+
+  <section class="grid" id="foodGrid"></section>
+
+</main>
+
+<footer>
+  FoodAI Pan-Arab Food Database · Nutrition values should be verified before
+  medical or clinical use.
+</footer>
+
+<div class="modal" id="foodModal" onclick="closeModalOutside(event)">
+  <div class="modal-card">
+
+    <div class="modal-header">
+      <button class="close" onclick="closeModal()">×</button>
+
+      <h2 id="modalName"></h2>
+      <div class="arabic" id="modalArabic"></div>
+
+      <div style="margin-top:12px">
+        <span class="tag" id="modalCountry"></span>
+        <span class="tag" id="modalCategory"></span>
+      </div>
+    </div>
+
+    <div class="modal-content">
+
+      <div class="detail-section">
+        <h3 id="ingredientsTitle">Ingredients</h3>
+        <div class="ingredients" id="modalIngredients"></div>
+      </div>
+
+      <div class="detail-section">
+        <h3 id="servingTitle">Serving</h3>
+        <div id="modalServing"></div>
+      </div>
+
+      <div class="detail-section">
+        <h3 id="nutritionTitle">Nutrition</h3>
+        <div class="nutrition-table" id="modalNutrition"></div>
+      </div>
+
+      <div class="detail-section">
+        <h3 id="dataTitle">Data quality</h3>
+        <div id="modalQuality"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+
+/* =========================================================
+   FOODAI — PAN-ARAB DATABASE
+   22 ARAB COUNTRIES
+   ========================================================= */
+
+const countries = [
+
+  {id:"DZ",name:"Algeria",ar:"الجزائر",flag:"🇩🇿"},
+  {id:"BH",name:"Bahrain",ar:"البحرين",flag:"🇧🇭"},
+  {id:"KM",name:"Comoros",ar:"جزر القمر",flag:"🇰🇲"},
+  {id:"DJ",name:"Djibouti",ar:"جيبوتي",flag:"🇩🇯"},
+  {id:"EG",name:"Egypt",ar:"مصر",flag:"🇪🇬"},
+  {id:"IQ",name:"Iraq",ar:"العراق",flag:"🇮🇶"},
+  {id:"JO",name:"Jordan",ar:"الأردن",flag:"🇯🇴"},
+  {id:"KW",name:"Kuwait",ar:"الكويت",flag:"🇰🇼"},
+  {id:"LB",name:"Lebanon",ar:"لبنان",flag:"🇱🇧"},
+  {id:"LY",name:"Libya",ar:"ليبيا",flag:"🇱🇾"},
+  {id:"MR",name:"Mauritania",ar:"موريتانيا",flag:"🇲🇷"},
+  {id:"MA",name:"Morocco",ar:"المغرب",flag:"🇲🇦"},
+  {id:"OM",name:"Oman",ar:"عُمان",flag:"🇴🇲"},
+  {id:"PS",name:"Palestine",ar:"فلسطين",flag:"🇵🇸"},
+  {id:"QA",name:"Qatar",ar:"قطر",flag:"🇶🇦"},
+  {id:"SA",name:"Saudi Arabia",ar:"السعودية",flag:"🇸🇦"},
+  {id:"SO",name:"Somalia",ar:"الصومال",flag:"🇸🇴"},
+  {id:"SD",name:"Sudan",ar:"السودان",flag:"🇸🇩"},
+  {id:"SY",name:"Syria",ar:"سوريا",flag:"🇸🇾"},
+  {id:"TN",name:"Tunisia",ar:"تونس",flag:"🇹🇳"},
+  {id:"AE",name:"United Arab Emirates",ar:"الإمارات العربية المتحدة",flag:"🇦🇪"},
+  {id:"YE",name:"Yemen",ar:"اليمن",flag:"🇾🇪"}
+
+];
+
+
+/*
+  Nutrition values are intentionally not fabricated.
+
+  null = not yet verified / not enough reliable source data.
+
+  status:
+    verified = source-based nutrition
+    estimate  = recipe/ingredient estimate
+    pending   = food identified but nutrition still needs verification
+*/
+
+const foods = [
+
+/* =========================
+   🇦🇪 UAE
+   ========================= */
+
+{
+ id:"ae-machboos",
+ country:"AE",
+ name:"Machboos",
+ ar:"مكبوس",
+ category:"Rice",
+ cuisine:"Emirati",
+ emoji:"🍚",
+ serving:"1 plate / 350 g",
+ ingredients:["rice","chicken or meat","tomato","onion","dried lime","cardamom","cinnamon","spices"],
+ nutrition:{
+  calories:520,protein:31,carbs:62,fat:16,fiber:4,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"estimate",
+ source:"Recipe-based estimate"
+},
+
+{
+ id:"ae-harees",
+ country:"AE",
+ name:"Harees",
+ ar:"هريس",
+ category:"Porridge",
+ cuisine:"Emirati",
+ emoji:"🥣",
+ serving:"1 bowl / 300 g",
+ ingredients:["wheat","chicken or meat","water","salt","ghee"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-thareed",
+ country:"AE",
+ name:"Thareed",
+ ar:"ثريد",
+ category:"Stew",
+ cuisine:"Emirati",
+ emoji:"🍲",
+ serving:"1 bowl / 350 g",
+ ingredients:["regag bread","meat or chicken","tomato","potato","carrot","courgette","onion","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-madrooba",
+ country:"AE",
+ name:"Madrooba",
+ ar:"مدروبة",
+ category:"Porridge",
+ cuisine:"Emirati",
+ emoji:"🥣",
+ serving:"1 bowl / 300 g",
+ ingredients:["rice","fish or chicken","tomato","onion","spices","dried lime"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-khuzi",
+ country:"AE",
+ name:"Khuzi / Ouzi",
+ ar:"خوزي / أوزي",
+ category:"Rice",
+ cuisine:"Emirati",
+ emoji:"🍖",
+ serving:"1 plate / 400 g",
+ ingredients:["rice","roasted lamb","nuts","raisins","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-jesheed",
+ country:"AE",
+ name:"Jesheed",
+ ar:"جشيد",
+ category:"Seafood",
+ cuisine:"Emirati",
+ emoji:"🐟",
+ serving:"1 serving / 250 g",
+ ingredients:["small shark or fish","onion","garlic","green chilli","spices","lemon"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-salona",
+ country:"AE",
+ name:"Salona",
+ ar:"صالونة",
+ category:"Stew",
+ cuisine:"Emirati",
+ emoji:"🍲",
+ serving:"1 bowl / 300 g",
+ ingredients:["tomato","potato","carrot","courgette","meat or chicken","onion","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-balaleet",
+ country:"AE",
+ name:"Balaleet",
+ ar:"بلاليط",
+ category:"Breakfast",
+ cuisine:"Emirati",
+ emoji:"🍜",
+ serving:"1 plate / 250 g",
+ ingredients:["vermicelli","sugar","cardamom","saffron","rose water","egg"],
+ nutrition:{
+  calories:210,protein:6.6,carbs:35,fat:4.7,fiber:0.1,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"verified",
+ source:"Published food-composition data"
+},
+
+{
+ id:"ae-chebab",
+ country:"AE",
+ name:"Chebab",
+ ar:"خبز جباب",
+ category:"Bread",
+ cuisine:"Emirati",
+ emoji:"🥞",
+ serving:"2 pieces / 100 g",
+ ingredients:["flour","egg","milk","saffron","cardamom","yeast"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-regag",
+ country:"AE",
+ name:"Regag",
+ ar:"رقاق",
+ category:"Bread",
+ cuisine:"Emirati",
+ emoji:"🫓",
+ serving:"1 sheet / 60 g",
+ ingredients:["flour","water","salt"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-khamir",
+ country:"AE",
+ name:"Khamir Bread",
+ ar:"خبز خمير",
+ category:"Bread",
+ cuisine:"Emirati",
+ emoji:"🫓",
+ serving:"1 piece / 80 g",
+ ingredients:["flour","yeast","sugar","milk","cardamom","sesame"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-luqaimat",
+ country:"AE",
+ name:"Luqaimat",
+ ar:"لقيمات",
+ category:"Dessert",
+ cuisine:"Emirati",
+ emoji:"🍩",
+ serving:"6 pieces / 100 g",
+ ingredients:["flour","yeast","sugar","cardamom","saffron","date syrup"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-khabees",
+ country:"AE",
+ name:"Khabees",
+ ar:"خبيص",
+ category:"Dessert",
+ cuisine:"Emirati",
+ emoji:"🍮",
+ serving:"1 bowl / 150 g",
+ ingredients:["flour","sugar","oil or ghee","cardamom","saffron"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-khanfaroosh",
+ country:"AE",
+ name:"Khanfaroosh",
+ ar:"خنفروش",
+ category:"Dessert",
+ cuisine:"Emirati",
+ emoji:"🍪",
+ serving:"3 pieces / 100 g",
+ ingredients:["flour","rice flour","egg","sugar","saffron","cardamom","rose water"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ae-bathieth",
+ country:"AE",
+ name:"Bathieth",
+ ar:"بثيث",
+ category:"Dessert",
+ cuisine:"Emirati",
+ emoji:"🍯",
+ serving:"1 serving / 100 g",
+ ingredients:["dates","flour","cardamom","sesame","ghee"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇸🇦 SAUDI ARABIA
+   ========================= */
+
+{
+ id:"sa-kabsa",
+ country:"SA",
+ name:"Chicken Kabsa",
+ ar:"كبسة دجاج",
+ category:"Rice",
+ cuisine:"Saudi",
+ emoji:"🍗",
+ serving:"1 plate / 350 g",
+ ingredients:["rice","chicken","tomato","onion","cardamom","cinnamon","black lime","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sa-mandi",
+ country:"SA",
+ name:"Chicken Mandi",
+ ar:"مندي دجاج",
+ category:"Rice",
+ cuisine:"Saudi",
+ emoji:"🍗",
+ serving:"1 plate / 350 g",
+ ingredients:["rice","chicken","saffron","cardamom","cloves","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sa-saleeg",
+ country:"SA",
+ name:"Saleeg",
+ ar:"سليق",
+ category:"Rice",
+ cuisine:"Hijazi",
+ emoji:"🥣",
+ serving:"1 bowl / 350 g",
+ ingredients:["rice","milk","chicken","butter","cardamom"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sa-jareesh",
+ country:"SA",
+ name:"Jareesh",
+ ar:"جريش",
+ category:"Grain",
+ cuisine:"Saudi",
+ emoji:"🥣",
+ serving:"1 bowl / 300 g",
+ ingredients:["cracked wheat","yogurt","onion","spices","meat"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sa-mutabbaq",
+ country:"SA",
+ name:"Mutabbaq",
+ ar:"مطَبَّق",
+ category:"Pastry",
+ cuisine:"Saudi",
+ emoji:"🥟",
+ serving:"1 piece / 180 g",
+ ingredients:["flour","egg","minced meat","onion","spring onion","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sa-masoub",
+ country:"SA",
+ name:"Masoub",
+ ar:"معصوب",
+ category:"Breakfast",
+ cuisine:"Saudi",
+ emoji:"🥞",
+ serving:"1 plate / 300 g",
+ ingredients:["bread","banana","cream","honey","cheese"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sa-matrouba",
+ country:"SA",
+ name:"Matazeez",
+ ar:"مطازيز",
+ category:"Stew",
+ cuisine:"Najdi",
+ emoji:"🍲",
+ serving:"1 bowl / 350 g",
+ ingredients:["wheat dough","meat","tomato","courgette","carrot","onion","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇶🇦 QATAR
+   ========================= */
+
+{
+ id:"qa-machboos",
+ country:"QA",
+ name:"Qatari Machboos",
+ ar:"مكبوس قطري",
+ category:"Rice",
+ cuisine:"Qatari",
+ emoji:"🍚",
+ serving:"1 plate / 350 g",
+ ingredients:["rice","chicken or fish","tomato","onion","black lime","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"qa-harees",
+ country:"QA",
+ name:"Harees",
+ ar:"هريس",
+ category:"Porridge",
+ cuisine:"Qatari",
+ emoji:"🥣",
+ serving:"1 bowl / 300 g",
+ ingredients:["wheat","meat","ghee","salt"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"qa-thareed",
+ country:"QA",
+ name:"Thareed",
+ ar:"ثريد",
+ category:"Stew",
+ cuisine:"Qatari",
+ emoji:"🍲",
+ serving:"1 bowl / 350 g",
+ ingredients:["bread","meat","tomato","potato","courgette","onion"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"qa-balaleet",
+ country:"QA",
+ name:"Balaleet",
+ ar:"بلاليط",
+ category:"Breakfast",
+ cuisine:"Qatari",
+ emoji:"🍜",
+ serving:"1 plate / 250 g",
+ ingredients:["vermicelli","sugar","cardamom","saffron","egg"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇰🇼 KUWAIT
+   ========================= */
+
+{
+ id:"kw-machboos-laham",
+ country:"KW",
+ name:"Machboos Laham",
+ ar:"مكبوس لحم",
+ category:"Rice",
+ cuisine:"Kuwaiti",
+ emoji:"🍚",
+ serving:"1 plate / 350 g",
+ ingredients:["rice","lamb","tomato","onion","black lime","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"kw-mutabbaq-zubaidi",
+ country:"KW",
+ name:"Mutabbaq Zubaidi",
+ ar:"مطبق زبيدي",
+ category:"Seafood",
+ cuisine:"Kuwaiti",
+ emoji:"🐟",
+ serving:"1 plate / 300 g",
+ ingredients:["pomfret","rice","tomato","onion","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"kw-murabyan",
+ country:"KW",
+ name:"Mubabyan",
+ ar:"مربين",
+ category:"Rice",
+ cuisine:"Kuwaiti",
+ emoji:"🍤",
+ serving:"1 plate / 300 g",
+ ingredients:["rice","shrimp","tomato","onion","garlic","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"kw-gers-oqaily",
+ country:"KW",
+ name:"Gers Oqaily",
+ ar:"قرص عقيلي",
+ category:"Dessert",
+ cuisine:"Kuwaiti",
+ emoji:"🍰",
+ serving:"1 slice / 100 g",
+ ingredients:["flour","egg","sugar","saffron","cardamom","rose water"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇧🇭 BAHRAIN
+   ========================= */
+
+{
+ id:"bh-muhammar",
+ country:"BH",
+ name:"Muhammar Rice",
+ ar:"محمر",
+ category:"Rice",
+ cuisine:"Bahraini",
+ emoji:"🍚",
+ serving:"1 plate / 250 g",
+ ingredients:["rice","dates or date syrup","sugar","saffron","cardamom"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"bh-machboos",
+ country:"BH",
+ name:"Bahraini Machboos",
+ ar:"مكبوس بحريني",
+ category:"Rice",
+ cuisine:"Bahraini",
+ emoji:"🍚",
+ serving:"1 plate / 350 g",
+ ingredients:["rice","fish or chicken","tomato","onion","black lime","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"bh-qoozi",
+ country:"BH",
+ name:"Qoozi",
+ ar:"قوزي",
+ category:"Rice",
+ cuisine:"Bahraini",
+ emoji:"🍖",
+ serving:"1 plate / 400 g",
+ ingredients:["lamb","rice","nuts","raisins","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇴🇲 OMAN
+   ========================= */
+
+{
+ id:"om-shuwa",
+ country:"OM",
+ name:"Shuwa",
+ ar:"شواء",
+ category:"Meat",
+ cuisine:"Omani",
+ emoji:"🍖",
+ serving:"1 serving / 250 g",
+ ingredients:["lamb or goat","dates","garlic","spices","vinegar"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"om-arisa",
+ country:"OM",
+ name:"Arsiya",
+ ar:"عرسية",
+ category:"Rice",
+ cuisine:"Omani",
+ emoji:"🥣",
+ serving:"1 bowl / 300 g",
+ ingredients:["rice","chicken","cardamom","ghee","salt"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"om-mishkak",
+ country:"OM",
+ name:"Mishkak",
+ ar:"مشاكيك",
+ category:"Grilled",
+ cuisine:"Omani",
+ emoji:"🍢",
+ serving:"5 skewers / 250 g",
+ ingredients:["beef or chicken","vinegar","garlic","ginger","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"om-halwa",
+ country:"OM",
+ name:"Omani Halwa",
+ ar:"حلوى عمانية",
+ category:"Dessert",
+ cuisine:"Omani",
+ emoji:"🍮",
+ serving:"1 portion / 80 g",
+ ingredients:["sugar","starch","rose water","cardamom","saffron","nuts"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇾🇪 YEMEN
+   ========================= */
+
+{
+ id:"ye-saltah",
+ country:"YE",
+ name:"Saltah",
+ ar:"سلتة",
+ category:"Stew",
+ cuisine:"Yemeni",
+ emoji:"🍲",
+ serving:"1 bowl / 300 g",
+ ingredients:["fenugreek","meat broth","vegetables","potato","tomato","herbs"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ye-fahsa",
+ country:"YE",
+ name:"Fahsa",
+ ar:"فحسة",
+ category:"Meat",
+ cuisine:"Yemeni",
+ emoji:"🥘",
+ serving:"1 bowl / 300 g",
+ ingredients:["beef","fenugreek","tomato","chilli","herbs"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ye-mandi",
+ country:"YE",
+ name:"Yemeni Mandi",
+ ar:"مندي يمني",
+ category:"Rice",
+ cuisine:"Yemeni",
+ emoji:"🍗",
+ serving:"1 plate / 350 g",
+ ingredients:["rice","chicken or lamb","saffron","cardamom","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ye-bint-alsahn",
+ country:"YE",
+ name:"Bint Al-Sahn",
+ ar:"بنت الصحن",
+ category:"Bread",
+ cuisine:"Yemeni",
+ emoji:"🥞",
+ serving:"1 portion / 180 g",
+ ingredients:["flour","egg","honey","sesame","ghee"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇮🇶 IRAQ
+   ========================= */
+
+{
+ id:"iq-masgouf",
+ country:"IQ",
+ name:"Masgouf",
+ ar:"مسكوف",
+ category:"Seafood",
+ cuisine:"Iraqi",
+ emoji:"🐟",
+ serving:"1 fish / 300 g edible portion",
+ ingredients:["carp","tamarind","salt","turmeric","lemon"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-quzi",
+ country:"IQ",
+ name:"Quzi / Qoozi",
+ ar:"قوزي",
+ category:"Rice",
+ cuisine:"Iraqi",
+ emoji:"🍖",
+ serving:"1 plate / 400 g",
+ ingredients:["lamb","rice","raisins","nuts","egg","spices"],
+ nutrition:{
+  calories:206,protein:10.5,carbs:15,fat:11.2,fiber:.6,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"verified",
+ source:"Published food-composition data"
+},
+
+{
+ id:"iq-tashreeb",
+ country:"IQ",
+ name:"Tashreeb",
+ ar:"تشريب",
+ category:"Stew",
+ cuisine:"Iraqi",
+ emoji:"🍲",
+ serving:"1 bowl / 350 g",
+ ingredients:["bread","meat or chicken","chickpeas","tomato","onion","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-dolma",
+ country:"IQ",
+ name:"Iraqi Dolma",
+ ar:"دولمة عراقية",
+ category:"Stuffed Vegetables",
+ cuisine:"Iraqi",
+ emoji:"🥬",
+ serving:"1 plate / 350 g",
+ ingredients:["grape leaves","eggplant","zucchini","onion","rice","meat","tamarind"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-tepsi",
+ country:"IQ",
+ name:"Tepsi Baytinijan",
+ ar:"تِبسي باذنجان",
+ category:"Casserole",
+ cuisine:"Iraqi",
+ emoji:"🍆",
+ serving:"1 portion / 300 g",
+ ingredients:["eggplant","minced meat","tomato","potato","onion","garlic"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-margat-bamia",
+ country:"IQ",
+ name:"Margat Bamia",
+ ar:"مرقة بامية",
+ category:"Stew",
+ cuisine:"Iraqi",
+ emoji:"🥘",
+ serving:"1 bowl / 300 g",
+ ingredients:["okra","beef","tomato","onion","garlic","dried lime"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-margat-qeema",
+ country:"IQ",
+ name:"Margat Qeema",
+ ar:"مرقة قیمة",
+ category:"Stew",
+ cuisine:"Iraqi",
+ emoji:"🥘",
+ serving:"1 bowl / 300 g",
+ ingredients:["minced beef","tomato","potato","onion","chickpeas","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-marga-laham",
+ country:"IQ",
+ name:"Marga Laham",
+ ar:"مرقة لحم",
+ category:"Stew",
+ cuisine:"Iraqi",
+ emoji:"🍲",
+ serving:"1 bowl / 300 g",
+ ingredients:["beef","tomato","onion","potato","spices"],
+ nutrition:{
+  calories:95,protein:7.5,carbs:7.1,fat:4,fiber:.8,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"verified",
+ source:"Published food-composition data"
+},
+
+{
+ id:"iq-jareesh",
+ country:"IQ",
+ name:"Jereesh",
+ ar:"جريش",
+ category:"Grain",
+ cuisine:"Iraqi",
+ emoji:"🥣",
+ serving:"1 bowl / 300 g",
+ ingredients:["crushed wheat","meat","onion","yogurt","spices"],
+ nutrition:{
+  calories:226,protein:12.9,carbs:29.7,fat:7,fiber:5.2,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"verified",
+ source:"Published food-composition data"
+},
+
+{
+ id:"iq-kubba-mosul",
+ country:"IQ",
+ name:"Kubba Mosul",
+ ar:"كبة موصلية",
+ category:"Kubba",
+ cuisine:"Iraqi",
+ emoji:"🥟",
+ serving:"1 piece / 180 g",
+ ingredients:["bulgur","beef","onion","spices","nuts"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-fried-kubba",
+ country:"IQ",
+ name:"Fried Kubba",
+ ar:"كبة مقلية",
+ category:"Kubba",
+ cuisine:"Iraqi",
+ emoji:"🥟",
+ serving:"3 pieces / 150 g",
+ ingredients:["bulgur","beef","onion","flour","oil","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-kubba-hamuth",
+ country:"IQ",
+ name:"Kubba Hamuth",
+ ar:"كبة حامض شلغم",
+ category:"Kubba",
+ cuisine:"Iraqi",
+ emoji:"🥣",
+ serving:"1 bowl / 300 g",
+ ingredients:["kubba","turnip","beetroot","chard","lemon","meat"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-makhlama",
+ country:"IQ",
+ name:"Makhlama",
+ ar:"مخلمة",
+ category:"Breakfast",
+ cuisine:"Iraqi",
+ emoji:"🍳",
+ serving:"1 plate / 250 g",
+ ingredients:["egg","minced meat","tomato","onion","potato"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-qaimar",
+ country:"IQ",
+ name:"Iraqi Qaimar",
+ ar:"قيمر عراقي",
+ category:"Dairy",
+ cuisine:"Iraqi",
+ emoji:"🥛",
+ serving:"2 tbsp / 50 g",
+ ingredients:["cream","milk"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-bagila",
+ country:"IQ",
+ name:"Bagila Bil Dihin",
+ ar:"باقلاء بالدهن",
+ category:"Breakfast",
+ cuisine:"Iraqi",
+ emoji:"🫘",
+ serving:"1 bowl / 250 g",
+ ingredients:["fava beans","egg","ghee","lemon","salt"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-samoon",
+ country:"IQ",
+ name:"Samoon Bread",
+ ar:"صمون",
+ category:"Bread",
+ cuisine:"Iraqi",
+ emoji:"🥖",
+ serving:"1 piece / 80 g",
+ ingredients:["wheat flour","water","yeast","salt"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"iq-kleicha",
+ country:"IQ",
+ name:"Kleicha",
+ ar:"كليچة",
+ category:"Dessert",
+ cuisine:"Iraqi",
+ emoji:"🍪",
+ serving:"3 pieces / 100 g",
+ ingredients:["flour","dates","sugar","cardamom","ghee"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇯🇴 JORDAN
+   ========================= */
+
+{
+ id:"jo-mansaf",
+ country:"JO",
+ name:"Mansaf",
+ ar:"منسف",
+ category:"Rice",
+ cuisine:"Jordanian",
+ emoji:"🍖",
+ serving:"1 plate / 450 g",
+ ingredients:["lamb","rice","jameed","almonds","pine nuts","bread"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"jo-maqluba",
+ country:"JO",
+ name:"Maqluba",
+ ar:"مقلوبة",
+ category:"Rice",
+ cuisine:"Jordanian",
+ emoji:"🍆",
+ serving:"1 plate / 400 g",
+ ingredients:["rice","eggplant","potato","chicken or meat","tomato","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"jo-makmoura",
+ country:"JO",
+ name:"Makmoura",
+ ar:"مكمورة",
+ category:"Pastry",
+ cuisine:"Jordanian",
+ emoji:"🥧",
+ serving:"1 piece / 250 g",
+ ingredients:["dough","onion","chicken","olive oil","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"jo-zarb",
+ country:"JO",
+ name:"Zarb",
+ ar:"زرب",
+ category:"Grilled",
+ cuisine:"Jordanian",
+ emoji:"🍖",
+ serving:"1 plate / 350 g",
+ ingredients:["lamb or chicken","rice","potato","carrot","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇵🇸 PALESTINE
+   ========================= */
+
+{
+ id:"ps-musakhan",
+ country:"PS",
+ name:"Musakhan",
+ ar:"مسخن",
+ category:"Bread",
+ cuisine:"Palestinian",
+ emoji:"🍗",
+ serving:"1 portion / 350 g",
+ ingredients:["taboon bread","chicken","onion","sumac","olive oil","pine nuts"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ps-maqluba",
+ country:"PS",
+ name:"Palestinian Maqluba",
+ ar:"مقلوبة فلسطينية",
+ category:"Rice",
+ cuisine:"Palestinian",
+ emoji:"🍚",
+ serving:"1 plate / 400 g",
+ ingredients:["rice","eggplant","chicken","potato","tomato","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ps-mansaf",
+ country:"PS",
+ name:"Palestinian Mansaf",
+ ar:"منسف فلسطيني",
+ category:"Rice",
+ cuisine:"Palestinian",
+ emoji:"🍖",
+ serving:"1 plate / 450 g",
+ ingredients:["lamb","rice","jameed","bread","nuts"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ps-maqluba-musakhan",
+ country:"PS",
+ name:"Maftoul",
+ ar:"مفتول",
+ category:"Grain",
+ cuisine:"Palestinian",
+ emoji:"🥣",
+ serving:"1 bowl / 300 g",
+ ingredients:["maftoul","chickpeas","chicken","onion","tomato","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇱🇧 LEBANON
+   ========================= */
+
+{
+ id:"lb-kibbeh",
+ country:"LB",
+ name:"Kibbeh",
+ ar:"كبة",
+ category:"Kubba",
+ cuisine:"Lebanese",
+ emoji:"🥟",
+ serving:"3 pieces / 150 g",
+ ingredients:["bulgur","beef or lamb","onion","pine nuts","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"lb-tabbouleh",
+ country:"LB",
+ name:"Tabbouleh",
+ ar:"تبولة",
+ category:"Salad",
+ cuisine:"Lebanese",
+ emoji:"🥗",
+ serving:"1 bowl / 180 g",
+ ingredients:["parsley","tomato","bulgur","mint","onion","lemon","olive oil"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"lb-fattoush",
+ country:"LB",
+ name:"Fattoush",
+ ar:"فتوش",
+ category:"Salad",
+ cuisine:"Lebanese",
+ emoji:"🥗",
+ serving:"1 bowl / 220 g",
+ ingredients:["lettuce","tomato","cucumber","radish","pita","sumac","olive oil"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"lb-shishbarak",
+ country:"LB",
+ name:"Shish Barak",
+ ar:"شيش برك",
+ category:"Dumplings",
+ cuisine:"Lebanese",
+ emoji:"🥟",
+ serving:"1 bowl / 300 g",
+ ingredients:["dumplings","meat","yogurt","garlic","mint"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"lb-manakish",
+ country:"LB",
+ name:"Manakish Za'atar",
+ ar:"مناقيش زعتر",
+ category:"Bread",
+ cuisine:"Lebanese",
+ emoji:"🫓",
+ serving:"1 piece / 120 g",
+ ingredients:["flour","za'atar","olive oil","water","yeast"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇸🇾 SYRIA
+   ========================= */
+
+{
+ id:"sy-kibbeh",
+ country:"SY",
+ name:"Kibbeh Halabiyeh",
+ ar:"كبة حلبية",
+ category:"Kubba",
+ cuisine:"Syrian",
+ emoji:"🥟",
+ serving:"3 pieces / 150 g",
+ ingredients:["bulgur","meat","onion","walnuts","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sy-shishbarak",
+ country:"SY",
+ name:"Shish Barak",
+ ar:"شيش برك",
+ category:"Dumplings",
+ cuisine:"Syrian",
+ emoji:"🥟",
+ serving:"1 bowl / 300 g",
+ ingredients:["dumplings","meat","yogurt","garlic","coriander"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sy-fatteh",
+ country:"SY",
+ name:"Fatteh",
+ ar:"فتة",
+ category:"Breakfast",
+ cuisine:"Syrian",
+ emoji:"🥣",
+ serving:"1 bowl / 300 g",
+ ingredients:["chickpeas","bread","yogurt","tahini","garlic","nuts"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sy-yalanji",
+ country:"SY",
+ name:"Yalanji",
+ ar:"يلنجي",
+ category:"Stuffed Vegetables",
+ cuisine:"Syrian",
+ emoji:"🍃",
+ serving:"6 pieces / 180 g",
+ ingredients:["grape leaves","rice","tomato","parsley","mint","lemon","olive oil"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇪🇬 EGYPT
+   ========================= */
+
+{
+ id:"eg-koshari",
+ country:"EG",
+ name:"Koshari",
+ ar:"كشري",
+ category:"Street Food",
+ cuisine:"Egyptian",
+ emoji:"🍲",
+ serving:"1 bowl / 350 g",
+ ingredients:["rice","lentils","macaroni","chickpeas","tomato sauce","fried onion"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"eg-ful",
+ country:"EG",
+ name:"Ful Medames",
+ ar:"فول مدمس",
+ category:"Breakfast",
+ cuisine:"Egyptian",
+ emoji:"🫘",
+ serving:"1 bowl / 250 g",
+ ingredients:["fava beans","lemon","garlic","olive oil","cumin"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"eg-molokhia",
+ country:"EG",
+ name:"Molokhia",
+ ar:"ملوخية",
+ category:"Stew",
+ cuisine:"Egyptian",
+ emoji:"🥣",
+ serving:"1 bowl / 250 g",
+ ingredients:["molokhia leaves","garlic","coriander","chicken broth"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"eg-fatta",
+ country:"EG",
+ name:"Egyptian Fatta",
+ ar:"فتة مصرية",
+ category:"Rice",
+ cuisine:"Egyptian",
+ emoji:"🍚",
+ serving:"1 plate / 400 g",
+ ingredients:["rice","bread","garlic","vinegar","tomato sauce","meat"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"eg-feteer",
+ country:"EG",
+ name:"Feteer Meshaltet",
+ ar:"فطير مشلتت",
+ category:"Pastry",
+ cuisine:"Egyptian",
+ emoji:"🥐",
+ serving:"1 portion / 150 g",
+ ingredients:["flour","butter or ghee","salt","water"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"eg-taameya",
+ country:"EG",
+ name:"Ta'ameya",
+ ar:"طعمية",
+ category:"Street Food",
+ cuisine:"Egyptian",
+ emoji:"🧆",
+ serving:"4 pieces / 120 g",
+ ingredients:["fava beans","parsley","coriander","garlic","onion","cumin"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇸🇩 SUDAN
+   ========================= */
+
+{
+ id:"sd-kisra",
+ country:"SD",
+ name:"Kisra",
+ ar:"كسرة",
+ category:"Bread",
+ cuisine:"Sudanese",
+ emoji:"🫓",
+ serving:"2 pieces / 100 g",
+ ingredients:["sorghum flour","water","salt"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sd-asida",
+ country:"SD",
+ name:"Sudanese Asida",
+ ar:"عصيدة سودانية",
+ category:"Porridge",
+ cuisine:"Sudanese",
+ emoji:"🥣",
+ serving:"1 bowl / 250 g",
+ ingredients:["sorghum or wheat flour","water","salt","oil"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sd-gorasa",
+ country:"SD",
+ name:"Gorasa",
+ ar:"قراصة",
+ category:"Bread",
+ cuisine:"Sudanese",
+ emoji:"🫓",
+ serving:"1 piece / 120 g",
+ ingredients:["wheat flour","water","salt"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"sd-shaiyah",
+ country:"SD",
+ name:"Shaiyah",
+ ar:"شايّة",
+ category:"Meat",
+ cuisine:"Sudanese",
+ emoji:"🥩",
+ serving:"1 plate / 250 g",
+ ingredients:["beef or lamb","onion","tomato","green pepper","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇱🇾 LIBYA
+   ========================= */
+
+{
+ id:"ly-bazin",
+ country:"LY",
+ name:"Bazin",
+ ar:"بازين",
+ category:"Bread",
+ cuisine:"Libyan",
+ emoji:"🍞",
+ serving:"1 plate / 300 g",
+ ingredients:["barley flour","water","salt","tomato sauce","meat"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ly-couscous",
+ country:"LY",
+ name:"Libyan Couscous",
+ ar:"كسكسي ليبي",
+ category:"Couscous",
+ cuisine:"Libyan",
+ emoji:"🥣",
+ serving:"1 plate / 350 g",
+ ingredients:["couscous","lamb","chickpeas","carrot","pumpkin","tomato"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ly-shakshuka",
+ country:"LY",
+ name:"Libyan Shakshuka",
+ ar:"شكشوكة ليبية",
+ category:"Breakfast",
+ cuisine:"Libyan",
+ emoji:"🍳",
+ serving:"1 plate / 250 g",
+ ingredients:["egg","tomato","onion","pepper","olive oil","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇹🇳 TUNISIA
+   ========================= */
+
+{
+ id:"tn-couscous",
+ country:"TN",
+ name:"Tunisian Couscous",
+ ar:"كسكسي تونسي",
+ category:"Couscous",
+ cuisine:"Tunisian",
+ emoji:"🥣",
+ serving:"1 plate / 350 g",
+ ingredients:["couscous","lamb or fish","chickpeas","carrot","turnip","tomato","harissa"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"tn-brik",
+ country:"TN",
+ name:"Brik",
+ ar:"بريك",
+ category:"Pastry",
+ cuisine:"Tunisian",
+ emoji:"🥟",
+ serving:"1 piece / 120 g",
+ ingredients:["malsouka pastry","egg","tuna","parsley","potato"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"tn-lablabi",
+ country:"TN",
+ name:"Lablabi",
+ ar:"لبلابي",
+ category:"Soup",
+ cuisine:"Tunisian",
+ emoji:"🥣",
+ serving:"1 bowl / 350 g",
+ ingredients:["chickpeas","bread","garlic","cumin","olive oil","harissa"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"tn-ojja",
+ country:"TN",
+ name:"Ojja",
+ ar:"عجة",
+ category:"Eggs",
+ cuisine:"Tunisian",
+ emoji:"🍳",
+ serving:"1 plate / 250 g",
+ ingredients:["egg","tomato","pepper","harissa","sausage or shrimp"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇩🇿 ALGERIA
+   ========================= */
+
+{
+ id:"dz-couscous",
+ country:"DZ",
+ name:"Algerian Couscous",
+ ar:"كسكس جزائري",
+ category:"Couscous",
+ cuisine:"Algerian",
+ emoji:"🥣",
+ serving:"1 plate / 350 g",
+ ingredients:["couscous","lamb","chickpeas","carrot","zucchini","turnip","tomato"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"dz-chakhchoukha",
+ country:"DZ",
+ name:"Chakhchoukha",
+ ar:"شخشوخة",
+ category:"Bread",
+ cuisine:"Algerian",
+ emoji:"🍲",
+ serving:"1 plate / 350 g",
+ ingredients:["flatbread","meat","chickpeas","tomato","pepper","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"dz-rechta",
+ country:"DZ",
+ name:"Rechta",
+ ar:"رشتة",
+ category:"Noodles",
+ cuisine:"Algerian",
+ emoji:"🍜",
+ serving:"1 plate / 350 g",
+ ingredients:["rechta noodles","chicken","chickpeas","turnip","onion","cinnamon"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"dz-dolma",
+ country:"DZ",
+ name:"Dolma Algerienne",
+ ar:"دولمة جزائرية",
+ category:"Stuffed Vegetables",
+ cuisine:"Algerian",
+ emoji:"🥬",
+ serving:"1 plate / 300 g",
+ ingredients:["zucchini","potato","meat","rice","onion","tomato"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇲🇦 MOROCCO
+   ========================= */
+
+{
+ id:"ma-tajine",
+ country:"MA",
+ name:"Chicken Tagine",
+ ar:"طاجين الدجاج",
+ category:"Tagine",
+ cuisine:"Moroccan",
+ emoji:"🍗",
+ serving:"1 portion / 350 g",
+ ingredients:["chicken","preserved lemon","olives","onion","ginger","saffron"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ma-couscous",
+ country:"MA",
+ name:"Moroccan Couscous",
+ ar:"كسكس مغربي",
+ category:"Couscous",
+ cuisine:"Moroccan",
+ emoji:"🥣",
+ serving:"1 plate / 350 g",
+ ingredients:["couscous","lamb","chickpeas","carrot","zucchini","turnip","pumpkin"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ma-pastilla",
+ country:"MA",
+ name:"Pastilla",
+ ar:"بسطيلة",
+ category:"Pastry",
+ cuisine:"Moroccan",
+ emoji:"🥧",
+ serving:"1 slice / 180 g",
+ ingredients:["warqa pastry","chicken","almonds","egg","cinnamon","sugar"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ma-harira",
+ country:"MA",
+ name:"Harira",
+ ar:"حريرة",
+ category:"Soup",
+ cuisine:"Moroccan",
+ emoji:"🥣",
+ serving:"1 bowl / 300 g",
+ ingredients:["tomato","lentils","chickpeas","celery","flour","lamb","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"ma-tanjia",
+ country:"MA",
+ name:"Marrakchi Tanjia",
+ ar:"طنجية مراكشية",
+ category:"Meat",
+ cuisine:"Moroccan",
+ emoji:"🥩",
+ serving:"1 portion / 300 g",
+ ingredients:["beef or lamb","preserved lemon","saffron","garlic","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇲🇷 MAURITANIA
+   ========================= */
+
+{
+ id:"mr-thieboudienne",
+ country:"MR",
+ name:"Mauritanian Rice & Fish",
+ ar:"أرز بالسمك الموريتاني",
+ category:"Rice",
+ cuisine:"Mauritanian",
+ emoji:"🐟",
+ serving:"1 plate / 350 g",
+ ingredients:["rice","fish","tomato","carrot","cabbage","onion","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"mr-meat-couscous",
+ country:"MR",
+ name:"Mauritanian Couscous",
+ ar:"كسكس موريتاني",
+ category:"Couscous",
+ cuisine:"Mauritanian",
+ emoji:"🥣",
+ serving:"1 plate / 350 g",
+ ingredients:["couscous","meat","vegetables","onion","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"mr-marou",
+ country:"MR",
+ name:"Marou",
+ ar:"مارو",
+ category:"Porridge",
+ cuisine:"Mauritanian",
+ emoji:"🥣",
+ serving:"1 bowl / 250 g",
+ ingredients:["millet or sorghum","milk","water","sugar"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇩🇯 DJIBOUTI
+   ========================= */
+
+{
+ id:"dj-skudahkharis",
+ country:"DJ",
+ name:"Skoudehkaris",
+ ar:"سكوده كارس",
+ category:"Rice",
+ cuisine:"Djiboutian",
+ emoji:"🍚",
+ serving:"1 plate / 350 g",
+ ingredients:["rice","lamb","tomato","onion","cardamom","cinnamon","cumin"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"dj-fahfah",
+ country:"DJ",
+ name:"Fah-fah",
+ ar:"فح فح",
+ category:"Soup",
+ cuisine:"Djiboutian",
+ emoji:"🥣",
+ serving:"1 bowl / 300 g",
+ ingredients:["goat meat","chilli","tomato","onion","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"dj-laxoox",
+ country:"DJ",
+ name:"Laxoox",
+ ar:"لحُوح",
+ category:"Bread",
+ cuisine:"Djiboutian",
+ emoji:"🥞",
+ serving:"2 pieces / 120 g",
+ ingredients:["flour","water","yeast","salt"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇸🇴 SOMALIA
+   ========================= */
+
+{
+ id:"so-bariis",
+ country:"SO",
+ name:"Bariis Iskukaris",
+ ar:"بَرييس إسكوكاريس",
+ category:"Rice",
+ cuisine:"Somali",
+ emoji:"🍚",
+ serving:"1 plate / 350 g",
+ ingredients:["basmati rice","meat","raisins","potato","carrot","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"so-suqaar",
+ country:"SO",
+ name:"Suqaar",
+ ar:"سُقّار",
+ category:"Meat",
+ cuisine:"Somali",
+ emoji:"🥩",
+ serving:"1 plate / 250 g",
+ ingredients:["beef","carrot","potato","pepper","onion","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"so-canjoero",
+ country:"SO",
+ name:"Canjeero",
+ ar:"كانجيرو",
+ category:"Bread",
+ cuisine:"Somali",
+ emoji:"🥞",
+ serving:"2 pieces / 120 g",
+ ingredients:["sorghum flour","flour","water","yeast"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"so-sambusa",
+ country:"SO",
+ name:"Somali Sambusa",
+ ar:"سمبوسة صومالية",
+ category:"Pastry",
+ cuisine:"Somali",
+ emoji:"🥟",
+ serving:"3 pieces / 150 g",
+ ingredients:["pastry","beef","onion","green chilli","coriander"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+/* =========================
+   🇰🇲 COMOROS
+   ========================= */
+
+{
+ id:"km-pilao",
+ country:"KM",
+ name:"Comorian Pilao",
+ ar:"بلاو جزر القمر",
+ category:"Rice",
+ cuisine:"Comorian",
+ emoji:"🍚",
+ serving:"1 plate / 350 g",
+ ingredients:["rice","beef or chicken","cinnamon","cloves","cardamom","onion"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"km-langouste",
+ country:"KM",
+ name:"Grilled Lobster",
+ ar:"جراد البحر المشوي",
+ category:"Seafood",
+ cuisine:"Comorian",
+ emoji:"🦞",
+ serving:"1 serving / 200 g",
+ ingredients:["lobster","lemon","garlic","coconut","spices"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+},
+
+{
+ id:"km-mkatra",
+ country:"KM",
+ name:"Mkatra",
+ ar:"مكترة",
+ category:"Bread",
+ cuisine:"Comorian",
+ emoji:"🫓",
+ serving:"2 pieces / 120 g",
+ ingredients:["flour","coconut milk","water","yeast","salt"],
+ nutrition:{
+  calories:null,protein:null,carbs:null,fat:null,fiber:null,
+  sugar:null,sodium:null,potassium:null,calcium:null,iron:null,
+  magnesium:null,vitaminA:null,vitaminC:null,vitaminD:null,
+  vitaminB12:null,folate:null
+ },
+ status:"pending",
+ source:"Nutrition verification required"
+}
+
+];
+
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+
+let currentLanguage = "en";
+
+function getCountry(code){
+  return countries.find(c => c.id === code) || {};
+}
+
+function countryName(food){
+  const c = getCountry(food.country);
+  return currentLanguage === "ar"
+    ? `${c.flag} ${c.ar}`
+    : `${c.flag} ${c.name}`;
+}
+
+function foodName(food){
+  return currentLanguage === "ar"
+    ? food.ar
+    : food.name;
+}
+
+function fmt(value,unit="g"){
+  if(value === null || value === undefined || value === "")
+    return "—";
+
+  return `${value}${unit}`;
+}
+
+function qualityLabel(status){
+
+  if(currentLanguage === "ar"){
+    if(status === "verified") return "موثّق";
+    if(status === "estimate") return "تقديري";
+    return "بانتظار التحقق";
+  }
+
+  if(status === "verified") return "Verified";
+  if(status === "estimate") return "Recipe estimate";
+  return "AI pending";
+}
+
+function qualityClass(status){
+  return status || "pending";
+}
+
+
+/* =========================================================
+   FILTER SETUP
+   ========================================================= */
+
+function populateFilters(){
+
+  const countryFilter = document.getElementById("countryFilter");
+  const categoryFilter = document.getElementById("categoryFilter");
+
+  countryFilter.innerHTML =
+    `<option value="">${currentLanguage === "ar" ? "كل الدول العربية" : "All Arab Countries"}</option>`;
+
+  countries.forEach(c => {
+
+    const option = document.createElement("option");
+
+    option.value = c.id;
+
+    option.textContent =
+      currentLanguage === "ar"
+      ? `${c.flag} ${c.ar}`
+      : `${c.flag} ${c.name}`;
+
+    countryFilter.appendChild(option);
+  });
+
+  const categories = [...new Set(foods.map(f => f.category))]
+    .sort((a,b)=>a.localeCompare(b));
+
+  categoryFilter.innerHTML =
+    `<option value="">${currentLanguage === "ar" ? "كل الفئات" : "All Categories"}</option>`;
+
+  categories.forEach(cat => {
+
+    const option = document.createElement("option");
+
+    option.value = cat;
+    option.textContent = cat;
+
+    categoryFilter.appendChild(option);
+  });
+}
+
+
+/* =========================================================
+   STATS
+   ========================================================= */
+
+function updateStats(){
+
+  document.getElementById("foodCount").textContent = foods.length;
+
+  document.getElementById("verifiedCount").textContent =
+    foods.filter(f => f.status === "verified").length;
+
+  document.getElementById("categoryCount").textContent =
+    new Set(foods.map(f => f.category)).size;
+
+  document.getElementById("countryCount").textContent =
+    countries.length;
+}
+
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+
+function renderFoods(){
+
+  const search =
+    document.getElementById("searchInput").value
+      .trim()
+      .toLowerCase();
+
+  const country =
+    document.getElementById("countryFilter").value;
+
+  const category =
+    document.getElementById("categoryFilter").value;
+
+  const quality =
+    document.getElementById("qualityFilter").value;
+
+  const sort =
+    document.getElementById("sortFilter").value;
+
+  let filtered = foods.filter(food => {
+
+    const matchesSearch =
+      !search ||
+      food.name.toLowerCase().includes(search) ||
+      food.ar.toLowerCase().includes(search) ||
+      food.cuisine.toLowerCase().includes(search) ||
+      food.category.toLowerCase().includes(search);
+
+    const matchesCountry =
+      !country || food.country === country;
+
+    const matchesCategory =
+      !category || food.category === category;
+
+    const matchesQuality =
+      !quality || food.status === quality;
+
+    return (
+      matchesSearch &&
+      matchesCountry &&
+      matchesCategory &&
+      matchesQuality
+    );
+  });
+
+  filtered.sort((a,b)=>{
+
+    if(sort === "caloriesHigh"){
+      return (b.nutrition.calories || -1) -
+             (a.nutrition.calories || -1);
+    }
+
+    if(sort === "caloriesLow"){
+      return (a.nutrition.calories || Infinity) -
+             (b.nutrition.calories || Infinity);
+    }
+
+    if(sort === "country"){
+      return countryName(a).localeCompare(countryName(b));
+    }
+
+    return foodName(a).localeCompare(foodName(b));
+  });
+
+  const grid = document.getElementById("foodGrid");
+
+  document.getElementById("resultCount").textContent =
+    currentLanguage === "ar"
+    ? `${filtered.length} نتيجة`
+    : `${filtered.length} results`;
+
+  if(!filtered.length){
+
+    grid.innerHTML = `
+      <div class="empty">
+        <div style="font-size:42px">🔎</div>
+        <h3>${currentLanguage === "ar" ? "لم يتم العثور على أطعمة" : "No foods found"}</h3>
+        <p>${currentLanguage === "ar"
+          ? "جرّب تغيير البحث أو الفلاتر."
+          : "Try changing your search or filters."
+        }</p>
+      </div>
+    `;
+
+    return;
+  }
+
+  grid.innerHTML = filtered.map(createCard).join("");
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+function createCard(food){
+
+  const country = getCountry(food.country);
+
+  const calories =
+    food.nutrition.calories !== null
+      ? food.nutrition.calories
+      : "—";
+
+  return `
+    <article class="card">
+
+      <div class="card-top">
+
+        <div class="food-emoji">${food.emoji}</div>
+
+        <div class="food-name">${escapeHtml(food.name)}</div>
+
+        <div class="food-ar">${escapeHtml(food.ar)}</div>
+
+        <div class="meta">
+
+          <span class="tag country-tag">
+            ${country.flag} ${
+              currentLanguage === "ar"
+              ? country.ar
+              : country.name
+            }
+          </span>
+
+          <span class="tag">
+            ${escapeHtml(food.category)}
+          </span>
+
+          <span class="tag ${qualityClass(food.status)}">
+            ${qualityLabel(food.status)}
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="card-body">
+
+        <div class="calories">
+          ${calories}
+          <small>${calories === "—" ? "" : " kcal"}</small>
+        </div>
+
+        <div class="macro-grid">
+
+          <div class="macro">
+            <strong>${fmt(food.nutrition.protein)}</strong>
+            <span>${currentLanguage === "ar" ? "بروتين" : "Protein"}</span>
+          </div>
+
+          <div class="macro">
+            <strong>${fmt(food.nutrition.carbs)}</strong>
+            <span>${currentLanguage === "ar" ? "كربوهيدرات" : "Carbs"}</span>
+          </div>
+
+          <div class="macro">
+            <strong>${fmt(food.nutrition.fat)}</strong>
+            <span>${currentLanguage === "ar" ? "دهون" : "Fat"}</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="card-bottom">
+
+        <div class="source">
+          ${escapeHtml(food.source)}
+        </div>
+
+        <button class="details-btn"
+          onclick="openFood('${food.id}')">
+          ${currentLanguage === "ar" ? "التفاصيل" : "Details"}
+        </button>
+
+      </div>
+
+    </article>
+  `;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+function openFood(id){
+
+  const food = foods.find(f => f.id === id);
+
+  if(!food) return;
+
+  const country = getCountry(food.country);
+
+  document.getElementById("modalName").textContent =
+    food.name;
+
+  document.getElementById("modalArabic").textContent =
+    food.ar;
+
+  document.getElementById("modalCountry").textContent =
+    `${country.flag} ${
+      currentLanguage === "ar"
+      ? country.ar
+      : country.name
+    }`;
+
+  document.getElementById("modalCategory").textContent =
+    food.category;
+
+  document.getElementById("modalIngredients").innerHTML =
+    food.ingredients
+      .map(i => `<span class="ingredient">${escapeHtml(i)}</span>`)
+      .join("");
+
+  document.getElementById("modalServing").textContent =
+    food.serving;
+
+  const n = food.nutrition;
+
+  const nutrients = [
+
+    ["Calories", n.calories, "kcal"],
+    ["Protein", n.protein, "g"],
+    ["Carbohydrates", n.carbs, "g"],
+    ["Fat", n.fat, "g"],
+    ["Fiber", n.fiber, "g"],
+    ["Sugar", n.sugar, "g"],
+    ["Sodium", n.sodium, "mg"],
+    ["Potassium", n.potassium, "mg"],
+    ["Calcium", n.calcium, "mg"],
+    ["Iron", n.iron, "mg"],
+    ["Magnesium", n.magnesium, "mg"],
+    ["Vitamin A", n.vitaminA, "µg"],
+    ["Vitamin C", n.vitaminC, "mg"],
+    ["Vitamin D", n.vitaminD, "µg"],
+    ["Vitamin B12", n.vitaminB12, "µg"],
+    ["Folate", n.folate, "µg"]
+
+  ];
+
+  document.getElementById("modalNutrition").innerHTML =
+    nutrients.map(([name,value,unit]) => `
+      <div class="nutrient">
+        <span class="nutrient-name">${name}</span>
+        <span class="nutrient-value">
+          ${value === null || value === undefined
+            ? "—"
+            : `${value} ${unit}`}
+        </span>
+      </div>
+    `).join("");
+
+  document.getElementById("modalQuality").innerHTML = `
+    <div class="tag ${qualityClass(food.status)}"
+         style="display:inline-block">
+      ${qualityLabel(food.status)}
+    </div>
+
+    <div style="margin-top:10px;color:#6b7280;font-size:13px">
+      ${escapeHtml(food.source)}
+    </div>
+
+    <div class="disclaimer" style="margin-top:14px">
+      ${
+        currentLanguage === "ar"
+        ? "بيانات التغذية غير المتوفرة معلّمة بشرطة. لا ينبغي استخدام بيانات تقديرية أو غير مكتملة لأغراض طبية أو سريرية."
+        : "Unavailable nutrition values are shown as dashes. Estimated or incomplete values should not be used for medical or clinical decisions."
+      }
+    </div>
+  `;
+
+  document.getElementById("foodModal")
+    .classList.add("show");
+
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(){
+
+  document.getElementById("foodModal")
+    .classList.remove("show");
+
+  document.body.style.overflow = "";
+}
+
+function closeModalOutside(event){
+
+  if(event.target.id === "foodModal"){
+    closeModal();
+  }
+}
+
+
+/* =========================================================
+   LANGUAGE
+   ========================================================= */
+
+function toggleLanguage(){
+
+  currentLanguage =
+    currentLanguage === "en"
+      ? "ar"
+      : "en";
+
+  document.documentElement.lang =
+    currentLanguage;
+
+  document.documentElement.dir =
+    currentLanguage === "ar"
+      ? "rtl"
+      : "ltr";
+
+  document.getElementById("langButton").textContent =
+    currentLanguage === "ar"
+      ? "English"
+      : "العربية";
+
+  document.getElementById("heroTitle").textContent =
+    currentLanguage === "ar"
+      ? "ذكاء غذائي عربي شامل"
+      : "Pan-Arab Food Intelligence";
+
+  document.getElementById("heroText").textContent =
+    currentLanguage === "ar"
+      ? "اكتشف الأطعمة التقليدية من جميع الدول العربية الـ22 مع الأسماء العربية والإنجليزية والمكونات وحجم الحصة والمعلومات الغذائية."
+      : "Explore traditional foods from all 22 Arab countries with bilingual names, ingredients, serving sizes and nutrition information.";
+
+  document.getElementById("countryLabel").textContent =
+    currentLanguage === "ar" ? "الدول العربية" : "Arab Countries";
+
+  document.getElementById("foodLabel").textContent =
+    currentLanguage === "ar" ? "الأطعمة" : "Foods";
+
+  document.getElementById("verifiedLabel").textContent =
+    currentLanguage === "ar" ? "موثّق / مصدر" : "Verified / sourced";
+
+  document.getElementById("categoryLabel").textContent =
+    currentLanguage === "ar" ? "الفئات" : "Categories";
+
+  document.getElementById("sectionTitle").textContent =
+    currentLanguage === "ar" ? "الأطعمة العربية" : "Arab Foods";
+
+  document.getElementById("ingredientsTitle").textContent =
+    currentLanguage === "ar" ? "المكونات" : "Ingredients";
+
+  document.getElementById("servingTitle").textContent =
+    currentLanguage === "ar" ? "حجم الحصة" : "Serving";
+
+  document.getElementById("nutritionTitle").textContent =
+    currentLanguage === "ar" ? "القيم الغذائية" : "Nutrition";
+
+  document.getElementById("dataTitle").textContent =
+    currentLanguage === "ar" ? "جودة البيانات" : "Data quality";
+
+  document.getElementById("searchInput").placeholder =
+    currentLanguage === "ar"
+      ? "ابحث عن الطعام بالعربية أو الإنجليزية..."
+      : "Search food in English or Arabic...";
+
+  populateFilters();
+
+  renderFoods();
+
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+   ========================================================= */
+
+function escapeHtml(value){
+
+  return String(value)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+
+/* =========================================================
+   INIT
+   ========================================================= */
+
+document.addEventListener("keydown",event=>{
+
+  if(event.key === "Escape"){
+    closeModal();
+  }
+
+});
+
+populateFilters();
+updateStats();
+renderFoods();
+
+</script>
+
+</body>
+</html>
