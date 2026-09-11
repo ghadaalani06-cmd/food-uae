@@ -1,3532 +1,3076 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-  />
-
-  <meta
-    name="theme-color"
-    content="#6d4aff"
-  />
-
-  <meta
-    name="description"
-    content="FoodAI - AI food recognition, nutrition labels, Arabic food database and meal tracking."
-  />
-
-  <title>FoodAI - AI Food & Nutrition Tracker</title>
-
-  <style>
-    :root {
-      --primary: #6d4aff;
-      --primary-dark: #5134d9;
-      --secondary: #9b6cff;
-      --accent: #ff5fa2;
-
-      --bg: #f7f6fb;
-      --card: #ffffff;
-      --text: #1d1b26;
-      --muted: #777383;
-
-      --border: #e8e5ef;
-
-      --success: #24a148;
-      --warning: #e59b00;
-      --danger: #dc3545;
-
-      --shadow:
-        0 10px 30px rgba(43, 31, 85, 0.08);
-
-      --radius: 20px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family:
-        Inter,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Arial,
-        sans-serif;
-
-      background:
-        linear-gradient(
-          135deg,
-          #f8f7ff 0%,
-          #fdfbff 50%,
-          #f7f5ff 100%
-        );
-
-      color: var(--text);
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    img {
-      max-width: 100%;
-    }
-
-    .app {
-      min-height: 100vh;
-    }
-
-    /* =========================
-       HEADER
-    ========================= */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-
-      background:
-        rgba(255, 255, 255, 0.94);
-
-      backdrop-filter: blur(18px);
-
-      border-bottom:
-        1px solid var(--border);
-    }
-
-    .header-inner {
-      max-width: 1250px;
-      margin: auto;
-
-      padding:
-        14px 20px;
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      gap: 15px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-
-      min-width: 0;
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-
-      border-radius: 14px;
-
-      display: grid;
-      place-items: center;
-
-      background:
-        linear-gradient(
-          135deg,
-          var(--primary),
-          var(--accent)
-        );
-
-      color: white;
-
-      font-size: 21px;
-
-      box-shadow:
-        0 7px 20px
-        rgba(109, 74, 255, 0.25);
-    }
-
-    .brand-text {
-      min-width: 0;
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 19px;
-    }
-
-    .brand-subtitle {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .language-btn {
-      border: 1px solid var(--border);
-      background: white;
-
-      padding: 8px 13px;
-
-      border-radius: 12px;
-
-      font-weight: 700;
-
-      color: var(--primary);
-    }
-
-    /* =========================
-       NAVIGATION
-    ========================= */
-
-    .nav-wrap {
-      max-width: 1250px;
-      margin: auto;
-
-      padding: 10px 20px;
-    }
-
-    .nav {
-      display: flex;
-      gap: 7px;
-
-      overflow-x: auto;
-
-      scrollbar-width: none;
-    }
-
-    .nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav button {
-      flex: 0 0 auto;
-
-      border: 0;
-      background: transparent;
-
-      color: var(--muted);
-
-      padding: 10px 14px;
-
-      border-radius: 12px;
-
-      font-weight: 700;
-    }
-
-    .nav button.active {
-      background: #eeeaff;
-      color: var(--primary);
-    }
-
-    /* =========================
-       MAIN
-    ========================= */
-
-    main {
-      max-width: 1250px;
-      margin: auto;
-
-      padding:
-        25px 20px 80px;
-    }
-
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .hero {
-      border-radius: 28px;
-
-      padding: 28px;
-
-      color: white;
-
-      background:
-        linear-gradient(
-          135deg,
-          #6d4aff,
-          #8e62ff 50%,
-          #ff5fa2
-        );
-
-      box-shadow:
-        0 18px 45px
-        rgba(109, 74, 255, 0.20);
-
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      margin: 0 0 8px;
-
-      font-size:
-        clamp(25px, 5vw, 38px);
-    }
-
-    .hero p {
-      margin: 0;
-
-      max-width: 750px;
-
-      opacity: 0.93;
-
-      line-height: 1.6;
-    }
-
-    .grid {
-      display: grid;
-
-      grid-template-columns:
-        repeat(
-          auto-fit,
-          minmax(210px, 1fr)
-        );
-
-      gap: 15px;
-    }
-
-    .two-col {
-      display: grid;
-
-      grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--card);
-
-      border:
-        1px solid var(--border);
-
-      border-radius:
-        var(--radius);
-
-      padding: 20px;
-
-      box-shadow:
-        var(--shadow);
-    }
-
-    .card h2,
-    .card h3 {
-      margin-top: 0;
-    }
-
-    .section-title {
-      margin:
-        30px 0 14px;
-
-      font-size: 22px;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    /* =========================
-       STATS
-    ========================= */
-
-    .stat-card {
-      padding: 18px;
-
-      border-radius: 18px;
-
-      background: white;
-
-      border:
-        1px solid var(--border);
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .stat-value {
-      margin-top: 7px;
-
-      font-size: 27px;
-      font-weight: 800;
-    }
-
-    .stat-unit {
-      font-size: 12px;
-      color: var(--muted);
-      margin-left: 3px;
-    }
-
-    .progress {
-      height: 8px;
-
-      background: #eeeaf7;
-
-      border-radius: 100px;
-
-      overflow: hidden;
-
-      margin-top: 10px;
-    }
-
-    .progress-bar {
-      height: 100%;
-
-      width: 0%;
-
-      background:
-        linear-gradient(
-          90deg,
-          var(--primary),
-          var(--accent)
-        );
-
-      border-radius: inherit;
-
-      transition:
-        width 0.3s ease;
-    }
-
-    /* =========================
-       BUTTONS
-    ========================= */
-
-    .btn {
-      border: 0;
-
-      border-radius: 13px;
-
-      padding:
-        11px 16px;
-
-      font-weight: 800;
-
-      transition:
-        transform 0.15s ease,
-        box-shadow 0.15s ease;
-    }
-
-    .btn:hover {
-      transform:
-        translateY(-1px);
-    }
-
-    .btn-primary {
-      background:
-        linear-gradient(
-          135deg,
-          var(--primary),
-          var(--secondary)
-        );
-
-      color: white;
-
-      box-shadow:
-        0 8px 20px
-        rgba(109, 74, 255, 0.2);
-    }
-
-    .btn-secondary {
-      background: #eeeaff;
-      color: var(--primary);
-    }
-
-    .btn-light {
-      background: white;
-
-      color: var(--text);
-
-      border:
-        1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: #ffe8ec;
-      color: var(--danger);
-    }
-
-    .btn-success {
-      background: #e7f8ed;
-      color: var(--success);
-    }
-
-    .button-row {
-      display: flex;
-
-      flex-wrap: wrap;
-
-      gap: 9px;
-
-      margin-top: 15px;
-    }
-
-    /* =========================
-       FORMS
-    ========================= */
-
-    .form-grid {
-      display: grid;
-
-      grid-template-columns:
-        repeat(
-          auto-fit,
-          minmax(190px, 1fr)
-        );
-
-      gap: 14px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-
-      gap: 7px;
-    }
-
-    .field label {
-      font-size: 13px;
-
-      font-weight: 700;
-
-      color: var(--muted);
-    }
-
-    .field input,
-    .field select,
-    .field textarea,
-    .search-input {
-      width: 100%;
-
-      border:
-        1px solid var(--border);
-
-      background: white;
-
-      color: var(--text);
-
-      border-radius: 12px;
-
-      padding:
-        11px 12px;
-
-      outline: none;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus,
-    .search-input:focus {
-      border-color:
-        var(--primary);
-
-      box-shadow:
-        0 0 0 3px
-        rgba(109, 74, 255, 0.10);
-    }
-
-    /* =========================
-       FOOD TABS
-    ========================= */
-
-    .food-tabs {
-      display: grid;
-
-      grid-template-columns:
-        repeat(3, 1fr);
-
-      gap: 9px;
-
-      margin-bottom: 18px;
-    }
-
-    .food-tab {
-      border:
-        1px solid var(--border);
-
-      background: white;
-
-      border-radius: 16px;
-
-      padding: 15px 10px;
-
-      text-align: center;
-
-      font-weight: 800;
-
-      color: var(--muted);
-    }
-
-    .food-tab.active {
-      background:
-        linear-gradient(
-          135deg,
-          #eeeaff,
-          #fff0f8
-        );
-
-      color: var(--primary);
-
-      border-color:
-        #d9d0ff;
-    }
-
-    .food-panel {
-      display: none;
-    }
-
-    .food-panel.active {
-      display: block;
-    }
-
-    /* =========================
-       UPLOAD
-    ========================= */
-
-    .upload-box {
-      border:
-        2px dashed
-        #d8d1ec;
-
-      border-radius: 20px;
-
-      padding: 30px 20px;
-
-      text-align: center;
-
-      background:
-        linear-gradient(
-          180deg,
-          #fcfbff,
-          #f8f6ff
-        );
-    }
-
-    .upload-icon {
-      width: 65px;
-      height: 65px;
-
-      margin:
-        0 auto 12px;
-
-      display: grid;
-      place-items: center;
-
-      border-radius: 20px;
-
-      background: #eeeaff;
-
-      font-size: 30px;
-    }
-
-    .preview {
-      display: none;
-
-      max-height: 330px;
-
-      margin:
-        18px auto 0;
-
-      border-radius: 16px;
-
-      object-fit: contain;
-
-      border:
-        1px solid var(--border);
-    }
-
-    .preview.show {
-      display: block;
-    }
-
-    /* =========================
-       AI RESULT
-    ========================= */
-
-    .result-box {
-      margin-top: 18px;
-
-      display: none;
-    }
-
-    .result-box.show {
-      display: block;
-    }
-
-    .food-result-header {
-      display: flex;
-
-      justify-content: space-between;
-
-      align-items: flex-start;
-
-      gap: 15px;
-    }
-
-    .food-result-name {
-      font-size: 24px;
-
-      font-weight: 850;
-    }
-
-    .badge {
-      display: inline-flex;
-
-      align-items: center;
-
-      padding:
-        5px 9px;
-
-      border-radius: 100px;
-
-      background: #eeeaff;
-
-      color: var(--primary);
-
-      font-size: 11px;
-
-      font-weight: 800;
-    }
-
-    .nutrition-grid {
-      display: grid;
-
-      grid-template-columns:
-        repeat(
-          auto-fit,
-          minmax(125px, 1fr)
-        );
-
-      gap: 10px;
-
-      margin-top: 16px;
-    }
-
-    .nutrition-item {
-      padding: 13px;
-
-      border-radius: 14px;
-
-      background: #faf9fd;
-
-      border:
-        1px solid var(--border);
-    }
-
-    .nutrition-item .label {
-      font-size: 11px;
-
-      color: var(--muted);
-    }
-
-    .nutrition-item .value {
-      margin-top: 5px;
-
-      font-weight: 800;
-
-      font-size: 17px;
-    }
-
-    /* =========================
-       DATABASE
-    ========================= */
-
-    .database-tools {
-      display: grid;
-
-      grid-template-columns:
-        1fr 180px;
-
-      gap: 10px;
-
-      margin-bottom: 15px;
-    }
-
-    .food-list {
-      display: grid;
-
-      grid-template-columns:
-        repeat(
-          auto-fit,
-          minmax(250px, 1fr)
-        );
-
-      gap: 12px;
-    }
-
-    .food-item {
-      border:
-        1px solid var(--border);
-
-      background: white;
-
-      border-radius: 16px;
-
-      padding: 16px;
-
-      transition:
-        transform 0.15s ease;
-    }
-
-    .food-item:hover {
-      transform:
-        translateY(-2px);
-
-      box-shadow:
-        var(--shadow);
-    }
-
-    .food-item-top {
-      display: flex;
-
-      justify-content: space-between;
-
-      gap: 10px;
-    }
-
-    .food-name {
-      font-weight: 800;
-    }
-
-    .food-ar {
-      margin-top: 3px;
-
-      color: var(--muted);
-
-      font-size: 13px;
-
-      direction: rtl;
-    }
-
-    .food-meta {
-      display: flex;
-
-      flex-wrap: wrap;
-
-      gap: 6px;
-
-      margin-top: 10px;
-    }
-
-    .tag {
-      font-size: 10px;
-
-      background: #f0edf8;
-
-      color: #625b73;
-
-      border-radius: 100px;
-
-      padding: 4px 7px;
-    }
-
-    .database-count {
-      margin-bottom: 12px;
-
-      color: var(--muted);
-
-      font-size: 13px;
-    }
-
-    /* =========================
-       MEALS
-    ========================= */
-
-    .meal-row {
-      display: flex;
-
-      align-items: center;
-
-      justify-content: space-between;
-
-      gap: 12px;
-
-      padding:
-        13px 0;
-
-      border-bottom:
-        1px solid var(--border);
-    }
-
-    .meal-row:last-child {
-      border-bottom: 0;
-    }
-
-    .meal-name {
-      font-weight: 800;
-    }
-
-    .meal-date {
-      color: var(--muted);
-
-      font-size: 12px;
-
-      margin-top: 3px;
-    }
-
-    /* =========================
-       AI TEXT
-    ========================= */
-
-    .ai-analysis {
-      line-height: 1.7;
-
-      color: #383341;
-    }
-
-    .ai-analysis h1,
-    .ai-analysis h2,
-    .ai-analysis h3 {
-      margin-top: 20px;
-    }
-
-    .ai-analysis ul {
-      padding-left: 22px;
-    }
-
-    [dir="rtl"] .ai-analysis ul {
-      padding-left: 0;
-      padding-right: 22px;
-    }
-
-    /* =========================
-       LOADING
-    ========================= */
-
-    .loading {
-      display: none;
-
-      align-items: center;
-
-      gap: 10px;
-
-      margin-top: 15px;
-
-      color: var(--primary);
-
-      font-weight: 700;
-    }
-
-    .loading.show {
-      display: flex;
-    }
-
-    .spinner {
-      width: 20px;
-      height: 20px;
-
-      border:
-        3px solid #ddd7f5;
-
-      border-top-color:
-        var(--primary);
-
-      border-radius: 50%;
-
-      animation:
-        spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* =========================
-       EMPTY
-    ========================= */
-
-    .empty {
-      padding: 25px;
-
-      text-align: center;
-
-      color: var(--muted);
-
-      background: #faf9fd;
-
-      border-radius: 15px;
-
-      border:
-        1px dashed var(--border);
-    }
-
-    /* =========================
-       TOAST
-    ========================= */
-
-    #toast {
-      position: fixed;
-
-      left: 50%;
-      bottom: 25px;
-
-      transform:
-        translate(-50%, 120px);
-
-      background: #24202e;
-
-      color: white;
-
-      padding:
-        12px 18px;
-
-      border-radius: 14px;
-
-      z-index: 999;
-
-      opacity: 0;
-
-      transition:
-        all 0.25s ease;
-
-      max-width:
-        calc(100vw - 30px);
-
-      text-align: center;
-
-      box-shadow:
-        0 12px 30px
-        rgba(0, 0, 0, 0.2);
-    }
-
-    #toast.show {
-      opacity: 1;
-
-      transform:
-        translate(-50%, 0);
-    }
-
-    /* =========================
-       FOOTER
-    ========================= */
-
-    footer {
-      text-align: center;
-
-      color: var(--muted);
-
-      padding: 20px;
-    }
-
-    /* =========================
-       RTL
-    ========================= */
-
-    [dir="rtl"] {
-      text-align: right;
-    }
-
-    [dir="rtl"] .header-inner,
-    [dir="rtl"] .food-result-header {
-      direction: rtl;
-    }
-
-    [dir="rtl"] .stat-unit {
-      margin-left: 0;
-      margin-right: 3px;
-    }
-
-    /* =========================
-       MOBILE
-    ========================= */
-
-    @media (max-width: 760px) {
-      .header-inner {
-        padding:
-          11px 14px;
-      }
-
-      .brand-subtitle {
-        display: none;
-      }
-
-      .nav-wrap {
-        padding:
-          7px 10px;
-      }
-
-      /*
-       * Keep navigation usable on mobile,
-       * but never force a wide horizontal layout.
-       */
-      .nav {
-        display: grid;
-
-        grid-template-columns:
-          repeat(3, 1fr);
-
-        overflow: visible;
-      }
-
-      .nav button {
-        padding:
-          9px 5px;
-
-        font-size: 12px;
-      }
-
-      main {
-        padding:
-          16px 13px 60px;
-      }
-
-      .hero {
-        padding: 22px;
-
-        border-radius: 22px;
-      }
-
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-
-      .food-tabs {
-        grid-template-columns: 1fr;
-      }
-
-      .database-tools {
-        grid-template-columns: 1fr;
-      }
-
-      .food-result-header {
-        flex-direction: column;
-      }
-
-      .button-row .btn {
-        width: 100%;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#6d3df5">
+<meta name="description" content="FoodAI - AI food and nutrition tracker">
+
+<title>FoodAI — AI Food & Nutrition Tracker</title>
+
+<style>
+:root{
+  --primary:#6d3df5;
+  --primary2:#9b5cff;
+  --bg:#f7f5ff;
+  --card:#ffffff;
+  --text:#20202a;
+  --muted:#747480;
+  --border:#e9e5f5;
+  --success:#20a464;
+  --danger:#e34c65;
+  --warning:#e69b20;
+  --shadow:0 12px 35px rgba(55,30,110,.09);
+  --radius:18px;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,
+input,
+select,
+textarea{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.app{
+  min-height:100vh;
+}
+
+/* HEADER */
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.header-inner{
+  max-width:1250px;
+  margin:auto;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  font-size:22px;
+  color:var(--primary);
+}
+
+.brand-icon{
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;
+  font-size:21px;
+  box-shadow:0 8px 20px rgba(109,61,245,.25);
+}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.lang-btn,
+.icon-btn{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:12px;
+  padding:9px 12px;
+  color:var(--text);
+}
+
+.lang-btn:hover,
+.icon-btn:hover{
+  border-color:var(--primary);
+}
+
+/* NAV */
+
+.nav{
+  max-width:1250px;
+  margin:auto;
+  padding:0 20px 12px;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.nav::-webkit-scrollbar{
+  display:none;
+}
+
+.nav-btn{
+  flex:0 0 auto;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:10px 15px;
+  border-radius:12px;
+  font-weight:700;
+}
+
+.nav-btn.active{
+  background:#eee9ff;
+  color:var(--primary);
+}
+
+/* MAIN */
+
+.main{
+  max-width:1250px;
+  margin:auto;
+  padding:28px 20px 70px;
+}
+
+.section{
+  display:none;
+}
+
+.section.active{
+  display:block;
+}
+
+.page-title{
+  margin:0 0 6px;
+  font-size:30px;
+  font-weight:900;
+}
+
+.page-subtitle{
+  margin:0 0 24px;
+  color:var(--muted);
+}
+
+/* CARDS */
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:22px;
+}
+
+.grid{
+  display:grid;
+  gap:18px;
+}
+
+.grid-2{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.grid-3{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.grid-4{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+/* DASHBOARD */
+
+.hero{
+  background:linear-gradient(135deg,#5c32dc,#9d55ff);
+  color:white;
+  border-radius:25px;
+  padding:30px;
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  width:230px;
+  height:230px;
+  border-radius:50%;
+  background:rgba(255,255,255,.09);
+  right:-70px;
+  top:-80px;
+}
+
+.hero h1{
+  margin:0 0 8px;
+  font-size:32px;
+}
+
+.hero p{
+  margin:0;
+  opacity:.9;
+}
+
+.metric{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.metric-icon{
+  font-size:25px;
+}
+
+.metric-value{
+  font-size:28px;
+  font-weight:900;
+}
+
+.metric-label{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.progress{
+  height:9px;
+  background:#eeeaf7;
+  border-radius:99px;
+  overflow:hidden;
+}
+
+.progress-bar{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--primary),var(--primary2));
+  border-radius:99px;
+  transition:width .3s;
+}
+
+/* FOOD */
+
+.food-tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:18px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.food-tabs::-webkit-scrollbar{
+  display:none;
+}
+
+.food-mode-btn{
+  flex:0 0 auto;
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:12px;
+  padding:11px 15px;
+  font-weight:700;
+  color:var(--muted);
+}
+
+.food-mode-btn.active{
+  background:var(--primary);
+  color:#fff;
+  border-color:var(--primary);
+}
+
+.food-panel{
+  display:none;
+}
+
+.food-panel.active{
+  display:block;
+}
+
+/* UPLOAD */
+
+.upload-box{
+  border:2px dashed #d9d0f5;
+  background:#faf8ff;
+  border-radius:18px;
+  padding:35px 20px;
+  text-align:center;
+}
+
+.upload-icon{
+  font-size:45px;
+  margin-bottom:10px;
+}
+
+.upload-box h3{
+  margin:0 0 8px;
+}
+
+.upload-box p{
+  color:var(--muted);
+  margin:0 0 18px;
+}
+
+.file-input{
+  display:none;
+}
+
+/* BUTTONS */
+
+.btn{
+  border:0;
+  border-radius:12px;
+  padding:11px 17px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;
+}
+
+.btn-primary:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(109,61,245,.22);
+}
+
+.btn-secondary{
+  background:#eee9ff;
+  color:var(--primary);
+}
+
+.btn-danger{
+  background:#ffe9ed;
+  color:var(--danger);
+}
+
+.btn-success{
+  background:#e6f8ef;
+  color:var(--success);
+}
+
+.btn:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+/* FORM */
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.field.full{
+  grid-column:1/-1;
+}
+
+.field label{
+  font-weight:700;
+  font-size:14px;
+}
+
+.field input,
+.field select,
+.field textarea,
+.search-input{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 13px;
+  background:#fff;
+  outline:none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.search-input:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(109,61,245,.08);
+}
+
+/* PREVIEW */
+
+.preview{
+  display:none;
+  margin-top:18px;
+}
+
+.preview img{
+  width:100%;
+  max-height:350px;
+  object-fit:contain;
+  border-radius:15px;
+  background:#f5f3fa;
+}
+
+/* RESULT */
+
+.result{
+  margin-top:18px;
+}
+
+.result-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.result-title h3{
+  margin:0;
+  font-size:22px;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  border-radius:99px;
+  padding:5px 9px;
+  font-size:11px;
+  font-weight:800;
+  background:#eee9ff;
+  color:var(--primary);
+}
+
+.badge-green{
+  background:#e5f8ed;
+  color:var(--success);
+}
+
+.badge-yellow{
+  background:#fff3d7;
+  color:#a46b00;
+}
+
+.nutrition-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-top:18px;
+}
+
+.nutrition-item{
+  background:#faf9fd;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:13px;
+}
+
+.nutrition-item strong{
+  display:block;
+  font-size:19px;
+}
+
+.nutrition-item span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* SEARCH */
+
+.search-row{
+  display:flex;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.search-row .search-input{
+  flex:1;
+}
+
+.filters{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.food-list{
+  display:grid;
+  gap:10px;
+}
+
+.food-list-item{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:center;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:#fff;
+}
+
+.food-list-info{
+  min-width:0;
+}
+
+.food-list-info h4{
+  margin:0 0 4px;
+}
+
+.food-list-info p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* MEALS */
+
+.meal-item{
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:16px;
+  background:#fff;
+  margin-bottom:10px;
+}
+
+.meal-header{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.meal-header h3{
+  margin:0;
+}
+
+.meal-meta{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:5px;
+}
+
+.meal-actions{
+  display:flex;
+  gap:6px;
+  margin-top:12px;
+}
+
+/* HISTORY */
+
+.history-day{
+  margin-bottom:18px;
+}
+
+.history-day h3{
+  margin:0 0 10px;
+}
+
+/* PROFILE */
+
+.profile-summary{
+  background:linear-gradient(135deg,#f0eaff,#faf7ff);
+  border:1px solid #ddd2ff;
+  border-radius:18px;
+  padding:20px;
+  margin-top:18px;
+}
+
+.profile-number{
+  font-size:26px;
+  font-weight:900;
+  color:var(--primary);
+}
+
+/* AI */
+
+.ai-box{
+  white-space:pre-wrap;
+  line-height:1.7;
+  background:#faf9fd;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:18px;
+  margin-top:15px;
+}
+
+.loading{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+
+.spinner{
+  width:16px;
+  height:16px;
+  border:2px solid rgba(109,61,245,.2);
+  border-top-color:var(--primary);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+/* TOAST */
+
+.toast-container{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:999;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.toast{
+  max-width:350px;
+  background:#22212a;
+  color:#fff;
+  padding:13px 16px;
+  border-radius:12px;
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+  animation:toastIn .2s ease;
+}
+
+.toast.error{
+  background:#b8324a;
+}
+
+.toast.success{
+  background:#188653;
+}
+
+@keyframes toastIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+}
+
+/* EMPTY */
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:30px 10px;
+}
+
+/* RTL */
+
+[dir="rtl"]{
+  text-align:right;
+}
+
+[dir="rtl"] .header-inner,
+[dir="rtl"] .header-actions{
+  direction:rtl;
+}
+
+[dir="rtl"] .result-title,
+[dir="rtl"] .meal-header,
+[dir="rtl"] .food-list-item{
+  direction:rtl;
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+  .grid-4{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .grid-3{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .nutrition-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px){
+  .header-inner{
+    padding:12px 14px;
+  }
+
+  .nav{
+    padding:0 14px 10px;
+  }
+
+  .main{
+    padding:20px 14px 50px;
+  }
+
+  .page-title{
+    font-size:25px;
+  }
+
+  .hero{
+    padding:23px;
+  }
+
+  .hero h1{
+    font-size:27px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .field.full{
+    grid-column:auto;
+  }
+
+  .nutrition-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .search-row{
+    flex-direction:column;
+  }
+
+  .filters{
+    grid-template-columns:1fr;
+  }
+
+  .card{
+    padding:17px;
+  }
+
+  .brand span{
+    display:none;
+  }
+
+  .header-actions{
+    gap:5px;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <div class="app">
 
-  <!-- =========================
-       HEADER
-  ========================= -->
+<header class="header">
+  <div class="header-inner">
 
-  <header>
+    <div class="brand">
+      <div class="brand-icon">🍎</div>
+      <span>FoodAI</span>
+    </div>
 
-    <div class="header-inner">
+    <div class="header-actions">
+      <button class="lang-btn" id="languageBtn" type="button">
+        العربية
+      </button>
 
-      <div class="brand">
+      <button class="icon-btn" id="clearDataBtn" type="button" title="Clear data">
+        🗑️
+      </button>
+    </div>
 
-        <div class="brand-icon">
-          🍎
-        </div>
+  </div>
 
-        <div class="brand-text">
+  <nav class="nav">
 
-          <div class="brand-title">
-            FoodAI
-          </div>
+    <button class="nav-btn active" data-section="dashboard" type="button">
+      📊 <span data-i18n="dashboard">Dashboard</span>
+    </button>
 
-          <div class="brand-subtitle"
-               data-i18n="subtitle">
-            AI Food & Nutrition Tracker
-          </div>
+    <button class="nav-btn" data-section="food" type="button">
+      🍎 <span data-i18n="food">Food</span>
+    </button>
 
-        </div>
+    <button class="nav-btn" data-section="meals" type="button">
+      🍽️ <span data-i18n="meals">Meals</span>
+    </button>
 
+    <button class="nav-btn" data-section="history" type="button">
+      📅 <span data-i18n="history">History</span>
+    </button>
+
+    <button class="nav-btn" data-section="profile" type="button">
+      👤 <span data-i18n="profile">Profile</span>
+    </button>
+
+  </nav>
+</header>
+
+<main class="main">
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="section active" id="dashboard">
+
+  <div class="hero">
+    <h1 data-i18n="welcome">Welcome to FoodAI</h1>
+    <p data-i18n="welcomeSub">
+      Understand your food. Track your nutrition. Build healthier habits.
+    </p>
+  </div>
+
+  <div class="grid grid-4">
+
+    <div class="card metric">
+      <div class="metric-icon">🔥</div>
+      <div class="metric-value" id="dashCalories">—</div>
+      <div class="metric-label" data-i18n="calories">Calories</div>
+    </div>
+
+    <div class="card metric">
+      <div class="metric-icon">💪</div>
+      <div class="metric-value" id="dashProtein">—</div>
+      <div class="metric-label" data-i18n="protein">Protein</div>
+    </div>
+
+    <div class="card metric">
+      <div class="metric-icon">💧</div>
+      <div class="metric-value" id="dashWater">—</div>
+      <div class="metric-label" data-i18n="water">Water</div>
+    </div>
+
+    <div class="card metric">
+      <div class="metric-icon">⚖️</div>
+      <div class="metric-value" id="dashBMI">—</div>
+      <div class="metric-label">BMI</div>
+    </div>
+
+  </div>
+
+  <br>
+
+  <div class="grid grid-2">
+
+    <div class="card">
+
+      <h3 data-i18n="dailyCalories">Daily Calories</h3>
+
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <strong id="calorieConsumed">0</strong>
+        <span id="calorieTarget">—</span>
       </div>
 
-      <div class="header-actions">
-
-        <button
-          class="language-btn"
-          onclick="toggleLanguage()"
-          id="languageButton">
-          العربية
-        </button>
-
+      <div class="progress">
+        <div class="progress-bar" id="calorieProgress"></div>
       </div>
 
     </div>
 
-    <div class="nav-wrap">
+    <div class="card">
 
-      <nav class="nav">
+      <h3 data-i18n="dailyProtein">Daily Protein</h3>
 
-        <button
-          class="active"
-          data-page="dashboard"
-          onclick="showPage('dashboard')"
-          data-i18n="dashboard">
-          Dashboard
-        </button>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <strong id="proteinConsumed">0 g</strong>
+        <span id="proteinTarget">—</span>
+      </div>
 
-        <button
-          data-page="food"
-          onclick="showPage('food')"
-          data-i18n="food">
-          Food
-        </button>
-
-        <button
-          data-page="meals"
-          onclick="showPage('meals')"
-          data-i18n="meals">
-          Meals
-        </button>
-
-        <button
-          data-page="history"
-          onclick="showPage('history')"
-          data-i18n="history">
-          History
-        </button>
-
-        <button
-          data-page="profile"
-          onclick="showPage('profile')"
-          data-i18n="profile">
-          Profile
-        </button>
-
-      </nav>
+      <div class="progress">
+        <div class="progress-bar" id="proteinProgress"></div>
+      </div>
 
     </div>
 
-  </header>
+  </div>
+
+  <br>
+
+  <div class="card">
+
+    <h3 data-i18n="todaysNutrition">Today's Nutrition</h3>
+
+    <div class="nutrition-grid">
+
+      <div class="nutrition-item">
+        <strong id="dashCarbs">—</strong>
+        <span>Carbs</span>
+      </div>
+
+      <div class="nutrition-item">
+        <strong id="dashFat">—</strong>
+        <span>Fat</span>
+      </div>
+
+      <div class="nutrition-item">
+        <strong id="dashFiber">—</strong>
+        <span>Fiber</span>
+      </div>
+
+      <div class="nutrition-item">
+        <strong id="dashSodium">—</strong>
+        <span>Sodium</span>
+      </div>
+
+      <div class="nutrition-item">
+        <strong id="dashPotassium">—</strong>
+        <span>Potassium</span>
+      </div>
+
+      <div class="nutrition-item">
+        <strong id="dashCalcium">—</strong>
+        <span>Calcium</span>
+      </div>
+
+      <div class="nutrition-item">
+        <strong id="dashIron">—</strong>
+        <span>Iron</span>
+      </div>
+
+      <div class="nutrition-item">
+        <strong id="dashMagnesium">—</strong>
+        <span>Magnesium</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
 
-  <!-- =========================
-       MAIN
-  ========================= -->
+<!-- ================= FOOD ================= -->
 
-  <main>
+<section class="section" id="food">
 
-    <!-- =========================
-         DASHBOARD
-    ========================= -->
+  <h1 class="page-title" data-i18n="food">Food</h1>
 
-    <section
-      id="page-dashboard"
-      class="page active">
+  <p class="page-subtitle" data-i18n="foodSub">
+    Analyze food, read nutrition labels, or search the food database.
+  </p>
 
-      <div class="hero">
+  <div class="food-tabs">
 
-        <h1 data-i18n="dashboardTitle">
-          Your Nutrition Dashboard
-        </h1>
+    <button
+      class="food-mode-btn active"
+      data-food-mode="photo"
+      type="button">
+      📷 <span data-i18n="foodPhoto">Food Photo</span>
+    </button>
 
-        <p data-i18n="dashboardDescription">
-          Track your nutrition, discover food, analyze meals with AI,
-          and build healthier daily habits.
+    <button
+      class="food-mode-btn"
+      data-food-mode="label"
+      type="button">
+      🏷️ <span data-i18n="nutritionLabel">Nutrition Label</span>
+    </button>
+
+    <button
+      class="food-mode-btn"
+      data-food-mode="database"
+      type="button">
+      🔎 <span data-i18n="foodDatabase">Food Database</span>
+    </button>
+
+  </div>
+
+
+  <!-- FOOD PHOTO -->
+
+  <div class="food-panel active" id="foodPhotoPanel">
+
+    <div class="card">
+
+      <div class="upload-box">
+
+        <div class="upload-icon">🍲</div>
+
+        <h3 data-i18n="analyzeFoodPhoto">
+          Analyze Food Photo
+        </h3>
+
+        <p data-i18n="foodPhotoHelp">
+          Take a photo or upload a food image and FoodAI will identify it.
         </p>
 
-      </div>
+        <label class="btn btn-primary" for="foodPhoto">
+          📷 <span data-i18n="choosePhoto">Choose Photo</span>
+        </label>
 
-      <div class="grid">
-
-        <div class="stat-card">
-
-          <div class="stat-label"
-               data-i18n="calories">
-            Calories
-          </div>
-
-          <div class="stat-value">
-
-            <span id="dashCalories">
-              0
-            </span>
-
-            <span class="stat-unit">
-              kcal
-            </span>
-
-          </div>
-
-          <div class="progress">
-
-            <div
-              class="progress-bar"
-              id="calorieProgress">
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="stat-card">
-
-          <div class="stat-label"
-               data-i18n="protein">
-            Protein
-          </div>
-
-          <div class="stat-value">
-
-            <span id="dashProtein">
-              0
-            </span>
-
-            <span class="stat-unit">
-              g
-            </span>
-
-          </div>
-
-          <div class="progress">
-
-            <div
-              class="progress-bar"
-              id="proteinProgress">
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="stat-card">
-
-          <div class="stat-label"
-               data-i18n="water">
-            Water
-          </div>
-
-          <div class="stat-value">
-
-            <span id="dashWater">
-              0
-            </span>
-
-            <span class="stat-unit">
-              L
-            </span>
-
-          </div>
-
-          <div class="progress">
-
-            <div
-              class="progress-bar"
-              id="waterProgress">
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="stat-card">
-
-          <div class="stat-label">
-            BMI
-          </div>
-
-          <div class="stat-value"
-               id="dashBMI">
-            —
-          </div>
-
-          <div
-            class="muted"
-            id="dashBMICategory">
-            —
-          </div>
-
-        </div>
+        <input
+          class="file-input"
+          id="foodPhoto"
+          type="file"
+          accept="image/*"
+          capture="environment">
 
       </div>
 
+      <div class="preview" id="foodPreview">
+        <img id="foodPreviewImg" alt="Food preview">
 
-      <h2 class="section-title"
-          data-i18n="todayMeals">
-        Today's Meals
-      </h2>
+        <br>
 
-      <div
-        class="card"
-        id="dashboardMeals">
+        <button
+          class="btn btn-primary"
+          id="analyzeFoodBtn"
+          type="button">
+          ✨ <span data-i18n="analyze">Analyze Food</span>
+        </button>
       </div>
 
+      <div class="result" id="foodResult"></div>
 
-      <h2 class="section-title"
-          data-i18n="quickActions">
-        Quick Actions
-      </h2>
+    </div>
 
-      <div class="grid">
-
-        <div class="card">
-
-          <h3>
-            📸
-            <span data-i18n="scanFood">
-              Scan Food
-            </span>
-          </h3>
-
-          <p class="muted"
-             data-i18n="scanFoodDesc">
-            Take a photo and let Gemini identify the food.
-          </p>
-
-          <button
-            class="btn btn-primary"
-            onclick="openFoodMode('photo')"
-            data-i18n="analyzeFood">
-            Analyze Food
-          </button>
-
-        </div>
+  </div>
 
 
-        <div class="card">
+  <!-- LABEL -->
 
-          <h3>
-            🔎
-            <span data-i18n="database">
-              Food Database
-            </span>
-          </h3>
+  <div class="food-panel" id="labelPanel">
 
-          <p class="muted"
-             data-i18n="databaseDesc">
-            Search Arabic and Middle Eastern foods.
-          </p>
+    <div class="card">
 
-          <button
-            class="btn btn-secondary"
-            onclick="openFoodMode('database')"
-            data-i18n="searchFoods">
-            Search Foods
-          </button>
+      <div class="upload-box">
 
-        </div>
+        <div class="upload-icon">🏷️</div>
 
+        <h3 data-i18n="analyzeLabel">
+          Analyze Nutrition Label
+        </h3>
 
-        <div class="card">
-
-          <h3>
-            👤
-            <span data-i18n="profile">
-              Profile
-            </span>
-          </h3>
-
-          <p class="muted"
-             data-i18n="profileDesc">
-            Calculate your nutrition targets.
-          </p>
-
-          <button
-            class="btn btn-light"
-            onclick="showPage('profile')"
-            data-i18n="openProfile">
-            Open Profile
-          </button>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         FOOD
-    ========================= -->
-
-    <section
-      id="page-food"
-      class="page">
-
-      <div class="hero">
-
-        <h1 data-i18n="foodTitle">
-          Food
-        </h1>
-
-        <p data-i18n="foodDescription">
-          Analyze food photos, read nutrition labels, or search the Arabic food database.
+        <p data-i18n="labelHelp">
+          Take a clear photo of the nutrition facts label.
         </p>
 
+        <label class="btn btn-primary" for="labelPhoto">
+          📷 <span data-i18n="choosePhoto">Choose Photo</span>
+        </label>
+
+        <input
+          class="file-input"
+          id="labelPhoto"
+          type="file"
+          accept="image/*"
+          capture="environment">
+
       </div>
 
+      <div class="preview" id="labelPreview">
+        <img id="labelPreviewImg" alt="Nutrition label preview">
 
-      <div class="food-tabs">
+        <br>
 
         <button
-          class="food-tab active"
-          id="foodTab-photo"
-          onclick="openFoodMode('photo')">
-
-          📸
-
-          <br />
-
-          <span data-i18n="foodPhoto">
-            Food Photo
-          </span>
-
+          class="btn btn-primary"
+          id="analyzeLabelBtn"
+          type="button">
+          ✨ <span data-i18n="analyzeLabel">Analyze Label</span>
         </button>
+      </div>
 
+      <div class="result" id="labelResult"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- DATABASE -->
+
+  <div class="food-panel" id="databasePanel">
+
+    <div class="card">
+
+      <h3 data-i18n="searchFood">
+        Search Food Database
+      </h3>
+
+      <div class="search-row">
+
+        <input
+          id="foodSearch"
+          class="search-input"
+          type="search"
+          placeholder="Search food in English or Arabic">
 
         <button
-          class="food-tab"
-          id="foodTab-label"
-          onclick="openFoodMode('label')">
-
-          🏷️
-
-          <br />
-
-          <span data-i18n="nutritionLabel">
-            Nutrition Label
-          </span>
-
-        </button>
-
-
-        <button
-          class="food-tab"
-          id="foodTab-database"
-          onclick="openFoodMode('database')">
-
-          🔎
-
-          <br />
-
-          <span data-i18n="database">
-            Food Database
-          </span>
-
+          class="btn btn-primary"
+          id="searchFoodBtn"
+          type="button">
+          🔎 Search
         </button>
 
       </div>
 
+      <div class="filters">
 
-      <!-- =========================
-           FOOD PHOTO
-      ========================= -->
+        <select id="countryFilter">
+          <option value="">All countries</option>
+        </select>
 
-      <div
-        id="foodPanel-photo"
-        class="food-panel active">
-
-        <div class="card">
-
-          <h2 data-i18n="foodPhoto">
-            Food Photo
-          </h2>
-
-          <p class="muted"
-             data-i18n="foodPhotoDesc">
-            Take a photo or upload a food image. Gemini will identify the most likely food and estimate nutrition.
-          </p>
-
-
-          <div class="upload-box">
-
-            <div class="upload-icon">
-              📸
-            </div>
-
-            <h3 data-i18n="uploadFoodPhoto">
-              Upload Food Photo
-            </h3>
-
-            <p class="muted"
-               data-i18n="photoHint">
-              JPG, PNG or WEBP
-            </p>
-
-            <input
-              type="file"
-              id="foodPhotoInput"
-              accept="image/*"
-              capture="environment"
-              hidden
-              onchange="handleFoodPhoto(event)" />
-
-            <button
-              class="btn btn-primary"
-              onclick="document.getElementById('foodPhotoInput').click()"
-              data-i18n="choosePhoto">
-              Choose Photo
-            </button>
-
-            <img
-              id="foodPhotoPreview"
-              class="preview"
-              alt="Food preview" />
-
-          </div>
-
-
-          <div
-            class="loading"
-            id="foodLoading">
-
-            <div class="spinner"></div>
-
-            <span data-i18n="analyzing">
-              Analyzing with Gemini...
-            </span>
-
-          </div>
-
-
-          <div
-            class="result-box"
-            id="foodResult">
-
-          </div>
-
-        </div>
+        <select id="categoryFilter">
+          <option value="">All categories</option>
+        </select>
 
       </div>
 
+      <div class="food-list" id="databaseResults"></div>
 
-      <!-- =========================
-           NUTRITION LABEL
-      ========================= -->
+    </div>
 
-      <div
-        id="foodPanel-label"
-        class="food-panel">
+  </div>
 
-        <div class="card">
-
-          <h2 data-i18n="nutritionLabel">
-            Nutrition Label
-          </h2>
-
-          <p class="muted"
-             data-i18n="labelDesc">
-            Photograph a nutrition label and Gemini will extract the values that are actually visible.
-          </p>
+</section>
 
 
-          <div class="upload-box">
+<!-- ================= MEALS ================= -->
 
-            <div class="upload-icon">
-              🏷️
-            </div>
+<section class="section" id="meals">
 
-            <h3 data-i18n="uploadLabel">
-              Upload Nutrition Label
-            </h3>
+  <h1 class="page-title" data-i18n="meals">
+    Meals
+  </h1>
 
-            <p class="muted">
-              JPG, PNG or WEBP
-            </p>
+  <p class="page-subtitle">
+    Your saved meals and nutrition.
+  </p>
 
-            <input
-              type="file"
-              id="labelPhotoInput"
-              accept="image/*"
-              capture="environment"
-              hidden
-              onchange="handleLabelPhoto(event)" />
+  <div id="mealList"></div>
 
-            <button
-              class="btn btn-primary"
-              onclick="document.getElementById('labelPhotoInput').click()"
-              data-i18n="choosePhoto">
-              Choose Photo
-            </button>
-
-            <img
-              id="labelPhotoPreview"
-              class="preview"
-              alt="Nutrition label preview" />
-
-          </div>
+</section>
 
 
-          <div
-            class="loading"
-            id="labelLoading">
+<!-- ================= HISTORY ================= -->
 
-            <div class="spinner"></div>
+<section class="section" id="history">
 
-            <span data-i18n="readingLabel">
-              Reading nutrition label...
-            </span>
+  <h1 class="page-title" data-i18n="history">
+    History
+  </h1>
 
-          </div>
+  <p class="page-subtitle">
+    Review your nutrition history.
+  </p>
+
+  <div id="historyList"></div>
+
+</section>
 
 
-          <div
-            class="result-box"
-            id="labelResult">
-          </div>
+<!-- ================= PROFILE ================= -->
 
-        </div>
+<section class="section" id="profile">
 
+  <h1 class="page-title" data-i18n="profile">
+    Profile
+  </h1>
+
+  <p class="page-subtitle">
+    Calculate your nutrition targets and get AI guidance.
+  </p>
+
+  <div class="card">
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Age</label>
+        <input id="age" type="number" min="1" max="120">
       </div>
 
-
-      <!-- =========================
-           DATABASE
-      ========================= -->
-
-      <div
-        id="foodPanel-database"
-        class="food-panel">
-
-        <div class="card">
-
-          <h2 data-i18n="database">
-            Food Database
-          </h2>
-
-          <p class="muted"
-             data-i18n="databaseLongDesc">
-            Search foods and dishes from all 22 Arab League countries.
-          </p>
-
-
-          <div class="database-tools">
-
-            <input
-              id="foodSearch"
-              class="search-input"
-              type="search"
-              placeholder="Search food, Arabic name or country..."
-              oninput="renderDatabase()" />
-
-            <select
-              id="countryFilter"
-              onchange="renderDatabase()">
-
-              <option value="">
-                All Countries
-              </option>
-
-            </select>
-
-          </div>
-
-
-          <div
-            class="database-count"
-            id="databaseCount">
-          </div>
-
-
-          <div
-            class="food-list"
-            id="foodList">
-          </div>
-
-        </div>
-
+      <div class="field">
+        <label>Sex</label>
+        <select id="sex">
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+        </select>
       </div>
 
-    </section>
-
-
-    <!-- =========================
-         MEALS
-    ========================= -->
-
-    <section
-      id="page-meals"
-      class="page">
-
-      <div class="hero">
-
-        <h1 data-i18n="mealsTitle">
-          Meal Tracker
-        </h1>
-
-        <p data-i18n="mealsDescription">
-          Add foods to today's meals and track your nutrition.
-        </p>
-
+      <div class="field">
+        <label>Height (cm)</label>
+        <input id="height" type="number" min="50" max="250">
       </div>
 
-
-      <div class="two-col">
-
-        <div class="card">
-
-          <h2 data-i18n="addMeal">
-            Add Meal
-          </h2>
-
-          <div class="form-grid">
-
-            <div class="field">
-
-              <label data-i18n="mealName">
-                Food
-              </label>
-
-              <input
-                id="mealName"
-                placeholder="e.g. Chicken Machboos" />
-
-            </div>
-
-
-            <div class="field">
-
-              <label data-i18n="mealType">
-                Meal Type
-              </label>
-
-              <select id="mealType">
-
-                <option value="Breakfast">
-                  Breakfast
-                </option>
-
-                <option value="Lunch">
-                  Lunch
-                </option>
-
-                <option value="Dinner">
-                  Dinner
-                </option>
-
-                <option value="Snack">
-                  Snack
-                </option>
-
-              </select>
-
-            </div>
-
-
-            <div class="field">
-
-              <label>
-                Calories
-              </label>
-
-              <input
-                id="mealCalories"
-                type="number"
-                min="0"
-                placeholder="0" />
-
-            </div>
-
-
-            <div class="field">
-
-              <label>
-                Protein (g)
-              </label>
-
-              <input
-                id="mealProtein"
-                type="number"
-                min="0"
-                placeholder="0" />
-
-            </div>
-
-
-            <div class="field">
-
-              <label>
-                Carbs (g)
-              </label>
-
-              <input
-                id="mealCarbs"
-                type="number"
-                min="0"
-                placeholder="0" />
-
-            </div>
-
-
-            <div class="field">
-
-              <label>
-                Fat (g)
-              </label>
-
-              <input
-                id="mealFat"
-                type="number"
-                min="0"
-                placeholder="0" />
-
-            </div>
-
-          </div>
-
-
-          <div class="button-row">
-
-            <button
-              class="btn btn-primary"
-              onclick="addMeal()"
-              data-i18n="addMeal">
-              Add Meal
-            </button>
-
-          </div>
-
-        </div>
-
-
-        <div class="card">
-
-          <h2 data-i18n="today">
-            Today
-          </h2>
-
-          <div
-            id="mealSummary">
-          </div>
-
-        </div>
-
+      <div class="field">
+        <label>Current Weight (kg)</label>
+        <input id="weight" type="number" min="20" max="400" step=".1">
       </div>
 
-
-      <div class="card"
-           style="margin-top:20px">
-
-        <h2 data-i18n="mealHistory">
-          Meal History
-        </h2>
-
-        <div id="mealList">
-        </div>
-
+      <div class="field">
+        <label>Target Weight (kg)</label>
+        <input id="targetWeight" type="number" min="20" max="400" step=".1">
       </div>
 
-    </section>
-
-
-    <!-- =========================
-         HISTORY
-    ========================= -->
-
-    <section
-      id="page-history"
-      class="page">
-
-      <div class="hero">
-
-        <h1 data-i18n="historyTitle">
-          Nutrition History
-        </h1>
-
-        <p data-i18n="historyDescription">
-          Review your saved meals and nutrition records.
-        </p>
-
+      <div class="field">
+        <label>Activity</label>
+        <select id="activity">
+          <option value="1.2">Sedentary</option>
+          <option value="1.375">Lightly active</option>
+          <option value="1.55">Moderately active</option>
+          <option value="1.725">Very active</option>
+          <option value="1.9">Extremely active</option>
+        </select>
       </div>
 
-
-      <div class="card">
-
-        <div
-          id="historyList">
-        </div>
-
+      <div class="field full">
+        <label>Goal</label>
+        <select id="goal">
+          <option value="lose">Lose weight</option>
+          <option value="maintain">Maintain weight</option>
+          <option value="gain">Gain weight</option>
+        </select>
       </div>
 
-    </section>
+    </div>
+
+    <br>
+
+    <button
+      class="btn btn-primary"
+      id="calculateProfileBtn"
+      type="button">
+      Calculate My Targets
+    </button>
+
+  </div>
 
 
-    <!-- =========================
-         PROFILE
-    ========================= -->
+  <div class="profile-summary" id="profileSummary" style="display:none">
 
-    <section
-      id="page-profile"
-      class="page">
+    <div class="grid grid-4">
 
-      <div class="hero">
-
-        <h1 data-i18n="profileTitle">
-          Your Nutrition Profile
-        </h1>
-
-        <p data-i18n="profileDescription">
-          Calculate your BMI, BMR, estimated maintenance calories and daily targets.
-        </p>
-
+      <div>
+        <small>BMI</small>
+        <div class="profile-number" id="profileBMI">—</div>
       </div>
 
-
-      <div class="two-col">
-
-        <div class="card">
-
-          <h2 data-i18n="personalInfo">
-            Personal Information
-          </h2>
-
-
-          <div class="form-grid">
-
-            <div class="field">
-
-              <label data-i18n="age">
-                Age
-              </label>
-
-              <input
-                id="age"
-                type="number"
-                min="13"
-                max="120" />
-
-            </div>
-
-
-            <div class="field">
-
-              <label data-i18n="sex">
-                Sex
-              </label>
-
-              <select id="sex">
-
-                <option value="female"
-                        data-i18n="female">
-                  Female
-                </option>
-
-                <option value="male"
-                        data-i18n="male">
-                  Male
-                </option>
-
-              </select>
-
-            </div>
-
-
-            <div class="field">
-
-              <label data-i18n="height">
-                Height (cm)
-              </label>
-
-              <input
-                id="height"
-                type="number"
-                min="100"
-                max="250" />
-
-            </div>
-
-
-            <div class="field">
-
-              <label data-i18n="weight">
-                Current Weight (kg)
-              </label>
-
-              <input
-                id="weight"
-                type="number"
-                min="30"
-                max="400"
-                step="0.1" />
-
-            </div>
-
-
-            <div class="field">
-
-              <label data-i18n="targetWeight">
-                Target Weight (kg)
-              </label>
-
-              <input
-                id="targetWeight"
-                type="number"
-                min="30"
-                max="400"
-                step="0.1" />
-
-            </div>
-
-
-            <div class="field">
-
-              <label data-i18n="activity">
-                Activity
-              </label>
-
-              <select id="activity">
-
-                <option value="1.2">
-                  Sedentary
-                </option>
-
-                <option value="1.375">
-                  Lightly Active
-                </option>
-
-                <option value="1.55">
-                  Moderately Active
-                </option>
-
-                <option value="1.725">
-                  Very Active
-                </option>
-
-                <option value="1.9">
-                  Extremely Active
-                </option>
-
-              </select>
-
-            </div>
-
-
-            <div class="field">
-
-              <label data-i18n="goal">
-                Goal
-              </label>
-
-              <select id="goal">
-
-                <option value="lose"
-                        data-i18n="loseWeight">
-                  Lose Weight
-                </option>
-
-                <option value="maintain"
-                        data-i18n="maintainWeight">
-                  Maintain Weight
-                </option>
-
-                <option value="gain"
-                        data-i18n="gainWeight">
-                  Gain Weight
-                </option>
-
-              </select>
-
-            </div>
-
-          </div>
-
-
-          <div class="button-row">
-
-            <button
-              class="btn btn-primary"
-              onclick="calculateProfile()"
-              data-i18n="calculate">
-              Calculate
-            </button>
-
-            <button
-              class="btn btn-secondary"
-              onclick="analyzeProfileWithGemini()"
-              data-i18n="aiAnalysis">
-              AI Analysis
-            </button>
-
-          </div>
-
-        </div>
-
-
-        <div class="card">
-
-          <h2 data-i18n="yourNumbers">
-            Your Numbers
-          </h2>
-
-
-          <div class="nutrition-grid">
-
-            <div class="nutrition-item">
-
-              <div class="label">
-                BMI
-              </div>
-
-              <div
-                class="value"
-                id="profileBMI">
-                —
-              </div>
-
-            </div>
-
-
-            <div class="nutrition-item">
-
-              <div class="label">
-                BMR
-              </div>
-
-              <div
-                class="value"
-                id="profileBMR">
-                —
-              </div>
-
-            </div>
-
-
-            <div class="nutrition-item">
-
-              <div class="label">
-                TDEE
-              </div>
-
-              <div
-                class="value"
-                id="profileTDEE">
-                —
-              </div>
-
-            </div>
-
-
-            <div class="nutrition-item">
-
-              <div class="label">
-                Calories
-              </div>
-
-              <div
-                class="value"
-                id="profileCalories">
-                —
-              </div>
-
-            </div>
-
-
-            <div class="nutrition-item">
-
-              <div class="label">
-                Protein
-              </div>
-
-              <div
-                class="value"
-                id="profileProtein">
-                —
-              </div>
-
-            </div>
-
-
-            <div class="nutrition-item">
-
-              <div class="label">
-                Water
-              </div>
-
-              <div
-                class="value"
-                id="profileWater">
-                —
-              </div>
-
-            </div>
-
-          </div>
-
-
-          <div
-            class="card"
-            style="
-              margin-top:15px;
-              background:#faf9fd;
-            ">
-
-            <strong
-              id="profileBMICategory">
-              —
-            </strong>
-
-          </div>
-
-        </div>
-
+      <div>
+        <small>BMR</small>
+        <div class="profile-number" id="profileBMR">—</div>
       </div>
 
-
-      <div
-        class="card"
-        style="margin-top:20px">
-
-        <h2 data-i18n="geminiProfile">
-          Gemini Profile Analysis
-        </h2>
-
-        <div
-          class="loading"
-          id="profileLoading">
-
-          <div class="spinner"></div>
-
-          <span data-i18n="analyzingProfile">
-            Analyzing your profile...
-          </span>
-
-        </div>
-
-        <div
-          id="profileAIResult"
-          class="ai-analysis muted">
-
-          <span data-i18n="profileAIHint">
-            Calculate your profile first, then run AI Analysis.
-          </span>
-
-        </div>
-
+      <div>
+        <small>TDEE</small>
+        <div class="profile-number" id="profileTDEE">—</div>
       </div>
 
-    </section>
+      <div>
+        <small>Calories</small>
+        <div class="profile-number" id="profileCalories">—</div>
+      </div>
 
-  </main>
+    </div>
+
+    <br>
+
+    <div class="grid grid-2">
+
+      <div>
+        <strong>Protein target</strong>
+        <div id="profileProtein">—</div>
+      </div>
+
+      <div>
+        <strong>Water target</strong>
+        <div id="profileWater">—</div>
+      </div>
+
+    </div>
+
+  </div>
 
 
-  <footer>
-    FoodAI · AI Food & Nutrition Tracker
-  </footer>
+  <br>
+
+  <div class="card">
+
+    <h3>🤖 AI Profile Analysis</h3>
+
+    <p style="color:var(--muted)">
+      FoodAI can explain your calculated targets and provide general
+      nutrition guidance based on your profile.
+    </p>
+
+    <button
+      class="btn btn-primary"
+      id="profileAIButton"
+      type="button">
+      ✨ Analyze My Profile
+    </button>
+
+    <div id="profileAIResult"></div>
+
+  </div>
+
+</section>
+
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
 
 </div>
 
 
-<div id="toast"></div>
-
-
 <script>
-/* =========================================================
-   FOODAI
-   Main frontend application
-========================================================= */
+
+/* ============================================================
+   FOODAI FRONTEND
+   ============================================================ */
+
+const state = {
+
+  language:
+    localStorage.getItem("foodai_language") || "en",
+
+  activeSection:"dashboard",
+
+  foodMode:"photo",
+
+  profile:
+    load("foodai_profile",{}),
+
+  meals:
+    load("foodai_meals",[]),
+
+  foodResult:null,
+
+  labelResult:null
+
+};
 
 
-/* =========================================================
+function load(key,fallback){
+
+  try{
+
+    const value =
+      JSON.parse(localStorage.getItem(key));
+
+    return value ?? fallback;
+
+  }catch{
+
+    return fallback;
+
+  }
+
+}
+
+
+function save(key,value){
+
+  localStorage.setItem(
+    key,
+    JSON.stringify(value)
+  );
+
+}
+
+
+/* ============================================================
    TRANSLATIONS
-========================================================= */
+   ============================================================ */
 
 const translations = {
 
-  en: {
+  en:{
 
-    subtitle:
-      "AI Food & Nutrition Tracker",
+    dashboard:"Dashboard",
+    food:"Food",
+    meals:"Meals",
+    history:"History",
+    profile:"Profile",
 
-    dashboard:
-      "Dashboard",
+    welcome:"Welcome to FoodAI",
+    welcomeSub:
+      "Understand your food. Track your nutrition. Build healthier habits.",
 
-    food:
-      "Food",
+    calories:"Calories",
+    protein:"Protein",
+    water:"Water",
 
-    meals:
-      "Meals",
+    dailyCalories:"Daily Calories",
+    dailyProtein:"Daily Protein",
+    todaysNutrition:"Today's Nutrition",
 
-    history:
-      "History",
+    foodSub:
+      "Analyze food, read nutrition labels, or search the food database.",
 
-    profile:
-      "Profile",
+    foodPhoto:"Food Photo",
+    nutritionLabel:"Nutrition Label",
+    foodDatabase:"Food Database",
 
-    dashboardTitle:
-      "Your Nutrition Dashboard",
+    analyzeFoodPhoto:"Analyze Food Photo",
+    foodPhotoHelp:
+      "Take a photo or upload a food image and FoodAI will identify it.",
 
-    dashboardDescription:
-      "Track your nutrition, discover food, analyze meals with AI, and build healthier daily habits.",
+    choosePhoto:"Choose Photo",
+    analyze:"Analyze Food",
 
-    calories:
-      "Calories",
+    analyzeLabel:"Analyze Nutrition Label",
 
-    protein:
-      "Protein",
+    labelHelp:
+      "Take a clear photo of the nutrition facts label.",
 
-    water:
-      "Water",
-
-    todayMeals:
-      "Today's Meals",
-
-    quickActions:
-      "Quick Actions",
-
-    scanFood:
-      "Scan Food",
-
-    scanFoodDesc:
-      "Take a photo and let Gemini identify the food.",
-
-    analyzeFood:
-      "Analyze Food",
-
-    database:
-      "Food Database",
-
-    databaseDesc:
-      "Search Arabic and Middle Eastern foods.",
-
-    databaseLongDesc:
-      "Search foods and dishes from all 22 Arab League countries.",
-
-    searchFoods:
-      "Search Foods",
-
-    profileDesc:
-      "Calculate your nutrition targets.",
-
-    openProfile:
-      "Open Profile",
-
-    foodTitle:
-      "Food",
-
-    foodDescription:
-      "Analyze food photos, read nutrition labels, or search the Arabic food database.",
-
-    foodPhoto:
-      "Food Photo",
-
-    nutritionLabel:
-      "Nutrition Label",
-
-    foodPhotoDesc:
-      "Take a photo or upload a food image. Gemini will identify the most likely food and estimate nutrition.",
-
-    uploadFoodPhoto:
-      "Upload Food Photo",
-
-    uploadLabel:
-      "Upload Nutrition Label",
-
-    photoHint:
-      "JPG, PNG or WEBP",
-
-    choosePhoto:
-      "Choose Photo",
-
-    analyzing:
-      "Analyzing with Gemini...",
-
-    readingLabel:
-      "Reading nutrition label...",
-
-    labelDesc:
-      "Photograph a nutrition label and Gemini will extract the values that are actually visible.",
-
-    mealsTitle:
-      "Meal Tracker",
-
-    mealsDescription:
-      "Add foods to today's meals and track your nutrition.",
-
-    addMeal:
-      "Add Meal",
-
-    mealName:
-      "Food",
-
-    mealType:
-      "Meal Type",
-
-    today:
-      "Today",
-
-    mealHistory:
-      "Meal History",
-
-    historyTitle:
-      "Nutrition History",
-
-    historyDescription:
-      "Review your saved meals and nutrition records.",
-
-    profileTitle:
-      "Your Nutrition Profile",
-
-    profileDescription:
-      "Calculate your BMI, BMR, estimated maintenance calories and daily targets.",
-
-    personalInfo:
-      "Personal Information",
-
-    age:
-      "Age",
-
-    sex:
-      "Sex",
-
-    female:
-      "Female",
-
-    male:
-      "Male",
-
-    height:
-      "Height (cm)",
-
-    weight:
-      "Current Weight (kg)",
-
-    targetWeight:
-      "Target Weight (kg)",
-
-    activity:
-      "Activity",
-
-    goal:
-      "Goal",
-
-    loseWeight:
-      "Lose Weight",
-
-    maintainWeight:
-      "Maintain Weight",
-
-    gainWeight:
-      "Gain Weight",
-
-    calculate:
-      "Calculate",
-
-    aiAnalysis:
-      "AI Analysis",
-
-    yourNumbers:
-      "Your Numbers",
-
-    geminiProfile:
-      "Gemini Profile Analysis",
-
-    analyzingProfile:
-      "Analyzing your profile...",
-
-    profileAIHint:
-      "Calculate your profile first, then run AI Analysis."
+    searchFood:"Search Food Database"
 
   },
 
-  ar: {
+  ar:{
 
-    subtitle:
-      "متتبع الطعام والتغذية بالذكاء الاصطناعي",
+    dashboard:"لوحة التحكم",
+    food:"الطعام",
+    meals:"الوجبات",
+    history:"السجل",
+    profile:"الملف الشخصي",
 
-    dashboard:
-      "لوحة التحكم",
+    welcome:"مرحباً بك في FoodAI",
+    welcomeSub:
+      "افهم طعامك وتابع تغذيتك وابنِ عادات صحية أفضل.",
 
-    food:
-      "الطعام",
+    calories:"السعرات",
+    protein:"البروتين",
+    water:"الماء",
 
-    meals:
-      "الوجبات",
+    dailyCalories:"السعرات اليومية",
+    dailyProtein:"البروتين اليومي",
+    todaysNutrition:"تغذية اليوم",
 
-    history:
-      "السجل",
+    foodSub:
+      "حلل الطعام أو اقرأ بطاقة التغذية أو ابحث في قاعدة البيانات.",
 
-    profile:
-      "الملف الشخصي",
+    foodPhoto:"صورة الطعام",
+    nutritionLabel:"بطاقة التغذية",
+    foodDatabase:"قاعدة الطعام",
 
-    dashboardTitle:
-      "لوحة التغذية الخاصة بك",
+    analyzeFoodPhoto:"تحليل صورة الطعام",
+    foodPhotoHelp:
+      "التقط صورة للطعام وسيقوم FoodAI بالتعرف عليه.",
 
-    dashboardDescription:
-      "تتبعي التغذية، اكتشفي الأطعمة، وحللي الوجبات باستخدام الذكاء الاصطناعي.",
+    choosePhoto:"اختيار صورة",
+    analyze:"تحليل الطعام",
 
-    calories:
-      "السعرات",
+    analyzeLabel:"تحليل بطاقة التغذية",
 
-    protein:
-      "البروتين",
+    labelHelp:
+      "التقط صورة واضحة لبطاقة الحقائق الغذائية.",
 
-    water:
-      "الماء",
-
-    todayMeals:
-      "وجبات اليوم",
-
-    quickActions:
-      "إجراءات سريعة",
-
-    scanFood:
-      "تصوير الطعام",
-
-    scanFoodDesc:
-      "التقطي صورة ودعي Gemini يتعرف على الطعام.",
-
-    analyzeFood:
-      "تحليل الطعام",
-
-    database:
-      "قاعدة بيانات الطعام",
-
-    databaseDesc:
-      "ابحثي عن الأطعمة العربية والشرق أوسطية.",
-
-    databaseLongDesc:
-      "ابحثي عن الأطعمة والأطباق من جميع الدول العربية الـ22.",
-
-    searchFoods:
-      "البحث عن الطعام",
-
-    profileDesc:
-      "احسبي أهدافك الغذائية.",
-
-    openProfile:
-      "فتح الملف",
-
-    foodTitle:
-      "الطعام",
-
-    foodDescription:
-      "حللي صور الطعام، اقرئي الملصقات الغذائية، أو ابحثي في قاعدة بيانات الطعام العربي.",
-
-    foodPhoto:
-      "صورة الطعام",
-
-    nutritionLabel:
-      "الملصق الغذائي",
-
-    foodPhotoDesc:
-      "التقطي أو ارفعي صورة للطعام وسيحاول Gemini التعرف عليه وتقدير التغذية.",
-
-    uploadFoodPhoto:
-      "رفع صورة الطعام",
-
-    uploadLabel:
-      "رفع صورة الملصق الغذائي",
-
-    photoHint:
-      "JPG أو PNG أو WEBP",
-
-    choosePhoto:
-      "اختيار صورة",
-
-    analyzing:
-      "جاري التحليل باستخدام Gemini...",
-
-    readingLabel:
-      "جاري قراءة الملصق الغذائي...",
-
-    labelDesc:
-      "صوري الملصق الغذائي وسيستخرج Gemini القيم الظاهرة فعلياً.",
-
-    mealsTitle:
-      "متتبع الوجبات",
-
-    mealsDescription:
-      "أضيفي الأطعمة إلى وجبات اليوم وتابعي التغذية.",
-
-    addMeal:
-      "إضافة وجبة",
-
-    mealName:
-      "الطعام",
-
-    mealType:
-      "نوع الوجبة",
-
-    today:
-      "اليوم",
-
-    mealHistory:
-      "سجل الوجبات",
-
-    historyTitle:
-      "سجل التغذية",
-
-    historyDescription:
-      "راجعي الوجبات والسجلات الغذائية المحفوظة.",
-
-    profileTitle:
-      "ملفك الغذائي",
-
-    profileDescription:
-      "احسبي مؤشر كتلة الجسم ومعدل الأيض والسعرات والأهداف اليومية.",
-
-    personalInfo:
-      "المعلومات الشخصية",
-
-    age:
-      "العمر",
-
-    sex:
-      "الجنس",
-
-    female:
-      "أنثى",
-
-    male:
-      "ذكر",
-
-    height:
-      "الطول (سم)",
-
-    weight:
-      "الوزن الحالي (كغ)",
-
-    targetWeight:
-      "الوزن المستهدف (كغ)",
-
-    activity:
-      "النشاط",
-
-    goal:
-      "الهدف",
-
-    loseWeight:
-      "خسارة الوزن",
-
-    maintainWeight:
-      "الحفاظ على الوزن",
-
-    gainWeight:
-      "زيادة الوزن",
-
-    calculate:
-      "حساب",
-
-    aiAnalysis:
-      "تحليل بالذكاء الاصطناعي",
-
-    yourNumbers:
-      "أرقامك",
-
-    geminiProfile:
-      "تحليل الملف بواسطة Gemini",
-
-    analyzingProfile:
-      "جاري تحليل ملفك...",
-
-    profileAIHint:
-      "احسبي ملفك أولاً ثم شغلي تحليل الذكاء الاصطناعي."
+    searchFood:"البحث في قاعدة الطعام"
 
   }
 
 };
 
 
-/* =========================================================
-   STATE
-========================================================= */
-
-let currentLanguage =
-  localStorage.getItem("foodai_language") || "en";
-
-let currentFoodMode =
-  "photo";
-
-let currentFoodResult =
-  null;
-
-let currentLabelResult =
-  null;
-
-let profileData =
-  JSON.parse(
-    localStorage.getItem("foodai_profile") || "null"
-  );
-
-let meals =
-  JSON.parse(
-    localStorage.getItem("foodai_meals") || "[]"
-  );
-
-
-/* =========================================================
-   ARAB COUNTRIES
-========================================================= */
-
-const arabCountries = [
-
-  {
-    code: "DZ",
-    en: "Algeria",
-    ar: "الجزائر"
-  },
-
-  {
-    code: "BH",
-    en: "Bahrain",
-    ar: "البحرين"
-  },
-
-  {
-    code: "KM",
-    en: "Comoros",
-    ar: "جزر القمر"
-  },
-
-  {
-    code: "DJ",
-    en: "Djibouti",
-    ar: "جيبوتي"
-  },
-
-  {
-    code: "EG",
-    en: "Egypt",
-    ar: "مصر"
-  },
-
-  {
-    code: "IQ",
-    en: "Iraq",
-    ar: "العراق"
-  },
-
-  {
-    code: "JO",
-    en: "Jordan",
-    ar: "الأردن"
-  },
-
-  {
-    code: "KW",
-    en: "Kuwait",
-    ar: "الكويت"
-  },
-
-  {
-    code: "LB",
-    en: "Lebanon",
-    ar: "لبنان"
-  },
-
-  {
-    code: "LY",
-    en: "Libya",
-    ar: "ليبيا"
-  },
-
-  {
-    code: "MR",
-    en: "Mauritania",
-    ar: "موريتانيا"
-  },
-
-  {
-    code: "MA",
-    en: "Morocco",
-    ar: "المغرب"
-  },
-
-  {
-    code: "OM",
-    en: "Oman",
-    ar: "عُمان"
-  },
-
-  {
-    code: "PS",
-    en: "Palestine",
-    ar: "فلسطين"
-  },
-
-  {
-    code: "QA",
-    en: "Qatar",
-    ar: "قطر"
-  },
-
-  {
-    code: "SA",
-    en: "Saudi Arabia",
-    ar: "السعودية"
-  },
-
-  {
-    code: "SO",
-    en: "Somalia",
-    ar: "الصومال"
-  },
-
-  {
-    code: "SD",
-    en: "Sudan",
-    ar: "السودان"
-  },
-
-  {
-    code: "SY",
-    en: "Syria",
-    ar: "سوريا"
-  },
-
-  {
-    code: "TN",
-    en: "Tunisia",
-    ar: "تونس"
-  },
-
-  {
-    code: "AE",
-    en: "United Arab Emirates",
-    ar: "الإمارات"
-  },
-
-  {
-    code: "YE",
-    en: "Yemen",
-    ar: "اليمن"
-  }
-
-];
-
-
-/* =========================================================
-   ARAB FOOD DATABASE
-   Nutrition is intentionally null when not verified.
-========================================================= */
-
-const FOOD_DATABASE = [
-
-  /* ================= ALGERIA ================= */
-
-  ["Algeria","الجزائر","Couscous","كسكس","grain","north_africa"],
-  ["Algeria","الجزائر","Rechta","رشتة","noodles","north_africa"],
-  ["Algeria","الجزائر","Chakhchoukha","شخشوخة","bread","north_africa"],
-  ["Algeria","الجزائر","Chorba Frik","شوربة فريك","soup","north_africa"],
-  ["Algeria","الجزائر","Mhajeb","محاجب","bread","north_africa"],
-  ["Algeria","الجزائر","Baghrir","بغرير","pancake","north_africa"],
-  ["Algeria","الجزائر","Tajine Zitoun","طاجين الزيتون","stew","north_africa"],
-  ["Algeria","الجزائر","Dolma","دولمة","vegetable","north_africa"],
-
-  /* ================= BAHRAIN ================= */
-
-  ["Bahrain","البحرين","Machboos","مكبوس","rice","gulf"],
-  ["Bahrain","البحرين","Muhammar","محمر","rice","gulf"],
-  ["Bahrain","البحرين","Balaleet","بلاليط","noodles","gulf"],
-  ["Bahrain","البحرين","Harees","هريس","porridge","gulf"],
-  ["Bahrain","البحرين","Thareed","ثريد","bread","gulf"],
-  ["Bahrain","البحرين","Chicken Salona","صالونة دجاج","stew","gulf"],
-  ["Bahrain","البحرين","Qouzi","قوزي","rice","gulf"],
-  ["Bahrain","البحرين","Khabeesa","خبيصة","dessert","gulf"],
-
-  /* ================= COMOROS ================= */
-
-  ["Comoros","جزر القمر","Pilao","بيلاو","rice","africa"],
-  ["Comoros","جزر القمر","Coconut Rice","أرز بجوز الهند","rice","africa"],
-  ["Comoros","جزر القمر","Mataba","ماتابا","leaf_dish","africa"],
-  ["Comoros","جزر القمر","Langouste à la Vanille","جراد البحر بالفانيليا","seafood","africa"],
-  ["Comoros","جزر القمر","Chicken Curry","كاري الدجاج","curry","africa"],
-  ["Comoros","جزر القمر","Banana Fritters","فطائر الموز","dessert","africa"],
-
-  /* ================= DJIBOUTI ================= */
-
-  ["Djibouti","جيبوتي","Skoudehkaris","سكوده كاريس","rice","horn_of_africa"],
-  ["Djibouti","جيبوتي","Fah-fah","فه فح","soup","horn_of_africa"],
-  ["Djibouti","جيبوتي","Lahoh","لحّوح","bread","horn_of_africa"],
-  ["Djibouti","جيبوتي","Sambusa","سمبوسة","pastry","horn_of_africa"],
-  ["Djibouti","جيبوتي","Rice with Meat","أرز باللحم","rice","horn_of_africa"],
-
-  /* ================= EGYPT ================= */
-
-  ["Egypt","مصر","Koshari","كشري","rice","north_africa"],
-  ["Egypt","مصر","Ful Medames","فول مدمس","legume","north_africa"],
-  ["Egypt","مصر","Taameya","طعمية","legume","north_africa"],
-  ["Egypt","مصر","Molokhia","ملوخية","vegetable","north_africa"],
-  ["Egypt","مصر","Fattah","فتة","rice","north_africa"],
-  ["Egypt","مصر","Mahshi","محشي","vegetable","north_africa"],
-  ["Egypt","مصر","Feteer Meshaltet","فطير مشلتت","pastry","north_africa"],
-  ["Egypt","مصر","Kebda Eskandarani","كبدة إسكندراني","meat","north_africa"],
-  ["Egypt","مصر","Hamam Mahshi","حمام محشي","meat","north_africa"],
-  ["Egypt","مصر","Hawawshi","حواوشي","bread","north_africa"],
-  ["Egypt","مصر","Roz Bel Laban","رز بلبن","dessert","north_africa"],
-  ["Egypt","مصر","Basbousa","بسبوسة","dessert","north_africa"],
-
-  /* ================= IRAQ ================= */
-
-  ["Iraq","العراق","Masgouf","مسكوف","fish","mesopotamia"],
-  ["Iraq","العراق","Quzi","قوزي","rice","mesopotamia"],
-  ["Iraq","العراق","Dolma","دولمة","vegetable","mesopotamia"],
-  ["Iraq","العراق","Kubba","كبة","meat","mesopotamia"],
-  ["Iraq","العراق","Kubbah Halab","كبة حلب","meat","mesopotamia"],
-  ["Iraq","العراق","Jareesh","جريش","grain","mesopotamia"],
-  ["Iraq","العراق","Qaimar","قيمر","dairy","mesopotamia"],
-  ["Iraq","العراق","Samoon","صمون","bread","mesopotamia"],
-  ["Iraq","العراق","Tepsi Baytinijan","تِبسي باذنجان","vegetable","mesopotamia"],
-  ["Iraq","العراق","Tashreeb","تشريب","bread","mesopotamia"],
-
-  /* ================= JORDAN ================= */
-
-  ["Jordan","الأردن","Mansaf","منسف","rice","levant"],
-  ["Jordan","الأردن","Maqluba","مقلوبة","rice","levant"],
-  ["Jordan","الأردن","Galayet Bandora","قلاية بندورة","vegetable","levant"],
-  ["Jordan","الأردن","Makmoura","مكمورة","bread","levant"],
-  ["Jordan","الأردن","Zarb","زرب","meat","levant"],
-  ["Jordan","الأردن","Musakhan","مسخن","bread","levant"],
-
-  /* ================= KUWAIT ================= */
-
-  ["Kuwait","الكويت","Machboos","مكبوس","rice","gulf"],
-  ["Kuwait","الكويت","Harees","هريس","porridge","gulf"],
-  ["Kuwait","الكويت","Mutabbaq Zubaidi","مطبق زبيدي","fish","gulf"],
-  ["Kuwait","الكويت","Margoog","مرقوق","stew","gulf"],
-  ["Kuwait","الكويت","Tashreeb","تشريب","bread","gulf"],
-  ["Kuwait","الكويت","Jareesh","جريش","grain","gulf"],
-  ["Kuwait","الكويت","Balaleet","بلاليط","noodles","gulf"],
-  ["Kuwait","الكويت","Gabout","قبوط","dumpling","gulf"],
-
-  /* ================= LEBANON ================= */
-
-  ["Lebanon","لبنان","Kibbeh","كبة","meat","levant"],
-  ["Lebanon","لبنان","Tabbouleh","تبولة","salad","levant"],
-  ["Lebanon","لبنان","Hummus","حمص","legume","levant"],
-  ["Lebanon","لبنان","Manakish","مناقيش","bread","levant"],
-  ["Lebanon","لبنان","Fattoush","فتوش","salad","levant"],
-  ["Lebanon","لبنان","Baba Ghanoush","بابا غنوج","dip","levant"],
-  ["Lebanon","لبنان","Shish Barak","شيش برك","dumpling","levant"],
-  ["Lebanon","لبنان","Mujaddara","مجدرة","legume","levant"],
-  ["Lebanon","لبنان","Warak Enab","ورق عنب","vegetable","levant"],
-  ["Lebanon","لبنان","Sayadieh","صيادية","fish","levant"],
-
-  /* ================= LIBYA ================= */
-
-  ["Libya","ليبيا","Bazin","بازين","bread","north_africa"],
-  ["Libya","ليبيا","Mbakbaka","مبكبكة","pasta","north_africa"],
-  ["Libya","ليبيا","Shakshouka","شكشوكة","egg","north_africa"],
-  ["Libya","ليبيا","Couscous","كسكس","grain","north_africa"],
-  ["Libya","ليبيا","Batata Mubattana","بطاطا مبطنة","vegetable","north_africa"],
-  ["Libya","ليبيا","Asida","عصيدة","dessert","north_africa"],
-
-  /* ================= MAURITANIA ================= */
-
-  ["Mauritania","موريتانيا","Thieboudienne","تيبودين","rice","west_africa"],
-  ["Mauritania","موريتانيا","Mechoui","مشوي","meat","west_africa"],
-  ["Mauritania","موريتانيا","Couscous","كسكس","grain","west_africa"],
-  ["Mauritania","موريتانيا","Marouwe","مروّة","grain","west_africa"],
-  ["Mauritania","موريتانيا","Fish with Rice","سمك مع الأرز","fish","west_africa"],
-
-  /* ================= MOROCCO ================= */
-
-  ["Morocco","المغرب","Tagine","طاجين","stew","north_africa"],
-  ["Morocco","المغرب","Couscous","كسكس","grain","north_africa"],
-  ["Morocco","المغرب","Harira","حريرة","soup","north_africa"],
-  ["Morocco","المغرب","Pastilla","بسطيلة","pastry","north_africa"],
-  ["Morocco","المغرب","Rfissa","رفيسة","bread","north_africa"],
-  ["Morocco","المغرب","Tanjia","طنجية","meat","north_africa"],
-  ["Morocco","المغرب","Zaalouk","زعلوك","vegetable","north_africa"],
-  ["Morocco","المغرب","Bissara","بيصارة","legume","north_africa"],
-  ["Morocco","المغرب","Msemen","مسمن","bread","north_africa"],
-  ["Morocco","المغرب","Baghrir","بغرير","pancake","north_africa"],
-  ["Morocco","المغرب","Chebakia","شباكية","dessert","north_africa"],
-
-  /* ================= OMAN ================= */
-
-  ["Oman","عُمان","Shuwa","شواء","meat","gulf"],
-  ["Oman","عُمان","Majboos","مكبوس","rice","gulf"],
-  ["Oman","عُمان","Harees","هريس","porridge","gulf"],
-  ["Oman","عُمان","Mashuai","مشوي","fish","gulf"],
-  ["Oman","عُمان","Mishkak","مشكاك","meat","gulf"],
-  ["Oman","عُمان","Arsia","عرسية","rice","gulf"],
-  ["Oman","عُمان","Halwa","حلوى عمانية","dessert","gulf"],
-  ["Oman","عُمان","Khubz Rakhal","خبز رقاق","bread","gulf"],
-
-  /* ================= PALESTINE ================= */
-
-  ["Palestine","فلسطين","Maqluba","مقلوبة","rice","levant"],
-  ["Palestine","فلسطين","Musakhan","مسخن","bread","levant"],
-  ["Palestine","فلسطين","Maftoul","مفتول","grain","levant"],
-  ["Palestine","فلسطين","Qidreh","قدرة","rice","levant"],
-  ["Palestine","فلسطين","Maklouba","مقلوبة","rice","levant"],
-  ["Palestine","فلسطين","Sumagiyya","سماقية","stew","levant"],
-  ["Palestine","فلسطين","Fatteh","فتة","bread","levant"],
-  ["Palestine","فلسطين","Knafeh Nabulsiyeh","كنافة نابلسية","dessert","levant"],
-  ["Palestine","فلسطين","Ma'amoul","معمول","dessert","levant"],
-
-  /* ================= QATAR ================= */
-
-  ["Qatar","قطر","Machboos","مكبوس","rice","gulf"],
-  ["Qatar","قطر","Thareed","ثريد","bread","gulf"],
-  ["Qatar","قطر","Harees","هريس","porridge","gulf"],
-  ["Qatar","قطر","Balaleet","بلاليط","noodles","gulf"],
-  ["Qatar","قطر","Madrouba","مدروبة","porridge","gulf"],
-  ["Qatar","قطر","Saloona","صالونة","stew","gulf"],
-  ["Qatar","قطر","Luqaimat","لقيمات","dessert","gulf"],
-  ["Qatar","قطر","Khanfaroosh","خنفروش","dessert","gulf"],
-
-  /* ================= SAUDI ARABIA ================= */
-
-  ["Saudi Arabia","السعودية","Kabsa","كبسة","rice","gulf"],
-  ["Saudi Arabia","السعودية","Mandi","مندي","rice","gulf"],
-  ["Saudi Arabia","السعودية","Jareesh","جريش","grain","gulf"],
-  ["Saudi Arabia","السعودية","Saleeg","سليق","rice","gulf"],
-  ["Saudi Arabia","السعودية","Matazeez","مطازيز","dumpling","gulf"],
-  ["Saudi Arabia","السعودية","Qursan","قرصان","bread","gulf"],
-  ["Saudi Arabia","السعودية","Mutabbaq","مطازيز","pastry","gulf"],
-  ["Saudi Arabia","السعودية","Samboosa","سمبوسة","pastry","gulf"],
-  ["Saudi Arabia","السعودية","Marqooq","مرقوق","stew","gulf"],
-  ["Saudi Arabia","السعودية","Maasoub","معصوب","bread","gulf"],
-  ["Saudi Arabia","السعودية","Areekah","عريكة","bread","gulf"],
-
-  /* ================= SOMALIA ================= */
-
-  ["Somalia","الصومال","Canjeero","عنجيرو","bread","horn_of_africa"],
-  ["Somalia","الصومال","Bariis Iskukaris","برييس إسكوكاريس","rice","horn_of_africa"],
-  ["Somalia","الصومال","Suugo Suqaar","سوقار","pasta","horn_of_africa"],
-  ["Somalia","الصومال","Sambusa","سمبوسة","pastry","horn_of_africa"],
-  ["Somalia","الصومال","Maraq","مرق","soup","horn_of_africa"],
-  ["Somalia","الصومال","Odkac","أودكاج","meat","horn_of_africa"],
-  ["Somalia","الصومال","Malawah","ملواح","bread","horn_of_africa"],
-
-  /* ================= SUDAN ================= */
-
-  ["Sudan","السودان","Ful","فول","legume","africa"],
-  ["Sudan","السودان","Kisra","كسرة","bread","africa"],
-  ["Sudan","السودان","Aseeda","عصيدة","grain","africa"],
-  ["Sudan","السودان","Salata Aswad","سلطة أسود","vegetable","africa"],
-  ["Sudan","السودان","Shahan Ful","شَهَن فول","legume","africa"],
-  ["Sudan","السودان","Gorasa","قراصة","bread","africa"],
-  ["Sudan","السودان","Mulahwaja","ملوّحة","bread","africa"],
-
-  /* ================= SYRIA ================= */
-
-  ["Syria","سوريا","Kibbeh","كبة","meat","levant"],
-  ["Syria","سوريا","Fatteh","فتة","bread","levant"],
-  ["Syria","سوريا","Shish Barak","شيش برك","dumpling","levant"],
-  ["Syria","سوريا","Yabrak","يبرق","vegetable","levant"],
-  ["Syria","سوريا","Mujaddara","مجدرة","legume","levant"],
-  ["Syria","سوريا","Mahshi","محشي","vegetable","levant"],
-  ["Syria","سوريا","Muhammara","محمرة","dip","levant"],
-  ["Syria","سوريا","Manakish","مناقيش","bread","levant"],
-  ["Syria","سوريا","Fattah Hummus","فتة حمص","legume","levant"],
-  ["Syria","سوريا","Halawet El Jibn","حلاوة الجبن","dessert","levant"],
-
-  /* ================= TUNISIA ================= */
-
-  ["Tunisia","تونس","Couscous","كسكس","grain","north_africa"],
-  ["Tunisia","تونس","Brik","بريك","pastry","north_africa"],
-  ["Tunisia","تونس","Lablabi","لبلابي","legume","north_africa"],
-  ["Tunisia","تونس","Ojja","عجة","egg","north_africa"],
-  ["Tunisia","تونس","Shakshouka","شكشوكة","egg","north_africa"],
-  ["Tunisia","تونس","Chorba","شوربة","soup","north_africa"],
-  ["Tunisia","تونس","Makroudh","مقروض","dessert","north_africa"],
-  ["Tunisia","تونس","Bambalouni","بمبالوني","dessert","north_africa"],
-
-  /* ================= UAE ================= */
-
-  ["United Arab Emirates","الإمارات","Chicken Machboos","مكبوس الدجاج","rice","gulf"],
-  ["United Arab Emirates","الإمارات","Harees","هريس","porridge","gulf"],
-  ["United Arab Emirates","الإمارات","Thareed","ثريد","bread","gulf"],
-  ["United Arab Emirates","الإمارات","Madrooba","مدروبة","porridge","gulf"],
-  ["United Arab Emirates","الإمارات","Khuzi","خوزي","rice","gulf"],
-  ["United Arab Emirates","الإمارات","Balaleet","بلاليط","noodles","gulf"],
-  ["United Arab Emirates","الإمارات","Chebab","خبز جباب","bread","gulf"],
-  ["United Arab Emirates","الإمارات","Regag","رقاق","bread","gulf"],
-  ["United Arab Emirates","الإمارات","Luqaimat","لقيمات","dessert","gulf"],
-  ["United Arab Emirates","الإمارات","Karak Chai","شاي كرك","drink","gulf"],
-  ["United Arab Emirates","الإمارات","Saloona","صالونة","stew","gulf"],
-  ["United Arab Emirates","الإمارات","Margoog","مرقوق","stew","gulf"],
-  ["United Arab Emirates","الإمارات","Fried Khobz","خبز مقلي","bread","gulf"],
-  ["United Arab Emirates","الإمارات","Bezar","بزار","spice","gulf"],
-
-  /* ================= YEMEN ================= */
-
-  ["Yemen","اليمن","Saltah","سلتة","stew","arabia"],
-  ["Yemen","اليمن","Mandi","مندي","rice","arabia"],
-  ["Yemen","اليمن","Fahsa","فحسة","meat","arabia"],
-  ["Yemen","اليمن","Bint Al-Sahn","بنت الصحن","bread","arabia"],
-  ["Yemen","اليمن","Aseed","عصيد","grain","arabia"],
-  ["Yemen","اليمن","Shafout","شفوت","bread","arabia"],
-  ["Yemen","اليمن","Maraq","مرق","soup","arabia"],
-  ["Yemen","اليمن","Fatta","فتة","bread","arabia"],
-  ["Yemen","اليمن","Lahsa","لحسة","egg","arabia"]
-
-];
-
-
-/* =========================================================
-   NORMALIZE DATABASE
-========================================================= */
-
-const foods = FOOD_DATABASE.map(
-  (item, index) => {
-
-    return {
-
-      id:
-        "food_" +
-        index,
-
-      country:
-        item[0],
-
-      countryAr:
-        item[1],
-
-      name:
-        item[2],
-
-      nameAr:
-        item[3],
-
-      category:
-        item[4],
-
-      region:
-        item[5],
-
-      /*
-       * These values are null intentionally.
-       * Do not present invented nutrition as verified.
-       */
-      nutrition: {
-
-        calories: null,
-
-        protein: null,
-
-        carbs: null,
-
-        fat: null,
-
-        fiber: null,
-
-        sugar: null,
-
-        sodium: null,
-
-        potassium: null,
-
-        calcium: null,
-
-        iron: null,
-
-        magnesium: null,
-
-        vitaminA: null,
-
-        vitaminC: null,
-
-        vitaminD: null,
-
-        vitaminB12: null,
-
-        folate: null
-
-      }
-
-    };
-
-  }
-);
-
-
-/* =========================================================
-   INIT
-========================================================= */
-
-document.addEventListener(
-  "DOMContentLoaded",
-  () => {
-
-    applyLanguage();
-
-    populateCountries();
-
-    loadProfile();
-
-    renderDatabase();
-
-    renderMeals();
-
-    renderHistory();
-
-    updateDashboard();
-
-  }
-);
-
-
-/* =========================================================
+/* ============================================================
    LANGUAGE
-========================================================= */
+   ============================================================ */
 
-function toggleLanguage() {
+function updateLanguage(){
 
-  currentLanguage =
-    currentLanguage === "en"
-      ? "ar"
-      : "en";
-
-  localStorage.setItem(
-    "foodai_language",
-    currentLanguage
-  );
-
-  applyLanguage();
-
-  renderDatabase();
-
-  renderMeals();
-
-  renderHistory();
-
-  updateDashboard();
-
-}
-
-
-function applyLanguage() {
+  const lang = translations[state.language];
 
   document.documentElement.lang =
-    currentLanguage;
+    state.language;
 
   document.documentElement.dir =
-    currentLanguage === "ar"
+    state.language === "ar"
       ? "rtl"
       : "ltr";
 
   document
     .querySelectorAll("[data-i18n]")
-    .forEach(element => {
+    .forEach(el=>{
 
       const key =
-        element.dataset.i18n;
+        el.dataset.i18n;
 
-      if (
-        translations[currentLanguage] &&
-        translations[currentLanguage][key]
-      ) {
-
-        element.textContent =
-          translations[currentLanguage][key];
-
+      if(lang[key]){
+        el.textContent =
+          lang[key];
       }
 
     });
 
-
-  const languageButton =
-    document.getElementById(
-      "languageButton"
-    );
-
-  if (languageButton) {
-
-    languageButton.textContent =
-      currentLanguage === "en"
+  document.getElementById("languageBtn")
+    .textContent =
+      state.language === "en"
         ? "العربية"
         : "English";
 
-  }
-
-
-  const search =
-    document.getElementById(
-      "foodSearch"
-    );
-
-  if (search) {
-
-    search.placeholder =
-      currentLanguage === "ar"
-        ? "ابحثي عن الطعام أو الاسم العربي أو الدولة..."
-        : "Search food, Arabic name or country...";
-
-  }
-
-}
-
-
-/* =========================================================
-   PAGE NAVIGATION
-========================================================= */
-
-function showPage(page) {
-
-  document
-    .querySelectorAll(".page")
-    .forEach(section => {
-
-      section.classList.remove(
-        "active"
-      );
-
-    });
-
-
-  const target =
-    document.getElementById(
-      "page-" + page
-    );
-
-  if (target) {
-
-    target.classList.add(
-      "active"
-    );
-
-  }
-
-
-  document
-    .querySelectorAll(".nav button")
-    .forEach(button => {
-
-      button.classList.toggle(
-        "active",
-        button.dataset.page === page
-      );
-
-    });
-
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
-}
-
-
-function openFoodMode(mode) {
-
-  showPage("food");
-
-  currentFoodMode =
-    mode;
-
-  document
-    .querySelectorAll(".food-tab")
-    .forEach(button => {
-
-      button.classList.remove(
-        "active"
-      );
-
-    });
-
-
-  document
-    .getElementById(
-      "foodTab-" + mode
-    )
-    ?.classList.add("active");
-
-
-  document
-    .querySelectorAll(".food-panel")
-    .forEach(panel => {
-
-      panel.classList.remove(
-        "active"
-      );
-
-    });
-
-
-  document
-    .getElementById(
-      "foodPanel-" + mode
-    )
-    ?.classList.add("active");
-
-}
-
-
-/* =========================================================
-   DATABASE
-========================================================= */
-
-function populateCountries() {
-
-  const select =
-    document.getElementById(
-      "countryFilter"
-    );
-
-  if (!select) return;
-
-  select.innerHTML =
-    `<option value="">${
-      currentLanguage === "ar"
-        ? "كل الدول"
-        : "All Countries"
-    }</option>`;
-
-
-  arabCountries.forEach(
-    country => {
-
-      const option =
-        document.createElement(
-          "option"
-        );
-
-      option.value =
-        country.en;
-
-      option.textContent =
-        currentLanguage === "ar"
-          ? country.ar
-          : country.en;
-
-      select.appendChild(
-        option
-      );
-
-    }
+  save(
+    "foodai_language",
+    state.language
   );
 
 }
 
 
-function renderDatabase() {
+document
+  .getElementById("languageBtn")
+  .addEventListener("click",()=>{
 
-  populateCountries();
+    state.language =
+      state.language === "en"
+        ? "ar"
+        : "en";
+
+    updateLanguage();
+
+  });
+
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+function showSection(id){
+
+  document
+    .querySelectorAll(".section")
+    .forEach(section=>{
+      section.classList.remove("active");
+    });
+
+  const target =
+    document.getElementById(id);
+
+  if(target){
+    target.classList.add("active");
+  }
+
+  document
+    .querySelectorAll(".nav-btn")
+    .forEach(button=>{
+
+      button.classList.toggle(
+        "active",
+        button.dataset.section === id
+      );
+
+    });
+
+  state.activeSection = id;
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+
+document
+  .querySelectorAll(".nav-btn")
+  .forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+      showSection(
+        button.dataset.section
+      );
+
+    });
+
+  });
+
+
+/* ============================================================
+   FOOD SUB TABS
+   ============================================================ */
+
+function switchFoodMode(mode){
+
+  state.foodMode = mode;
+
+  document
+    .querySelectorAll(".food-mode-btn")
+    .forEach(button=>{
+
+      button.classList.toggle(
+        "active",
+        button.dataset.foodMode === mode
+      );
+
+    });
+
+  document
+    .querySelectorAll(".food-panel")
+    .forEach(panel=>{
+      panel.classList.remove("active");
+    });
+
+  const map = {
+
+    photo:"foodPhotoPanel",
+    label:"labelPanel",
+    database:"databasePanel"
+
+  };
+
+  document
+    .getElementById(map[mode])
+    ?.classList.add("active");
+
+}
+
+
+document
+  .querySelectorAll(".food-mode-btn")
+  .forEach(button=>{
+
+    button.addEventListener(
+      "click",
+      ()=>{
+        switchFoodMode(
+          button.dataset.foodMode
+        );
+      }
+    );
+
+  });
+
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+
+function toast(message,type=""){
+
+  const container =
+    document.getElementById("toastContainer");
+
+  const el =
+    document.createElement("div");
+
+  el.className =
+    "toast " + type;
+
+  el.textContent =
+    message;
+
+  container.appendChild(el);
+
+  setTimeout(()=>{
+    el.remove();
+  },4000);
+
+}
+
+
+/* ============================================================
+   FILE -> DATA URL
+   ============================================================ */
+
+function fileToDataURL(file){
+
+  return new Promise((resolve,reject)=>{
+
+    const reader =
+      new FileReader();
+
+    reader.onload =
+      ()=>resolve(reader.result);
+
+    reader.onerror =
+      reject;
+
+    reader.readAsDataURL(file);
+
+  });
+
+}
+
+
+/* ============================================================
+   IMAGE PREVIEWS
+   ============================================================ */
+
+document
+  .getElementById("foodPhoto")
+  .addEventListener("change",async e=>{
+
+    const file =
+      e.target.files[0];
+
+    if(!file)return;
+
+    const url =
+      await fileToDataURL(file);
+
+    document
+      .getElementById("foodPreviewImg")
+      .src = url;
+
+    document
+      .getElementById("foodPreview")
+      .style.display = "block";
+
+  });
+
+
+document
+  .getElementById("labelPhoto")
+  .addEventListener("change",async e=>{
+
+    const file =
+      e.target.files[0];
+
+    if(!file)return;
+
+    const url =
+      await fileToDataURL(file);
+
+    document
+      .getElementById("labelPreviewImg")
+      .src = url;
+
+    document
+      .getElementById("labelPreview")
+      .style.display = "block";
+
+  });
+
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+
+function valueOrDash(value,unit=""){
+
+  if(
+    value === null ||
+    value === undefined ||
+    value === "" ||
+    Number.isNaN(Number(value))
+  ){
+    return "—";
+  }
+
+  return `${value}${unit}`;
+
+}
+
+
+function getNutrition(obj={}){
+
+  const n =
+    obj.nutrition ||
+    obj.nutrients ||
+    obj;
+
+  return {
+
+    calories:n.calories ?? null,
+
+    protein:n.protein ?? null,
+
+    carbs:
+      n.carbs ??
+      n.carbohydrates ??
+      null,
+
+    fat:n.fat ?? null,
+
+    fiber:n.fiber ?? null,
+
+    sodium:n.sodium ?? null,
+
+    potassium:n.potassium ?? null,
+
+    calcium:n.calcium ?? null,
+
+    iron:n.iron ?? null,
+
+    magnesium:n.magnesium ?? null,
+
+    vitaminA:
+      n.vitaminA ??
+      n.vitamin_a ??
+      null,
+
+    vitaminC:
+      n.vitaminC ??
+      n.vitamin_c ??
+      null,
+
+    vitaminD:
+      n.vitaminD ??
+      n.vitamin_d ??
+      null,
+
+    vitaminE:
+      n.vitaminE ??
+      n.vitamin_e ??
+      null,
+
+    vitaminK:
+      n.vitaminK ??
+      n.vitamin_k ??
+      null,
+
+    vitaminB1:
+      n.vitaminB1 ??
+      n.thiamin ??
+      null,
+
+    vitaminB2:
+      n.vitaminB2 ??
+      n.riboflavin ??
+      null,
+
+    vitaminB3:
+      n.vitaminB3 ??
+      n.niacin ??
+      null,
+
+    vitaminB6:
+      n.vitaminB6 ??
+      null,
+
+    vitaminB12:
+      n.vitaminB12 ??
+      null,
+
+    folate:
+      n.folate ??
+      null
+
+  };
+
+}
+
+
+function normalizeFoodResult(data){
+
+  const source =
+    data.food ||
+    data.result ||
+    data.analysis ||
+    data;
+
+  return {
+
+    name:
+      source.name ||
+      source.foodName ||
+      data.name ||
+      "Unknown food",
+
+    nameAr:
+      source.nameAr ||
+      source.arabicName ||
+      data.nameAr ||
+      "",
+
+    serving:
+      source.serving ||
+      source.servingSize ||
+      "100 g",
+
+    confidence:
+      source.confidence ??
+      data.confidence ??
+      null,
+
+    isFood:
+      source.isFood !== false,
+
+    nutrition:
+      getNutrition(source),
+
+    source:
+      source.source ||
+      "AI estimate"
+
+  };
+
+}
+
+
+function normalizeLabelResult(data){
+
+  const source =
+    data.label ||
+    data.result ||
+    data.analysis ||
+    data;
+
+  return {
+
+    name:
+      source.name ||
+      source.productName ||
+      "Nutrition label",
+
+    nameAr:
+      source.nameAr ||
+      "",
+
+    serving:
+      source.servingSize ||
+      source.serving ||
+      "per serving",
+
+    servings:
+      source.servingsPerContainer ??
+      null,
+
+    confidence:
+      source.confidence ??
+      null,
+
+    needsBetterPhoto:
+      source.needsBetterPhoto ||
+      false,
+
+    nutrition:
+      getNutrition(source),
+
+    source:
+      source.source ||
+      "nutrition label"
+
+  };
+
+}
+
+
+/* ============================================================
+   NUTRITION HTML
+   ============================================================ */
+
+function nutritionHTML(n){
+
+  const items = [
+
+    ["Calories",n.calories,"kcal"],
+    ["Protein",n.protein,"g"],
+    ["Carbs",n.carbs,"g"],
+    ["Fat",n.fat,"g"],
+
+    ["Fiber",n.fiber,"g"],
+    ["Sodium",n.sodium,"mg"],
+    ["Potassium",n.potassium,"mg"],
+    ["Calcium",n.calcium,"mg"],
+
+    ["Iron",n.iron,"mg"],
+    ["Magnesium",n.magnesium,"mg"],
+    ["Vitamin A",n.vitaminA,"mcg"],
+    ["Vitamin C",n.vitaminC,"mg"],
+
+    ["Vitamin D",n.vitaminD,"mcg"],
+    ["Vitamin E",n.vitaminE,"mg"],
+    ["Vitamin K",n.vitaminK,"mcg"],
+    ["Vitamin B1",n.vitaminB1,"mg"],
+
+    ["Vitamin B2",n.vitaminB2,"mg"],
+    ["Vitamin B3",n.vitaminB3,"mg"],
+    ["Vitamin B6",n.vitaminB6,"mg"],
+    ["Vitamin B12",n.vitaminB12,"mcg"],
+
+    ["Folate",n.folate,"mcg"]
+
+  ];
+
+  return `
+    <div class="nutrition-grid">
+      ${items.map(item=>`
+
+        <div class="nutrition-item">
+
+          <strong>
+            ${valueOrDash(item[1],item[2])}
+          </strong>
+
+          <span>${item[0]}</span>
+
+        </div>
+
+      `).join("")}
+    </div>
+  `;
+
+}
+
+
+/* ============================================================
+   ADD MEAL
+   ============================================================ */
+
+function addMeal(food){
+
+  const n =
+    getNutrition(food);
+
+  const meal = {
+
+    id:
+      Date.now() +
+      Math.random(),
+
+    date:
+      new Date().toISOString(),
+
+    name:
+      food.name ||
+      "Food",
+
+    nameAr:
+      food.nameAr ||
+      "",
+
+    serving:
+      food.serving ||
+      "1 serving",
+
+    nutrition:n,
+
+    source:
+      food.source ||
+      "AI"
+
+  };
+
+  state.meals.unshift(meal);
+
+  save(
+    "foodai_meals",
+    state.meals
+  );
+
+  renderMeals();
+
+  updateDashboard();
+
+  toast(
+    state.language === "ar"
+      ? "تمت إضافة الطعام إلى الوجبات"
+      : "Food added to meals",
+    "success"
+  );
+
+}
+
+
+/* ============================================================
+   FOOD AI
+   ============================================================ */
+
+async function analyzeFoodPhoto(){
+
+  const file =
+    document
+      .getElementById("foodPhoto")
+      .files[0];
+
+  if(!file){
+
+    toast(
+      state.language === "ar"
+        ? "اختر صورة أولاً"
+        : "Choose a photo first",
+      "error"
+    );
+
+    return;
+
+  }
+
+  const button =
+    document.getElementById("analyzeFoodBtn");
+
+  button.disabled = true;
+
+  button.innerHTML =
+    `<span class="loading">
+      <span class="spinner"></span>
+      ${state.language === "ar"
+        ? "جاري التحليل..."
+        : "Analyzing..."}
+    </span>`;
+
+  try{
+
+    const image =
+      await fileToDataURL(file);
+
+    const response =
+      await fetch("/api/analyze",{
+
+        method:"POST",
+
+        headers:{
+          "Content-Type":
+            "application/json"
+        },
+
+        body:JSON.stringify({
+
+          image,
+
+          language:
+            state.language,
+
+          task:"food"
+
+        })
+
+      });
+
+    const data =
+      await response.json();
+
+    if(!response.ok){
+
+      throw new Error(
+        data.error ||
+        "Food analysis failed"
+      );
+
+    }
+
+    state.foodResult =
+      normalizeFoodResult(data);
+
+    renderFoodResult();
+
+  }catch(error){
+
+    console.error(error);
+
+    toast(
+      error.message ||
+      "Food analysis failed",
+      "error"
+    );
+
+  }finally{
+
+    button.disabled = false;
+
+    button.innerHTML =
+      `✨ ${
+        state.language === "ar"
+          ? "تحليل الطعام"
+          : "Analyze Food"
+      }`;
+
+  }
+
+}
+
+
+document
+  .getElementById("analyzeFoodBtn")
+  .addEventListener(
+    "click",
+    analyzeFoodPhoto
+  );
+
+
+function renderFoodResult(){
+
+  const result =
+    state.foodResult;
+
+  if(!result)return;
+
+  const container =
+    document.getElementById("foodResult");
+
+  if(result.isFood === false){
+
+    container.innerHTML = `
+      <div class="card">
+        <strong>⚠️ ${
+          state.language === "ar"
+            ? "الصورة لا تبدو طعاماً."
+            : "This image does not appear to contain food."
+        }</strong>
+      </div>
+    `;
+
+    return;
+
+  }
+
+  const displayName =
+    state.language === "ar" &&
+    result.nameAr
+      ? result.nameAr
+      : result.name;
+
+  container.innerHTML = `
+
+    <div class="card">
+
+      <div class="result-title">
+
+        <div>
+
+          <h3>
+            ${escapeHTML(displayName)}
+          </h3>
+
+          <p style="color:var(--muted)">
+            ${escapeHTML(
+              result.serving || "1 serving"
+            )}
+          </p>
+
+        </div>
+
+        <span class="badge">
+          AI estimate
+        </span>
+
+      </div>
+
+      ${
+        result.confidence !== null
+          ? `<p>
+              Confidence:
+              ${Math.round(Number(result.confidence) * 100)}%
+            </p>`
+          : ""
+      }
+
+      ${nutritionHTML(result.nutrition)}
+
+      <br>
+
+      <button
+        class="btn btn-success"
+        id="addFoodResultBtn"
+        type="button">
+        ➕ ${
+          state.language === "ar"
+            ? "إضافة إلى الوجبات"
+            : "Add to Meal"
+        }
+      </button>
+
+    </div>
+
+  `;
+
+  document
+    .getElementById("addFoodResultBtn")
+    ?.addEventListener(
+      "click",
+      ()=>addMeal(result)
+    );
+
+}
+
+
+/* ============================================================
+   LABEL AI
+   ============================================================ */
+
+async function analyzeLabelPhoto(){
+
+  const file =
+    document
+      .getElementById("labelPhoto")
+      .files[0];
+
+  if(!file){
+
+    toast(
+      state.language === "ar"
+        ? "اختر صورة أولاً"
+        : "Choose a photo first",
+      "error"
+    );
+
+    return;
+
+  }
+
+  const button =
+    document.getElementById("analyzeLabelBtn");
+
+  button.disabled = true;
+
+  button.innerHTML =
+    `<span class="loading">
+      <span class="spinner"></span>
+      ${
+        state.language === "ar"
+          ? "جاري القراءة..."
+          : "Reading..."
+      }
+    </span>`;
+
+  try{
+
+    const image =
+      await fileToDataURL(file);
+
+    const response =
+      await fetch("/api/analyze-label",{
+
+        method:"POST",
+
+        headers:{
+          "Content-Type":
+            "application/json"
+        },
+
+        body:JSON.stringify({
+
+          image,
+
+          language:
+            state.language,
+
+          task:"nutrition_label"
+
+        })
+
+      });
+
+    const data =
+      await response.json();
+
+    if(!response.ok){
+
+      throw new Error(
+        data.error ||
+        "Label analysis failed"
+      );
+
+    }
+
+    state.labelResult =
+      normalizeLabelResult(data);
+
+    renderLabelResult();
+
+  }catch(error){
+
+    console.error(error);
+
+    toast(
+      error.message ||
+      "Label analysis failed",
+      "error"
+    );
+
+  }finally{
+
+    button.disabled = false;
+
+    button.innerHTML =
+      `✨ ${
+        state.language === "ar"
+          ? "تحليل بطاقة التغذية"
+          : "Analyze Label"
+      }`;
+
+  }
+
+}
+
+
+document
+  .getElementById("analyzeLabelBtn")
+  .addEventListener(
+    "click",
+    analyzeLabelPhoto
+  );
+
+
+function renderLabelResult(){
+
+  const result =
+    state.labelResult;
+
+  if(!result)return;
+
+  const container =
+    document.getElementById("labelResult");
+
+  container.innerHTML = `
+
+    <div class="card">
+
+      <div class="result-title">
+
+        <div>
+
+          <h3>
+            ${escapeHTML(
+              state.language === "ar" && result.nameAr
+                ? result.nameAr
+                : result.name
+            )}
+          </h3>
+
+          <p style="color:var(--muted)">
+            Per ${escapeHTML(result.serving)}
+          </p>
+
+        </div>
+
+        <span class="badge badge-green">
+          Label
+        </span>
+
+      </div>
+
+      ${
+        result.needsBetterPhoto
+          ? `
+            <div class="badge badge-yellow">
+              ⚠️ Better photo recommended
+            </div>
+          `
+          : ""
+      }
+
+      ${nutritionHTML(result.nutrition)}
+
+      <br>
+
+      <button
+        class="btn btn-success"
+        id="addLabelResultBtn"
+        type="button">
+        ➕ Add to Meal
+      </button>
+
+    </div>
+
+  `;
+
+  document
+    .getElementById("addLabelResultBtn")
+    ?.addEventListener(
+      "click",
+      ()=>addMeal(result)
+    );
+
+}
+
+
+/* ============================================================
+   DATABASE
+   ============================================================ */
+
+const foodDatabase = [
+
+/* ALGERIA */
+
+{
+country:"Algeria",
+category:"Main",
+name:"Couscous",
+nameAr:"كسكس",
+serving:"100 g"
+},
+
+{
+country:"Algeria",
+category:"Main",
+name:"Rechta",
+nameAr:"رشتة",
+serving:"100 g"
+},
+
+/* BAHRAIN */
+
+{
+country:"Bahrain",
+category:"Main",
+name:"Machboos",
+nameAr:"مكبوس",
+serving:"100 g"
+},
+
+{
+country:"Bahrain",
+category:"Dessert",
+name:"Muhammar",
+nameAr:"محمر",
+serving:"100 g"
+},
+
+/* COMOROS */
+
+{
+country:"Comoros",
+category:"Main",
+name:"Pilao",
+nameAr:"بيلاؤ",
+serving:"100 g"
+},
+
+/* DJIBOUTI */
+
+{
+country:"Djibouti",
+category:"Main",
+name:"Skoudehkaris",
+nameAr:"سكوديكاريس",
+serving:"100 g"
+},
+
+/* EGYPT */
+
+{
+country:"Egypt",
+category:"Main",
+name:"Koshari",
+nameAr:"كشري",
+serving:"100 g"
+},
+
+{
+country:"Egypt",
+category:"Main",
+name:"Ful Medames",
+nameAr:"فول مدمس",
+serving:"100 g"
+},
+
+{
+country:"Egypt",
+category:"Main",
+name:"Taameya",
+nameAr:"طعمية",
+serving:"100 g"
+},
+
+{
+country:"Egypt",
+category:"Vegetable",
+name:"Molokhia",
+nameAr:"ملوخية",
+serving:"100 g"
+},
+
+/* IRAQ */
+
+{
+country:"Iraq",
+category:"Main",
+name:"Masgouf",
+nameAr:"مسكوف",
+serving:"100 g"
+},
+
+{
+country:"Iraq",
+category:"Main",
+name:"Quzi",
+nameAr:"قوزي",
+serving:"100 g"
+},
+
+{
+country:"Iraq",
+category:"Main",
+name:"Dolma",
+nameAr:"دولمة",
+serving:"100 g"
+},
+
+{
+country:"Iraq",
+category:"Main",
+name:"Kubba",
+nameAr:"كبة",
+serving:"100 g"
+},
+
+{
+country:"Iraq",
+category:"Bread",
+name:"Samoon",
+nameAr:"صمون",
+serving:"1 piece"
+},
+
+{
+country:"Iraq",
+category:"Dairy",
+name:"Qaimar",
+nameAr:"قِيمر",
+serving:"100 g"
+},
+
+/* JORDAN */
+
+{
+country:"Jordan",
+category:"Main",
+name:"Mansaf",
+nameAr:"منسف",
+serving:"100 g"
+},
+
+{
+country:"Jordan",
+category:"Main",
+name:"Maqluba",
+nameAr:"مقلوبة",
+serving:"100 g"
+},
+
+/* KUWAIT */
+
+{
+country:"Kuwait",
+category:"Main",
+name:"Machboos",
+nameAr:"مكبوس",
+serving:"100 g"
+},
+
+{
+country:"Kuwait",
+category:"Main",
+name:"Harees",
+nameAr:"هريس",
+serving:"100 g"
+},
+
+/* LEBANON */
+
+{
+country:"Lebanon",
+category:"Main",
+name:"Kibbeh",
+nameAr:"كبة",
+serving:"100 g"
+},
+
+{
+country:"Lebanon",
+category:"Salad",
+name:"Tabbouleh",
+nameAr:"تبولة",
+serving:"100 g"
+},
+
+{
+country:"Lebanon",
+category:"Dip",
+name:"Hummus",
+nameAr:"حمص",
+serving:"100 g"
+},
+
+{
+country:"Lebanon",
+category:"Bread",
+name:"Manakish",
+nameAr:"مناقيش",
+serving:"1 piece"
+},
+
+/* LIBYA */
+
+{
+country:"Libya",
+category:"Main",
+name:"Bazin",
+nameAr:"بازين",
+serving:"100 g"
+},
+
+{
+country:"Libya",
+category:"Main",
+name:"Mbakbaka",
+nameAr:"مبكبكة",
+serving:"100 g"
+},
+
+/* MAURITANIA */
+
+{
+country:"Mauritania",
+category:"Main",
+name:"Thieboudienne",
+nameAr:"ثييبودين",
+serving:"100 g"
+},
+
+/* MOROCCO */
+
+{
+country:"Morocco",
+category:"Main",
+name:"Tagine",
+nameAr:"طاجين",
+serving:"100 g"
+},
+
+{
+country:"Morocco",
+category:"Soup",
+name:"Harira",
+nameAr:"حريرة",
+serving:"100 g"
+},
+
+{
+country:"Morocco",
+category:"Pastry",
+name:"Pastilla",
+nameAr:"بسطيلة",
+serving:"100 g"
+},
+
+/* OMAN */
+
+{
+country:"Oman",
+category:"Main",
+name:"Shuwa",
+nameAr:"شواء",
+serving:"100 g"
+},
+
+{
+country:"Oman",
+category:"Main",
+name:"Majboos",
+nameAr:"مكبوس",
+serving:"100 g"
+},
+
+/* PALESTINE */
+
+{
+country:"Palestine",
+category:"Main",
+name:"Maqluba",
+nameAr:"مقلوبة",
+serving:"100 g"
+},
+
+{
+country:"Palestine",
+category:"Main",
+name:"Musakhan",
+nameAr:"مسخن",
+serving:"100 g"
+},
+
+/* QATAR */
+
+{
+country:"Qatar",
+category:"Main",
+name:"Machboos",
+nameAr:"مكبوس",
+serving:"100 g"
+},
+
+{
+country:"Qatar",
+category:"Main",
+name:"Thareed",
+nameAr:"ثريد",
+serving:"100 g"
+},
+
+/* SAUDI */
+
+{
+country:"Saudi Arabia",
+category:"Main",
+name:"Kabsa",
+nameAr:"كبسة",
+serving:"100 g"
+},
+
+{
+country:"Saudi Arabia",
+category:"Main",
+name:"Mandi",
+nameAr:"مندي",
+serving:"100 g"
+},
+
+{
+country:"Saudi Arabia",
+category:"Main",
+name:"Jareesh",
+nameAr:"جريش",
+serving:"100 g"
+},
+
+/* SOMALIA */
+
+{
+country:"Somalia",
+category:"Bread",
+name:"Canjeero",
+nameAr:"عنجيرو",
+serving:"1 piece"
+},
+
+{
+country:"Somalia",
+category:"Main",
+name:"Bariis Iskukaris",
+nameAr:"بارييس إسكوكاريس",
+serving:"100 g"
+},
+
+/* SUDAN */
+
+{
+country:"Sudan",
+category:"Main",
+name:"Ful",
+nameAr:"فول",
+serving:"100 g"
+},
+
+{
+country:"Sudan",
+category:"Bread",
+name:"Kisra",
+nameAr:"كسرة",
+serving:"1 piece"
+},
+
+/* SYRIA */
+
+{
+country:"Syria",
+category:"Main",
+name:"Kibbeh",
+nameAr:"كبة",
+serving:"100 g"
+},
+
+{
+country:"Syria",
+category:"Main",
+name:"Fatteh",
+nameAr:"فتة",
+serving:"100 g"
+},
+
+/* TUNISIA */
+
+{
+country:"Tunisia",
+category:"Main",
+name:"Couscous",
+nameAr:"كسكسي",
+serving:"100 g"
+},
+
+{
+country:"Tunisia",
+category:"Pastry",
+name:"Brik",
+nameAr:"بريك",
+serving:"1 piece"
+},
+
+/* UAE */
+
+{
+country:"United Arab Emirates",
+category:"Main",
+name:"Chicken Machboos",
+nameAr:"مكبوس الدجاج",
+serving:"100 g"
+},
+
+{
+country:"United Arab Emirates",
+category:"Main",
+name:"Harees",
+nameAr:"هريس",
+serving:"100 g"
+},
+
+{
+country:"United Arab Emirates",
+category:"Main",
+name:"Thareed",
+nameAr:"ثريد",
+serving:"100 g"
+},
+
+{
+country:"United Arab Emirates",
+category:"Main",
+name:"Madrooba",
+nameAr:"مدروبة",
+serving:"100 g"
+},
+
+{
+country:"United Arab Emirates",
+category:"Main",
+name:"Khuzi",
+nameAr:"خوزي",
+serving:"100 g"
+},
+
+{
+country:"United Arab Emirates",
+category:"Dessert",
+name:"Balaleet",
+nameAr:"بلاليط",
+serving:"100 g"
+},
+
+{
+country:"United Arab Emirates",
+category:"Bread",
+name:"Regag",
+nameAr:"رقاق",
+serving:"1 piece"
+},
+
+{
+country:"United Arab Emirates",
+category:"Dessert",
+name:"Luqaimat",
+nameAr:"لقيمات",
+serving:"100 g"
+},
+
+{
+country:"United Arab Emirates",
+category:"Drink",
+name:"Karak Tea",
+nameAr:"شاي كرك",
+serving:"1 cup"
+},
+
+/* YEMEN */
+
+{
+country:"Yemen",
+category:"Main",
+name:"Saltah",
+nameAr:"سلتة",
+serving:"100 g"
+},
+
+{
+country:"Yemen",
+category:"Main",
+name:"Mandi",
+nameAr:"مندي",
+serving:"100 g"
+},
+
+{
+country:"Yemen",
+category:"Main",
+name:"Fahsa",
+nameAr:"فحسة",
+serving:"100 g"
+},
+
+{
+country:"Yemen",
+category:"Bread",
+name:"Bint Al-Sahn",
+nameAr:"بنت الصحن",
+serving:"100 g"
+}
+
+];
+
+
+/* ============================================================
+   DATABASE INIT
+   ============================================================ */
+
+function initDatabaseFilters(){
+
+  const countrySelect =
+    document.getElementById("countryFilter");
+
+  const categorySelect =
+    document.getElementById("categoryFilter");
+
+  const countries =
+    [...new Set(
+      foodDatabase.map(x=>x.country)
+    )].sort();
+
+  const categories =
+    [...new Set(
+      foodDatabase.map(x=>x.category)
+    )].sort();
+
+  countrySelect.innerHTML =
+    `<option value="">All countries</option>` +
+    countries.map(country=>
+      `<option value="${escapeHTML(country)}">
+        ${escapeHTML(country)}
+      </option>`
+    ).join("");
+
+  categorySelect.innerHTML =
+    `<option value="">All categories</option>` +
+    categories.map(category=>
+      `<option value="${escapeHTML(category)}">
+        ${escapeHTML(category)}
+      </option>`
+    ).join("");
+
+}
+
+
+function searchDatabase(){
 
   const query =
-    (
-      document.getElementById(
-        "foodSearch"
-      )?.value || ""
-    )
+    document
+      .getElementById("foodSearch")
+      .value
       .trim()
       .toLowerCase();
 
   const country =
-    document.getElementById(
-      "countryFilter"
-    )?.value || "";
+    document
+      .getElementById("countryFilter")
+      .value;
 
+  const category =
+    document
+      .getElementById("categoryFilter")
+      .value;
 
-  const filtered =
-    foods.filter(food => {
+  const results =
+    foodDatabase.filter(food=>{
 
       const matchesQuery =
         !query ||
@@ -3538,1028 +3082,397 @@ function renderDatabase() {
           .includes(query) ||
         food.country
           .toLowerCase()
-          .includes(query) ||
-        food.countryAr
-          .toLowerCase()
           .includes(query);
-
 
       const matchesCountry =
         !country ||
         food.country === country;
 
+      const matchesCategory =
+        !category ||
+        food.category === category;
 
       return (
         matchesQuery &&
-        matchesCountry
+        matchesCountry &&
+        matchesCategory
       );
 
     });
 
+  renderDatabaseResults(results);
 
-  const count =
+}
+
+
+function renderDatabaseResults(results){
+
+  const container =
     document.getElementById(
-      "databaseCount"
+      "databaseResults"
     );
 
-  if (count) {
+  if(!results.length){
 
-    count.textContent =
-      currentLanguage === "ar"
-        ? `${filtered.length} نتيجة`
-        : `${filtered.length} foods found`;
-
-  }
-
-
-  const list =
-    document.getElementById(
-      "foodList"
-    );
-
-  if (!list) return;
-
-
-  if (!filtered.length) {
-
-    list.innerHTML =
-      `<div class="empty">
-        ${
-          currentLanguage === "ar"
-            ? "لم يتم العثور على الطعام."
-            : "No foods found."
-        }
-      </div>`;
+    container.innerHTML = `
+      <div class="empty">
+        No food found.
+      </div>
+    `;
 
     return;
 
   }
 
+  container.innerHTML =
+    results.map((food,index)=>`
 
-  list.innerHTML =
-    filtered
-      .map(food => databaseCard(food))
-      .join("");
+      <div class="food-list-item">
 
-}
+        <div class="food-list-info">
 
+          <h4>
+            ${
+              state.language === "ar"
+                ? escapeHTML(food.nameAr)
+                : escapeHTML(food.name)
+            }
+          </h4>
 
-function databaseCard(food) {
+          <p>
+            ${
+              state.language === "ar"
+                ? escapeHTML(food.name)
+                : escapeHTML(food.nameAr)
+            }
+            ·
+            ${escapeHTML(food.country)}
+            ·
+            ${escapeHTML(food.category)}
+          </p>
 
-  const country =
-    currentLanguage === "ar"
-      ? food.countryAr
-      : food.country;
-
-  return `
-    <div class="food-item">
-
-      <div class="food-item-top">
-
-        <div>
-
-          <div class="food-name">
-            ${escapeHtml(food.name)}
-          </div>
-
-          <div class="food-ar">
-            ${escapeHtml(food.nameAr)}
-          </div>
+          <small>
+            Nutrition pending verification
+          </small>
 
         </div>
 
-        <span class="badge">
-          ${escapeHtml(country)}
-        </span>
-
-      </div>
-
-      <div class="food-meta">
-
-        <span class="tag">
-          ${escapeHtml(food.category)}
-        </span>
-
-        <span class="tag">
-          ${
-            currentLanguage === "ar"
-              ? "تغذية موثقة: غير متوفرة"
-              : "Verified nutrition: unavailable"
-          }
-        </span>
-
-      </div>
-
-      <div class="button-row">
-
         <button
-          class="btn btn-secondary"
-          onclick="useDatabaseFood('${food.id}')">
-
-          ${
-            currentLanguage === "ar"
-              ? "إضافة للوجبة"
-              : "Add to Meal"
-          }
-
+          class="btn btn-secondary database-add"
+          data-index="${index}"
+          type="button">
+          ➕ Add
         </button>
 
       </div>
 
-    </div>
-  `;
+    `).join("");
 
-}
+  /*
+    Nutrition is deliberately NOT invented for these
+    regional seed foods.
+  */
 
+  const filtered =
+    results;
 
-function useDatabaseFood(id) {
+  container
+    .querySelectorAll(".database-add")
+    .forEach(button=>{
 
-  const food =
-    foods.find(
-      item => item.id === id
-    );
+      button.addEventListener(
+        "click",
+        ()=>{
 
-  if (!food) return;
+          const food =
+            filtered[
+              Number(button.dataset.index)
+            ];
 
-  document.getElementById(
-    "mealName"
-  ).value =
-    currentLanguage === "ar"
-      ? food.nameAr
-      : food.name;
+          addMeal({
 
-  document.getElementById(
-    "mealCalories"
-  ).value = "";
+            name:food.name,
 
-  document.getElementById(
-    "mealProtein"
-  ).value = "";
+            nameAr:food.nameAr,
 
-  document.getElementById(
-    "mealCarbs"
-  ).value = "";
+            serving:food.serving,
 
-  document.getElementById(
-    "mealFat"
-  ).value = "";
+            nutrition:getNutrition({}),
 
-  showPage("meals");
+            source:"Regional database - nutrition pending verification"
 
-  toast(
-    currentLanguage === "ar"
-      ? "تمت إضافة الطعام إلى نموذج الوجبة."
-      : "Food added to the meal form."
-  );
+          });
 
-}
-
-
-/* =========================================================
-   FOOD PHOTO
-========================================================= */
-
-async function handleFoodPhoto(event) {
-
-  const file =
-    event.target.files?.[0];
-
-  if (!file) return;
-
-  const preview =
-    document.getElementById(
-      "foodPhotoPreview"
-    );
-
-  const image =
-    await fileToDataURL(file);
-
-  preview.src =
-    image;
-
-  preview.classList.add(
-    "show"
-  );
-
-  await analyzeFoodPhoto(
-    image
-  );
-
-}
-
-
-async function analyzeFoodPhoto(image) {
-
-  const loading =
-    document.getElementById(
-      "foodLoading"
-    );
-
-  const resultBox =
-    document.getElementById(
-      "foodResult"
-    );
-
-  loading.classList.add(
-    "show"
-  );
-
-  resultBox.classList.remove(
-    "show"
-  );
-
-  resultBox.innerHTML = "";
-
-  try {
-
-    const response =
-      await fetch(
-        "/api/analyze",
-        {
-          method: "POST",
-
-          headers: {
-            "Content-Type":
-              "application/json"
-          },
-
-          body:
-            JSON.stringify({
-
-              image,
-
-              language:
-                currentLanguage,
-
-              task:
-                "food"
-
-            })
-
-          }
         }
       );
 
+    });
 
-    const data =
-      await response.json();
+}
 
 
-    if (!response.ok) {
+document
+  .getElementById("searchFoodBtn")
+  .addEventListener(
+    "click",
+    searchDatabase
+  );
 
-      throw new Error(
-        data.error ||
-        "Food analysis failed."
-      );
+
+document
+  .getElementById("foodSearch")
+  .addEventListener(
+    "keydown",
+    e=>{
+
+      if(e.key === "Enter"){
+        searchDatabase();
+      }
 
     }
+  );
 
 
-    currentFoodResult =
-      normalizeFoodResult(
-        data
-      );
+document
+  .getElementById("countryFilter")
+  .addEventListener(
+    "change",
+    searchDatabase
+  );
 
 
-    resultBox.innerHTML =
-      renderFoodResult(
-        currentFoodResult,
-        "ai"
-      );
+document
+  .getElementById("categoryFilter")
+  .addEventListener(
+    "change",
+    searchDatabase
+  );
 
-    resultBox.classList.add(
-      "show"
-    );
 
-  } catch (error) {
+/* ============================================================
+   MEALS
+   ============================================================ */
 
-    resultBox.innerHTML =
-      errorBox(
-        error.message
-      );
+function renderMeals(){
 
-    resultBox.classList.add(
-      "show"
-    );
+  const container =
+    document.getElementById("mealList");
 
-  } finally {
+  if(!state.meals.length){
 
-    loading.classList.remove(
-      "show"
-    );
+    container.innerHTML = `
+      <div class="card empty">
+        No meals recorded yet.
+      </div>
+    `;
+
+    return;
 
   }
 
-}
+  container.innerHTML =
+    state.meals.map(meal=>`
+
+      <div class="meal-item">
+
+        <div class="meal-header">
+
+          <div>
+
+            <h3>
+              ${
+                state.language === "ar" &&
+                meal.nameAr
+                  ? escapeHTML(meal.nameAr)
+                  : escapeHTML(meal.name)
+              }
+            </h3>
+
+            <div class="meal-meta">
+
+              ${escapeHTML(
+                meal.serving || ""
+              )}
+
+              ·
+
+              ${new Date(meal.date)
+                .toLocaleString(
+                  state.language === "ar"
+                    ? "ar-AE"
+                    : "en-AE"
+                )}
+
+            </div>
+
+          </div>
+
+          <strong>
+            ${valueOrDash(
+              meal.nutrition?.calories,
+              " kcal"
+            )}
+          </strong>
+
+        </div>
+
+        ${nutritionHTML(
+          getNutrition(meal.nutrition)
+        )}
+
+        <div class="meal-actions">
+
+          <button
+            class="btn btn-danger delete-meal"
+            data-id="${meal.id}"
+            type="button">
+            🗑️ Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    `).join("");
 
 
-/* =========================================================
-   LABEL PHOTO
-========================================================= */
+  container
+    .querySelectorAll(".delete-meal")
+    .forEach(button=>{
 
-async function handleLabelPhoto(event) {
+      button.addEventListener(
+        "click",
+        ()=>{
 
-  const file =
-    event.target.files?.[0];
+          const id =
+            Number(button.dataset.id);
 
-  if (!file) return;
+          state.meals =
+            state.meals.filter(
+              meal=>Number(meal.id)!==id
+            );
 
-  const preview =
-    document.getElementById(
-      "labelPhotoPreview"
-    );
+          save(
+            "foodai_meals",
+            state.meals
+          );
 
-  const image =
-    await fileToDataURL(file);
+          renderMeals();
 
-  preview.src =
-    image;
+          updateDashboard();
 
-  preview.classList.add(
-    "show"
-  );
-
-  await analyzeLabelPhoto(
-    image
-  );
-
-}
-
-
-async function analyzeLabelPhoto(image) {
-
-  const loading =
-    document.getElementById(
-      "labelLoading"
-    );
-
-  const resultBox =
-    document.getElementById(
-      "labelResult"
-    );
-
-  loading.classList.add(
-    "show"
-  );
-
-  resultBox.classList.remove(
-    "show"
-  );
-
-  try {
-
-    const response =
-      await fetch(
-        "/api/analyze-label",
-        {
-          method: "POST",
-
-          headers: {
-            "Content-Type":
-              "application/json"
-          },
-
-          body:
-            JSON.stringify({
-
-              image,
-
-              language:
-                currentLanguage,
-
-              task:
-                "nutrition_label"
-
-            })
-
-          }
         }
       );
 
-
-    const data =
-      await response.json();
-
-
-    if (!response.ok) {
-
-      throw new Error(
-        data.error ||
-        "Nutrition label analysis failed."
-      );
-
-    }
-
-
-    currentLabelResult =
-      normalizeFoodResult(
-        data
-      );
-
-
-    resultBox.innerHTML =
-      renderFoodResult(
-        currentLabelResult,
-        "label"
-      );
-
-    resultBox.classList.add(
-      "show"
-    );
-
-  } catch (error) {
-
-    resultBox.innerHTML =
-      errorBox(
-        error.message
-      );
-
-    resultBox.classList.add(
-      "show"
-    );
-
-  } finally {
-
-    loading.classList.remove(
-      "show"
-    );
-
-  }
+    });
 
 }
 
 
-/* =========================================================
-   NORMALIZE GEMINI RESULT
-========================================================= */
+/* ============================================================
+   TODAY'S NUTRITION
+   ============================================================ */
 
-function normalizeFoodResult(data) {
+function calculateToday(){
 
-  const source =
-    data?.food ||
-    data?.result ||
-    data?.analysis ||
-    data;
+  const today =
+    new Date()
+      .toISOString()
+      .slice(0,10);
 
+  const totals = {
 
-  const nutrition =
-    source?.nutrition ||
-    data?.nutrition ||
-    {};
-
-
-  return {
-
-    name:
-      source?.name ||
-      data?.name ||
-      "Unknown food",
-
-    nameAr:
-      source?.nameAr ||
-      data?.nameAr ||
-      "",
-
-    serving:
-      source?.serving ||
-      data?.serving ||
-      "Not specified",
-
-    confidence:
-      source?.confidence ??
-      data?.confidence ??
-      null,
-
-    nutrition: {
-
-      calories:
-        numericOrNull(
-          nutrition.calories
-        ),
-
-      protein:
-        numericOrNull(
-          nutrition.protein
-        ),
-
-      carbs:
-        numericOrNull(
-          nutrition.carbs
-        ),
-
-      fat:
-        numericOrNull(
-          nutrition.fat
-        ),
-
-      fiber:
-        numericOrNull(
-          nutrition.fiber
-        ),
-
-      sugar:
-        numericOrNull(
-          nutrition.sugar
-        ),
-
-      sodium:
-        numericOrNull(
-          nutrition.sodium
-        ),
-
-      potassium:
-        numericOrNull(
-          nutrition.potassium
-        ),
-
-      calcium:
-        numericOrNull(
-          nutrition.calcium
-        ),
-
-      iron:
-        numericOrNull(
-          nutrition.iron
-        ),
-
-      magnesium:
-        numericOrNull(
-          nutrition.magnesium
-        ),
-
-      vitaminA:
-        numericOrNull(
-          nutrition.vitaminA
-        ),
-
-      vitaminC:
-        numericOrNull(
-          nutrition.vitaminC
-        ),
-
-      vitaminD:
-        numericOrNull(
-          nutrition.vitaminD
-        ),
-
-      vitaminB12:
-        numericOrNull(
-          nutrition.vitaminB12
-        ),
-
-      folate:
-        numericOrNull(
-          nutrition.folate
-        )
-
-    }
+    calories:0,
+    protein:0,
+    carbs:0,
+    fat:0,
+    fiber:0,
+    sodium:0,
+    potassium:0,
+    calcium:0,
+    iron:0,
+    magnesium:0
 
   };
 
-}
+  state.meals.forEach(meal=>{
 
+    if(
+      String(meal.date)
+        .slice(0,10) !== today
+    ){
+      return;
+    }
 
-/* =========================================================
-   FOOD RESULT UI
-========================================================= */
+    const n =
+      getNutrition(meal.nutrition);
 
-function renderFoodResult(
-  food,
-  source
-) {
+    Object.keys(totals)
+      .forEach(key=>{
 
-  const n =
-    food.nutrition;
+        const value =
+          Number(n[key]);
 
-
-  const confidence =
-    food.confidence !== null
-      ? Math.round(
-          Number(food.confidence) * 100
-        ) + "%"
-      : "—";
-
-
-  const sourceText =
-    source === "label"
-      ? (
-        currentLanguage === "ar"
-          ? "مستخرج من الملصق"
-          : "Extracted from label"
-      )
-      : (
-        currentLanguage === "ar"
-          ? "تقدير الذكاء الاصطناعي"
-          : "AI estimate"
-      );
-
-
-  return `
-
-    <div class="card"
-         style="
-           padding:0;
-           box-shadow:none;
-           border:0;
-         ">
-
-      <div class="food-result-header">
-
-        <div>
-
-          <div class="food-result-name">
-            ${escapeHtml(food.name)}
-          </div>
-
-          ${
-            food.nameAr
-              ? `
-                <div
-                  class="muted"
-                  style="margin-top:5px">
-                  ${escapeHtml(food.nameAr)}
-                </div>
-              `
-              : ""
-          }
-
-          <div
-            class="muted"
-            style="margin-top:7px">
-
-            ${
-              currentLanguage === "ar"
-                ? "الحصة:"
-                : "Serving:"
-            }
-
-            ${escapeHtml(
-              food.serving
-            )}
-
-          </div>
-
-        </div>
-
-
-        <div>
-
-          <span class="badge">
-            ${sourceText}
-          </span>
-
-          ${
-            food.confidence !== null
-              ? `
-                <div
-                  class="muted"
-                  style="
-                    margin-top:6px;
-                    font-size:11px;
-                  ">
-                  ${
-                    currentLanguage === "ar"
-                      ? "الثقة:"
-                      : "Confidence:"
-                  }
-                  ${confidence}
-                </div>
-              `
-              : ""
-          }
-
-        </div>
-
-      </div>
-
-
-      <div class="nutrition-grid">
-
-        ${nutritionItem(
-          "Calories",
-          n.calories,
-          "kcal"
-        )}
-
-        ${nutritionItem(
-          "Protein",
-          n.protein,
-          "g"
-        )}
-
-        ${nutritionItem(
-          "Carbs",
-          n.carbs,
-          "g"
-        )}
-
-        ${nutritionItem(
-          "Fat",
-          n.fat,
-          "g"
-        )}
-
-        ${nutritionItem(
-          "Fiber",
-          n.fiber,
-          "g"
-        )}
-
-        ${nutritionItem(
-          "Sugar",
-          n.sugar,
-          "g"
-        )}
-
-        ${nutritionItem(
-          "Sodium",
-          n.sodium,
-          "mg"
-        )}
-
-        ${nutritionItem(
-          "Potassium",
-          n.potassium,
-          "mg"
-        )}
-
-        ${nutritionItem(
-          "Calcium",
-          n.calcium,
-          "mg"
-        )}
-
-        ${nutritionItem(
-          "Iron",
-          n.iron,
-          "mg"
-        )}
-
-        ${nutritionItem(
-          "Magnesium",
-          n.magnesium,
-          "mg"
-        )}
-
-        ${nutritionItem(
-          "Vitamin A",
-          n.vitaminA,
-          ""
-        )}
-
-        ${nutritionItem(
-          "Vitamin C",
-          n.vitaminC,
-          ""
-        )}
-
-        ${nutritionItem(
-          "Vitamin D",
-          n.vitaminD,
-          ""
-        )}
-
-        ${nutritionItem(
-          "Vitamin B12",
-          n.vitaminB12,
-          ""
-        )}
-
-        ${nutritionItem(
-          "Folate",
-          n.folate,
-          ""
-        )}
-
-      </div>
-
-
-      <div class="button-row">
-
-        <button
-          class="btn btn-primary"
-          onclick="addResultToMeal()">
-
-          ${
-            currentLanguage === "ar"
-              ? "إضافة إلى الوجبة"
-              : "Add to Meal"
-          }
-
-        </button>
-
-        ${
-          source === "ai"
-            ? `
-              <button
-                class="btn btn-secondary"
-                onclick="openFoodMode('database')">
-
-                ${
-                  currentLanguage === "ar"
-                    ? "البحث في قاعدة البيانات"
-                    : "Search Database"
-                }
-
-              </button>
-            `
-            : ""
+        if(!Number.isNaN(value)){
+          totals[key] += value;
         }
 
-      </div>
+      });
 
+  });
 
-      <div
-        class="muted"
-        style="
-          margin-top:13px;
-          font-size:11px;
-        ">
-
-        ${
-          source === "ai"
-            ? (
-              currentLanguage === "ar"
-                ? "القيم الغذائية في تحليل الصورة تقديرية. استخدمي قاعدة البيانات أو ملصق المنتج للحصول على قيم موثقة."
-                : "Nutrition from a food photo is an estimate. Use the database or a product label for verified values."
-            )
-            : (
-              currentLanguage === "ar"
-                ? "تم استخراج القيم الظاهرة في الصورة فقط. راجعي الملصق الأصلي عند الحاجة."
-                : "Only values visible on the label were extracted. Check the original label when needed."
-            )
-        }
-
-      </div>
-
-    </div>
-  `;
+  return totals;
 
 }
 
 
-function nutritionItem(
-  label,
-  value,
-  unit
-) {
+/* ============================================================
+   PROFILE CALCULATIONS
+   ============================================================ */
 
-  const display =
-    value === null ||
-    value === undefined ||
-    value === ""
-      ? "—"
-      : formatNumber(value);
-
-
-  return `
-
-    <div class="nutrition-item">
-
-      <div class="label">
-        ${label}
-      </div>
-
-      <div class="value">
-
-        ${display}
-
-        ${
-          display !== "—" && unit
-            ? `
-              <span
-                style="
-                  font-size:10px;
-                  color:var(--muted);
-                ">
-                ${unit}
-              </span>
-            `
-            : ""
-        }
-
-      </div>
-
-    </div>
-  `;
-
-}
-
-
-function addResultToMeal() {
-
-  const result =
-    currentFoodResult ||
-    currentLabelResult;
-
-  if (!result) return;
-
-  const n =
-    result.nutrition;
-
-
-  document.getElementById(
-    "mealName"
-  ).value =
-    currentLanguage === "ar" &&
-    result.nameAr
-      ? result.nameAr
-      : result.name;
-
-
-  document.getElementById(
-    "mealCalories"
-  ).value =
-    n.calories ?? "";
-
-
-  document.getElementById(
-    "mealProtein"
-  ).value =
-    n.protein ?? "";
-
-
-  document.getElementById(
-    "mealCarbs"
-  ).value =
-    n.carbs ?? "";
-
-
-  document.getElementById(
-    "mealFat"
-  ).value =
-    n.fat ?? "";
-
-
-  showPage("meals");
-
-}
-
-
-/* =========================================================
-   PROFILE
-========================================================= */
-
-function calculateProfile(
-  save = true
-) {
+function calculateProfile(){
 
   const age =
     Number(
-      document.getElementById(
-        "age"
-      ).value
+      document.getElementById("age").value
     );
 
   const sex =
-    document.getElementById(
-      "sex"
-    ).value;
+    document.getElementById("sex").value;
 
   const height =
     Number(
-      document.getElementById(
-        "height"
-      ).value
+      document.getElementById("height").value
     );
 
   const weight =
     Number(
-      document.getElementById(
-        "weight"
-      ).value
+      document.getElementById("weight").value
     );
 
   const targetWeight =
     Number(
-      document.getElementById(
-        "targetWeight"
-      ).value
+      document.getElementById("targetWeight").value
     );
 
   const activity =
     Number(
-      document.getElementById(
-        "activity"
-      ).value
+      document.getElementById("activity").value
     );
 
   const goal =
-    document.getElementById(
-      "goal"
-    ).value;
+    document.getElementById("goal").value;
 
 
-  if (
+  if(
     !age ||
     !height ||
     !weight
-  ) {
+  ){
 
     toast(
-      currentLanguage === "ar"
-        ? "أدخلي العمر والطول والوزن."
-        : "Please enter age, height and weight."
+      "Please complete age, height and weight.",
+      "error"
     );
 
     return null;
@@ -4567,52 +3480,17 @@ function calculateProfile(
   }
 
 
+  const heightM =
+    height / 100;
+
   const bmi =
     weight /
-    Math.pow(
-      height / 100,
-      2
-    );
-
-
-  let bmiCategory;
-
-
-  if (bmi < 18.5) {
-
-    bmiCategory =
-      currentLanguage === "ar"
-        ? "أقل من الوزن الصحي حسب تصنيف BMI"
-        : "Below the usual BMI range";
-
-  } else if (bmi < 25) {
-
-    bmiCategory =
-      currentLanguage === "ar"
-        ? "ضمن النطاق المعتاد لـ BMI"
-        : "Within the usual BMI range";
-
-  } else if (bmi < 30) {
-
-    bmiCategory =
-      currentLanguage === "ar"
-        ? "ضمن فئة زيادة الوزن حسب BMI"
-        : "BMI falls in the overweight category";
-
-  } else {
-
-    bmiCategory =
-      currentLanguage === "ar"
-        ? "ضمن فئة السمنة حسب BMI"
-        : "BMI falls in the obesity category";
-
-  }
+    (heightM * heightM);
 
 
   let bmr;
 
-
-  if (sex === "male") {
+  if(sex === "male"){
 
     bmr =
       10 * weight +
@@ -4620,7 +3498,7 @@ function calculateProfile(
       5 * age +
       5;
 
-  } else {
+  }else{
 
     bmr =
       10 * weight +
@@ -4635,278 +3513,252 @@ function calculateProfile(
     bmr * activity;
 
 
-  let calorieTarget;
+  let calories =
+    tdee;
 
+  if(goal === "lose"){
+    calories =
+      Math.max(1200,tdee - 500);
+  }
 
-  if (goal === "lose") {
-
-    calorieTarget =
-      tdee - 500;
-
-  } else if (goal === "gain") {
-
-    calorieTarget =
+  if(goal === "gain"){
+    calories =
       tdee + 300;
-
-  } else {
-
-    calorieTarget =
-      tdee;
-
   }
 
 
-  /*
-   * Keep the frontend calculator conservative.
-   * This is not medical advice.
-   */
-  calorieTarget =
-    Math.max(
-      1200,
-      calorieTarget
-    );
-
-
-  const proteinTarget =
+  const protein =
     weight * 1.6;
 
+  const water =
+    weight * 35;
 
-  const waterTarget =
-    (weight * 35) / 1000;
 
-
-  profileData = {
+  const profile = {
 
     age,
-
     sex,
-
     height,
-
     weight,
-
-    targetWeight:
-      targetWeight || null,
-
+    targetWeight,
     activity,
-
     goal,
 
-    bmi:
-      round(bmi, 1),
+    bmi,
+    bmr,
+    tdee,
 
-    bmiCategory,
-
-    bmr:
-      Math.round(bmr),
-
-    tdee:
-      Math.round(tdee),
-
-    calorieTarget:
-      Math.round(
-        calorieTarget
-      ),
-
-    proteinTarget:
-      Math.round(
-        proteinTarget
-      ),
-
-    waterTarget:
-      round(
-        waterTarget,
-        1
-      )
+    calories,
+    protein,
+    water
 
   };
 
 
-  if (save) {
+  state.profile =
+    profile;
 
-    localStorage.setItem(
-      "foodai_profile",
-      JSON.stringify(
-        profileData
-      )
-    );
-
-  }
-
-
-  displayProfile(
-    profileData
+  save(
+    "foodai_profile",
+    profile
   );
+
+
+  document
+    .getElementById("profileSummary")
+    .style.display = "block";
+
+
+  document
+    .getElementById("profileBMI")
+    .textContent =
+      bmi.toFixed(1);
+
+  document
+    .getElementById("profileBMR")
+    .textContent =
+      Math.round(bmr) + " kcal";
+
+  document
+    .getElementById("profileTDEE")
+    .textContent =
+      Math.round(tdee) + " kcal";
+
+  document
+    .getElementById("profileCalories")
+    .textContent =
+      Math.round(calories) + " kcal";
+
+  document
+    .getElementById("profileProtein")
+    .textContent =
+      Math.round(protein) + " g/day";
+
+  document
+    .getElementById("profileWater")
+    .textContent =
+      Math.round(water) + " ml/day";
+
 
   updateDashboard();
 
-
   toast(
-    currentLanguage === "ar"
-      ? "تم تحديث ملفك الغذائي."
-      : "Nutrition profile updated."
+    "Profile saved.",
+    "success"
   );
 
 
-  return profileData;
+  return profile;
 
 }
 
 
-function displayProfile(profile) {
-
-  if (!profile) return;
-
-
-  setText(
-    "profileBMI",
-    profile.bmi
+document
+  .getElementById("calculateProfileBtn")
+  .addEventListener(
+    "click",
+    calculateProfile
   );
 
-  setText(
-    "profileBMR",
-    profile.bmr +
-      " kcal"
-  );
 
-  setText(
-    "profileTDEE",
-    profile.tdee +
-      " kcal"
-  );
+function loadProfile(){
 
-  setText(
-    "profileCalories",
-    profile.calorieTarget +
-      " kcal"
-  );
+  const p =
+    state.profile;
 
-  setText(
-    "profileProtein",
-    profile.proteinTarget +
-      " g"
-  );
+  if(!p || !Object.keys(p).length){
+    return;
+  }
 
-  setText(
-    "profileWater",
-    profile.waterTarget +
-      " L"
-  );
+  const fields = {
 
-  setText(
-    "profileBMICategory",
-    profile.bmiCategory
-  );
+    age:p.age,
+    sex:p.sex,
+    height:p.height,
+    weight:p.weight,
+    targetWeight:p.targetWeight,
+    activity:p.activity,
+    goal:p.goal
+
+  };
+
+  Object.entries(fields)
+    .forEach(([id,value])=>{
+
+      const el =
+        document.getElementById(id);
+
+      if(el && value !== undefined){
+        el.value = value;
+      }
+
+    });
+
+
+  if(p.bmi){
+
+    document
+      .getElementById("profileSummary")
+      .style.display = "block";
+
+    document
+      .getElementById("profileBMI")
+      .textContent =
+        Number(p.bmi).toFixed(1);
+
+    document
+      .getElementById("profileBMR")
+      .textContent =
+        Math.round(p.bmr) + " kcal";
+
+    document
+      .getElementById("profileTDEE")
+      .textContent =
+        Math.round(p.tdee) + " kcal";
+
+    document
+      .getElementById("profileCalories")
+      .textContent =
+        Math.round(p.calories) + " kcal";
+
+    document
+      .getElementById("profileProtein")
+      .textContent =
+        Math.round(p.protein) + " g/day";
+
+    document
+      .getElementById("profileWater")
+      .textContent =
+        Math.round(p.water) + " ml/day";
+
+  }
 
 }
 
 
-/* =========================================================
-   LOAD PROFILE
-========================================================= */
+/* ============================================================
+   PROFILE AI
+   ============================================================ */
 
-function loadProfile() {
+async function analyzeProfile(){
 
-  if (!profileData) return;
+  let profile =
+    state.profile;
 
+  if(
+    !profile ||
+    !Object.keys(profile).length
+  ){
 
-  setInput(
-    "age",
-    profileData.age
-  );
+    profile =
+      calculateProfile();
 
-  setInput(
-    "sex",
-    profileData.sex
-  );
+  }
 
-  setInput(
-    "height",
-    profileData.height
-  );
+  if(!profile)return;
 
-  setInput(
-    "weight",
-    profileData.weight
-  );
-
-  setInput(
-    "targetWeight",
-    profileData.targetWeight
-  );
-
-  setInput(
-    "activity",
-    profileData.activity
-  );
-
-  setInput(
-    "goal",
-    profileData.goal
-  );
-
-
-  displayProfile(
-    profileData
-  );
-
-}
-
-
-/* =========================================================
-   GEMINI PROFILE ANALYSIS
-========================================================= */
-
-async function analyzeProfileWithGemini() {
-
-  const profile =
-    calculateProfile(
-      true
-    );
-
-  if (!profile) return;
-
-
-  const loading =
+  const button =
     document.getElementById(
-      "profileLoading"
+      "profileAIButton"
     );
 
-  const output =
+  const result =
     document.getElementById(
       "profileAIResult"
     );
 
+  button.disabled = true;
 
-  loading.classList.add(
-    "show"
-  );
+  button.textContent =
+    state.language === "ar"
+      ? "جاري التحليل..."
+      : "Analyzing...";
 
+  result.innerHTML = "";
 
-  try {
+  try{
 
     const response =
       await fetch(
         "/api/analyze-profile",
         {
-          method: "POST",
 
-          headers: {
+          method:"POST",
+
+          headers:{
             "Content-Type":
               "application/json"
           },
 
-          body:
-            JSON.stringify({
+          body:JSON.stringify({
 
-              profile,
+            profile,
 
-              language:
-                currentLanguage
+            language:
+              state.language
 
-            })
+          })
 
-          }
         }
       );
 
@@ -4915,1195 +3767,425 @@ async function analyzeProfileWithGemini() {
       await response.json();
 
 
-    if (!response.ok) {
+    if(!response.ok){
 
       throw new Error(
         data.error ||
-        "Profile analysis failed."
+        "Profile analysis failed"
       );
 
     }
 
 
-    const analysis =
+    const text =
       data.analysis ||
       data.result ||
       data.text ||
-      data.message;
+      data.message ||
+      "No analysis returned.";
 
 
-    if (!analysis) {
-
-      throw new Error(
-        "Gemini returned no analysis."
-      );
-
-    }
+    result.innerHTML = `
+      <div class="ai-box">
+        ${escapeHTML(text)}
+      </div>
+    `;
 
 
-    output.innerHTML =
-      formatAIText(
-        analysis
-      );
+  }catch(error){
 
-  } catch (error) {
+    console.error(error);
 
-    output.innerHTML =
-      errorBox(
-        error.message
-      );
+    result.innerHTML = `
+      <div class="ai-box">
+        ⚠️ ${escapeHTML(
+          error.message ||
+          "Profile analysis failed"
+        )}
+      </div>
+    `;
 
-  } finally {
+  }finally{
 
-    loading.classList.remove(
-      "show"
-    );
+    button.disabled = false;
+
+    button.textContent =
+      "✨ Analyze My Profile";
 
   }
 
 }
 
 
-/* =========================================================
-   MEALS
-========================================================= */
-
-function addMeal() {
-
-  const name =
-    document.getElementById(
-      "mealName"
-    ).value.trim();
+document
+  .getElementById("profileAIButton")
+  .addEventListener(
+    "click",
+    analyzeProfile
+  );
 
 
-  if (!name) {
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
 
-    toast(
-      currentLanguage === "ar"
-        ? "أدخلي اسم الطعام."
-        : "Enter a food name."
+function updateDashboard(){
+
+  const totals =
+    calculateToday();
+
+  const targetCalories =
+    Number(
+      state.profile?.calories
     );
 
-    return;
+  const targetProtein =
+    Number(
+      state.profile?.protein
+    );
 
-  }
+  document
+    .getElementById("dashCalories")
+    .textContent =
+      totals.calories
+        ? Math.round(totals.calories)
+        : "0";
+
+  document
+    .getElementById("dashProtein")
+    .textContent =
+      totals.protein
+        ? Math.round(totals.protein) + " g"
+        : "0 g";
+
+  document
+    .getElementById("dashWater")
+    .textContent =
+      state.profile?.water
+        ? Math.round(state.profile.water) + " ml"
+        : "—";
+
+  document
+    .getElementById("dashBMI")
+    .textContent =
+      state.profile?.bmi
+        ? Number(state.profile.bmi).toFixed(1)
+        : "—";
 
 
-  const meal = {
+  document
+    .getElementById("calorieConsumed")
+    .textContent =
+      Math.round(totals.calories) + " kcal";
 
-    id:
-      Date.now(),
+  document
+    .getElementById("calorieTarget")
+    .textContent =
+      targetCalories
+        ? Math.round(targetCalories) + " kcal"
+        : "—";
 
-    date:
-      new Date().toISOString(),
 
-    name,
+  document
+    .getElementById("proteinConsumed")
+    .textContent =
+      Math.round(totals.protein) + " g";
 
-    type:
-      document.getElementById(
-        "mealType"
-      ).value,
+  document
+    .getElementById("proteinTarget")
+    .textContent =
+      targetProtein
+        ? Math.round(targetProtein) + " g"
+        : "—";
 
-    calories:
-      Number(
-        document.getElementById(
-          "mealCalories"
-        ).value
-      ) || 0,
 
-    protein:
-      Number(
-        document.getElementById(
-          "mealProtein"
-        ).value
-      ) || 0,
+  const calorieProgress =
+    targetCalories
+      ? Math.min(
+          100,
+          totals.calories /
+          targetCalories *
+          100
+        )
+      : 0;
 
-    carbs:
-      Number(
-        document.getElementById(
-          "mealCarbs"
-        ).value
-      ) || 0,
+  const proteinProgress =
+    targetProtein
+      ? Math.min(
+          100,
+          totals.protein /
+          targetProtein *
+          100
+        )
+      : 0;
 
-    fat:
-      Number(
-        document.getElementById(
-          "mealFat"
-        ).value
-      ) || 0
+
+  document
+    .getElementById("calorieProgress")
+    .style.width =
+      calorieProgress + "%";
+
+  document
+    .getElementById("proteinProgress")
+    .style.width =
+      proteinProgress + "%";
+
+
+  const mappings = {
+
+    dashCarbs:
+      [totals.carbs," g"],
+
+    dashFat:
+      [totals.fat," g"],
+
+    dashFiber:
+      [totals.fiber," g"],
+
+    dashSodium:
+      [totals.sodium," mg"],
+
+    dashPotassium:
+      [totals.potassium," mg"],
+
+    dashCalcium:
+      [totals.calcium," mg"],
+
+    dashIron:
+      [totals.iron," mg"],
+
+    dashMagnesium:
+      [totals.magnesium," mg"]
 
   };
 
 
-  meals.unshift(
-    meal
-  );
+  Object.entries(mappings)
+    .forEach(([id,[value,unit]])=>{
 
+      document
+        .getElementById(id)
+        .textContent =
+          value
+            ? Math.round(value) + unit
+            : "—";
 
-  saveMeals();
-
-  renderMeals();
-
-  renderHistory();
-
-  updateDashboard();
-
-
-  document.getElementById(
-    "mealName"
-  ).value = "";
-
-  document.getElementById(
-    "mealCalories"
-  ).value = "";
-
-  document.getElementById(
-    "mealProtein"
-  ).value = "";
-
-  document.getElementById(
-    "mealCarbs"
-  ).value = "";
-
-  document.getElementById(
-    "mealFat"
-  ).value = "";
-
-
-  toast(
-    currentLanguage === "ar"
-      ? "تمت إضافة الوجبة."
-      : "Meal added."
-  );
+    });
 
 }
 
 
-function saveMeals() {
-
-  localStorage.setItem(
-    "foodai_meals",
-    JSON.stringify(
-      meals
-    )
-  );
-
-}
-
-
-function renderMeals() {
-
-  const list =
-    document.getElementById(
-      "mealList"
-    );
-
-  const summary =
-    document.getElementById(
-      "mealSummary"
-    );
-
-
-  if (!list) return;
-
-
-  const today =
-    todayKey();
-
-
-  const todayMeals =
-    meals.filter(
-      meal =>
-        meal.date.slice(
-          0,
-          10
-        ) === today
-    );
-
-
-  const totals =
-    calculateTotals(
-      todayMeals
-    );
-
-
-  if (summary) {
-
-    summary.innerHTML = `
-
-      <div class="nutrition-grid">
-
-        ${nutritionItem(
-          "Calories",
-          totals.calories,
-          "kcal"
-        )}
-
-        ${nutritionItem(
-          "Protein",
-          totals.protein,
-          "g"
-        )}
-
-        ${nutritionItem(
-          "Carbs",
-          totals.carbs,
-          "g"
-        )}
-
-        ${nutritionItem(
-          "Fat",
-          totals.fat,
-          "g"
-        )}
-
-      </div>
-
-    `;
-
-  }
-
-
-  if (!meals.length) {
-
-    list.innerHTML =
-      `<div class="empty">
-        ${
-          currentLanguage === "ar"
-            ? "لا توجد وجبات محفوظة بعد."
-            : "No meals saved yet."
-        }
-      </div>`;
-
-    return;
-
-  }
-
-
-  list.innerHTML =
-    meals
-      .map(
-        meal => `
-
-          <div class="meal-row">
-
-            <div>
-
-              <div class="meal-name">
-                ${escapeHtml(
-                  meal.name
-                )}
-              </div>
-
-              <div class="meal-date">
-
-                ${escapeHtml(
-                  meal.type
-                )}
-
-                ·
-
-                ${formatDate(
-                  meal.date
-                )}
-
-              </div>
-
-            </div>
-
-
-            <div
-              style="
-                text-align:${
-                  currentLanguage === "ar"
-                    ? "left"
-                    : "right"
-                };
-              ">
-
-              <strong>
-                ${meal.calories}
-                kcal
-              </strong>
-
-              <div
-                class="muted"
-                style="font-size:11px">
-
-                P ${meal.protein}g ·
-                C ${meal.carbs}g ·
-                F ${meal.fat}g
-
-              </div>
-
-            </div>
-
-
-            <button
-              class="btn btn-danger"
-              onclick="deleteMeal(${meal.id})">
-
-              ${
-                currentLanguage === "ar"
-                  ? "حذف"
-                  : "Delete"
-              }
-
-            </button>
-
-          </div>
-
-        `
-      )
-      .join("");
-
-}
-
-
-function deleteMeal(id) {
-
-  meals =
-    meals.filter(
-      meal =>
-        meal.id !== id
-    );
-
-
-  saveMeals();
-
-  renderMeals();
-
-  renderHistory();
-
-  updateDashboard();
-
-}
-
-
-function calculateTotals(list) {
-
-  return list.reduce(
-    (total, meal) => {
-
-      total.calories +=
-        Number(meal.calories) || 0;
-
-      total.protein +=
-        Number(meal.protein) || 0;
-
-      total.carbs +=
-        Number(meal.carbs) || 0;
-
-      total.fat +=
-        Number(meal.fat) || 0;
-
-      return total;
-
-    },
-
-    {
-      calories: 0,
-      protein: 0,
-      carbs: 0,
-      fat: 0
-    }
-
-  );
-
-}
-
-
-/* =========================================================
+/* ============================================================
    HISTORY
-========================================================= */
+   ============================================================ */
 
-function renderHistory() {
+function renderHistory(){
 
   const container =
     document.getElementById(
       "historyList"
     );
 
-  if (!container) return;
+  if(!state.meals.length){
 
-
-  if (!meals.length) {
-
-    container.innerHTML =
-      `<div class="empty">
-        ${
-          currentLanguage === "ar"
-            ? "لا يوجد سجل حتى الآن."
-            : "No history yet."
-        }
-      </div>`;
+    container.innerHTML = `
+      <div class="card empty">
+        No history yet.
+      </div>
+    `;
 
     return;
 
   }
 
 
-  const grouped = {};
+  const groups = {};
 
 
-  meals.forEach(
-    meal => {
+  state.meals.forEach(meal=>{
 
-      const date =
-        meal.date.slice(
-          0,
-          10
+    const date =
+      new Date(meal.date)
+        .toLocaleDateString(
+          state.language === "ar"
+            ? "ar-AE"
+            : "en-AE",
+          {
+            year:"numeric",
+            month:"long",
+            day:"numeric"
+          }
         );
 
-      if (!grouped[date]) {
-
-        grouped[date] = [];
-
-      }
-
-      grouped[date].push(
-        meal
-      );
-
+    if(!groups[date]){
+      groups[date] = [];
     }
-  );
 
+    groups[date].push(meal);
 
-  const dates =
-    Object.keys(
-      grouped
-    ).sort(
-      (a, b) =>
-        b.localeCompare(a)
-    );
+  });
 
 
   container.innerHTML =
-    dates
-      .map(date => {
+    Object.entries(groups)
+      .map(([date,meals])=>{
 
-        const totals =
-          calculateTotals(
-            grouped[date]
-          );
+        const totals = {
+
+          calories:0,
+          protein:0
+
+        };
+
+        meals.forEach(meal=>{
+
+          const n =
+            getNutrition(
+              meal.nutrition
+            );
+
+          totals.calories +=
+            Number(n.calories) || 0;
+
+          totals.protein +=
+            Number(n.protein) || 0;
+
+        });
 
 
         return `
 
-          <div
-            style="
-              padding:16px 0;
-              border-bottom:
-                1px solid var(--border);
-            ">
+          <div class="card history-day">
 
             <h3>
-              ${formatDateOnly(
-                date
-              )}
+              ${escapeHTML(date)}
             </h3>
 
-            <div
-              class="muted"
-              style="margin-bottom:10px">
+            <p style="color:var(--muted)">
+              ${Math.round(totals.calories)}
+              kcal ·
+              ${Math.round(totals.protein)}
+              g protein
+            </p>
 
-              ${
-                currentLanguage === "ar"
-                  ? `${grouped[date].length} وجبات`
-                  : `${grouped[date].length} meals`
-              }
+            ${meals.map(meal=>`
 
-            </div>
+              <div
+                style="
+                  display:flex;
+                  justify-content:space-between;
+                  padding:10px 0;
+                  border-top:1px solid var(--border);
+                ">
 
+                <span>
+                  ${
+                    state.language === "ar" &&
+                    meal.nameAr
+                      ? escapeHTML(meal.nameAr)
+                      : escapeHTML(meal.name)
+                  }
+                </span>
 
-            <div class="nutrition-grid">
+                <strong>
+                  ${
+                    meal.nutrition?.calories ??
+                    "—"
+                  }
+                  kcal
+                </strong>
 
-              ${nutritionItem(
-                "Calories",
-                totals.calories,
-                "kcal"
-              )}
+              </div>
 
-              ${nutritionItem(
-                "Protein",
-                totals.protein,
-                "g"
-              )}
-
-              ${nutritionItem(
-                "Carbs",
-                totals.carbs,
-                "g"
-              )}
-
-              ${nutritionItem(
-                "Fat",
-                totals.fat,
-                "g"
-              )}
-
-            </div>
+            `).join("")}
 
           </div>
 
         `;
 
-      })
-      .join("");
+      }).join("");
 
 }
 
 
-/* =========================================================
-   DASHBOARD
-========================================================= */
+/* ============================================================
+   ESCAPE
+   ============================================================ */
 
-function updateDashboard() {
+function escapeHTML(value){
 
-  const today =
-    todayKey();
-
-
-  const todayMeals =
-    meals.filter(
-      meal =>
-        meal.date.slice(
-          0,
-          10
-        ) === today
-    );
-
-
-  const totals =
-    calculateTotals(
-      todayMeals
-    );
-
-
-  setText(
-    "dashCalories",
-    Math.round(
-      totals.calories
-    )
-  );
-
-  setText(
-    "dashProtein",
-    Math.round(
-      totals.protein
-    )
-  );
-
-
-  const water =
-    Number(
-      localStorage.getItem(
-        "foodai_water_today"
-      ) || 0
-    );
-
-
-  setText(
-    "dashWater",
-    water
-  );
-
-
-  if (profileData) {
-
-    setText(
-      "dashBMI",
-      profileData.bmi
-    );
-
-    setText(
-      "dashBMICategory",
-      profileData.bmiCategory
-    );
-
-
-    const caloriePercent =
-      profileData.calorieTarget
-        ? Math.min(
-            100,
-            (
-              totals.calories /
-              profileData.calorieTarget
-            ) * 100
-          )
-        : 0;
-
-
-    const proteinPercent =
-      profileData.proteinTarget
-        ? Math.min(
-            100,
-            (
-              totals.protein /
-              profileData.proteinTarget
-            ) * 100
-          )
-        : 0;
-
-
-    const waterPercent =
-      profileData.waterTarget
-        ? Math.min(
-            100,
-            (
-              water /
-              profileData.waterTarget
-            ) * 100
-          )
-        : 0;
-
-
-    setWidth(
-      "calorieProgress",
-      caloriePercent
-    );
-
-    setWidth(
-      "proteinProgress",
-      proteinPercent
-    );
-
-    setWidth(
-      "waterProgress",
-      waterPercent
-    );
-
-  }
-
-
-  const dashboardMeals =
-    document.getElementById(
-      "dashboardMeals"
-    );
-
-
-  if (!dashboardMeals)
-    return;
-
-
-  if (!todayMeals.length) {
-
-    dashboardMeals.innerHTML =
-      `<div class="empty">
-        ${
-          currentLanguage === "ar"
-            ? "لم تتم إضافة وجبات اليوم."
-            : "No meals added today."
-        }
-      </div>`;
-
-    return;
-
-  }
-
-
-  dashboardMeals.innerHTML =
-    todayMeals
-      .slice(0, 5)
-      .map(
-        meal => `
-
-          <div class="meal-row">
-
-            <div>
-
-              <div class="meal-name">
-                ${escapeHtml(
-                  meal.name
-                )}
-              </div>
-
-              <div class="meal-date">
-                ${escapeHtml(
-                  meal.type
-                )}
-              </div>
-
-            </div>
-
-            <strong>
-              ${meal.calories}
-              kcal
-            </strong>
-
-          </div>
-
-        `
-      )
-      .join("");
+  return String(value ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
 
 }
 
 
-/* =========================================================
-   HELPERS
-========================================================= */
-
-function fileToDataURL(file) {
-
-  return new Promise(
-    (resolve, reject) => {
-
-      const reader =
-        new FileReader();
-
-      reader.onload =
-        () =>
-          resolve(
-            reader.result
-          );
-
-      reader.onerror =
-        reject;
-
-      reader.readAsDataURL(
-        file
-      );
-
-    }
-  );
-
-}
-
-
-function numericOrNull(value) {
-
-  if (
-    value === null ||
-    value === undefined ||
-    value === ""
-  ) {
-
-    return null;
-
-  }
-
-
-  const number =
-    Number(value);
-
-
-  return Number.isFinite(
-    number
-  )
-    ? number
-    : null;
-
-}
-
-
-function round(
-  number,
-  decimals
-) {
-
-  const factor =
-    Math.pow(
-      10,
-      decimals
-    );
-
-  return (
-    Math.round(
-      number * factor
-    ) / factor
-  );
-
-}
-
-
-function formatNumber(
-  number
-) {
-
-  if (
-    number === null ||
-    number === undefined
-  ) {
-
-    return "—";
-
-  }
-
-
-  return Number(
-    number
-  ).toLocaleString(
-    currentLanguage === "ar"
-      ? "ar-AE"
-      : "en-US",
-    {
-      maximumFractionDigits: 1
-    }
-  );
-
-}
-
-
-function setText(
-  id,
-  value
-) {
-
-  const element =
-    document.getElementById(
-      id
-    );
-
-  if (element) {
-
-    element.textContent =
-      value;
-
-  }
-
-}
-
-
-function setInput(
-  id,
-  value
-) {
-
-  const element =
-    document.getElementById(
-      id
-    );
-
-  if (
-    element &&
-    value !== null &&
-    value !== undefined
-  ) {
-
-    element.value =
-      value;
-
-  }
-
-}
-
-
-function setWidth(
-  id,
-  percent
-) {
-
-  const element =
-    document.getElementById(
-      id
-    );
-
-  if (element) {
-
-    element.style.width =
-      `${Math.max(
-        0,
-        Math.min(
-          100,
-          percent
-        )
-      )}%`;
-
-  }
-
-}
-
-
-function todayKey() {
-
-  const date =
-    new Date();
-
-  const year =
-    date.getFullYear();
-
-  const month =
-    String(
-      date.getMonth() + 1
-    ).padStart(
-      2,
-      "0"
-    );
-
-  const day =
-    String(
-      date.getDate()
-    ).padStart(
-      2,
-      "0"
-    );
-
-
-  return `${year}-${month}-${day}`;
-
-}
-
-
-function formatDate(
-  iso
-) {
-
-  const date =
-    new Date(
-      iso
-    );
-
-  return date.toLocaleString(
-    currentLanguage === "ar"
-      ? "ar-AE"
-      : "en-US",
-    {
-      month: "short",
-      day: "numeric",
-      hour: "numeric",
-      minute: "2-digit"
-    }
-  );
-
-}
-
-
-function formatDateOnly(
-  dateString
-) {
-
-  const date =
-    new Date(
-      dateString +
-      "T00:00:00"
-    );
-
-  return date.toLocaleDateString(
-    currentLanguage === "ar"
-      ? "ar-AE"
-      : "en-US",
-    {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-      year: "numeric"
-    }
-  );
-
-}
-
-
-function escapeHtml(
-  value
-) {
-
-  return String(
-    value ?? ""
-  )
-    .replace(
-      /&/g,
-      "&amp;"
-    )
-    .replace(
-      /</g,
-      "&lt;"
-    )
-    .replace(
-      />/g,
-      "&gt;"
-    )
-    .replace(
-      /"/g,
-      "&quot;"
-    )
-    .replace(
-      /'/g,
-      "&#039;"
-    );
-
-}
-
-
-/* =========================================================
-   AI MARKDOWN FORMATTER
-========================================================= */
-
-function formatAIText(
-  text
-) {
-
-  let html =
-    escapeHtml(
-      String(text)
-    );
-
-
-  html =
-    html.replace(
-      /^### (.*)$/gm,
-      "<h3>$1</h3>"
-    );
-
-
-  html =
-    html.replace(
-      /^## (.*)$/gm,
-      "<h2>$1</h2>"
-    );
-
-
-  html =
-    html.replace(
-      /^# (.*)$/gm,
-      "<h2>$1</h2>"
-    );
-
-
-  html =
-    html.replace(
-      /\*\*(.*?)\*\*/g,
-      "<strong>$1</strong>"
-    );
-
-
-  html =
-    html.replace(
-      /^\- (.*)$/gm,
-      "<li>$1</li>"
-    );
-
-
-  html =
-    html.replace(
-      /(<li>.*<\/li>)/gs,
-      "<ul>$1</ul>"
-    );
-
-
-  html =
-    html.replace(
-      /\n\n/g,
-      "<br><br>"
-    );
-
-
-  html =
-    html.replace(
-      /\n/g,
-      "<br>"
-    );
-
-
-  return html;
-
-}
-
-
-function errorBox(
-  message
-) {
-
-  return `
-
-    <div
-      class="card"
-      style="
-        background:#fff0f2;
-        border-color:#ffd1d8;
-        color:#a32032;
-      ">
-
-      <strong>
-        ⚠️
-        ${
-          currentLanguage === "ar"
-            ? "حدث خطأ"
-            : "Something went wrong"
-        }
-      </strong>
-
-      <p>
-        ${escapeHtml(
-          message
-        )}
-      </p>
-
-    </div>
-
-  `;
-
-}
-
-
-/* =========================================================
-   TOAST
-========================================================= */
-
-let toastTimer;
-
-function toast(
-  message
-) {
-
-  const element =
-    document.getElementById(
-      "toast"
-    );
-
-  if (!element) return;
-
-  element.textContent =
-    message;
-
-  element.classList.add(
-    "show"
-  );
-
-
-  clearTimeout(
-    toastTimer
-  );
-
-
-  toastTimer =
-    setTimeout(
-      () => {
-
-        element.classList.remove(
-          "show"
+/* ============================================================
+   CLEAR DATA
+   ============================================================ */
+
+document
+  .getElementById("clearDataBtn")
+  .addEventListener(
+    "click",
+    ()=>{
+
+      const confirmed =
+        confirm(
+          state.language === "ar"
+            ? "هل تريد حذف بيانات FoodAI المحلية؟"
+            : "Delete all FoodAI local data?"
         );
 
-      },
-      2500
-    );
+      if(!confirmed)return;
 
-}
+      localStorage.removeItem(
+        "foodai_profile"
+      );
 
+      localStorage.removeItem(
+        "foodai_meals"
+      );
 
-/* =========================================================
-   SERVICE WORKER / PWA SAFE
-========================================================= */
+      localStorage.removeItem(
+        "foodai_language"
+      );
 
-if (
-  "serviceWorker" in navigator &&
-  location.protocol === "https:"
-) {
-
-  window.addEventListener(
-    "load",
-    () => {
-
-      /*
-       * Intentionally not registering
-       * a service worker here unless
-       * you provide one.
-       */
+      location.reload();
 
     }
   );
 
+
+/* ============================================================
+   INITIALIZE
+   ============================================================ */
+
+function init(){
+
+  updateLanguage();
+
+  initDatabaseFilters();
+
+  searchDatabase();
+
+  loadProfile();
+
+  renderMeals();
+
+  renderHistory();
+
+  updateDashboard();
+
 }
+
+
+init();
+
 </script>
 
 </body>
