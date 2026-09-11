@@ -1,196 +1,182 @@
-// api/analyze-profile.js
-
 export default async function handler(req, res) {
+
   if (req.method !== "POST") {
+
     return res.status(405).json({
       error: "Method not allowed"
     });
+
   }
 
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
+
+    const apiKey =
+      process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
+
       return res.status(500).json({
-        error: "GEMINI_API_KEY is missing in Vercel environment variables."
+        error:
+          "GEMINI_API_KEY is missing in Vercel."
       });
+
     }
+
 
     const {
       profile,
       language = "en"
     } = req.body || {};
 
+
     if (!profile) {
+
       return res.status(400).json({
-        error: "Profile data is required."
+        error:
+          "Profile is required."
       });
+
     }
 
-    const {
-      age,
-      sex,
-      height,
-      weight,
-      targetWeight,
-      activity,
-      goal,
-      bmi,
-      bmiCategory,
-      bmr,
-      tdee,
-      calorieTarget,
-      proteinTarget,
-      waterTarget
-    } = profile;
 
-    const model = "gemini-2.5-flash";
+    const model =
+      process.env.GEMINI_MODEL ||
+      "gemini-2.5-flash";
 
-    const languageInstruction =
-      language === "ar"
-        ? "Respond completely in Arabic."
-        : "Respond completely in English.";
 
-    const prompt = `
-You are FoodAI's nutrition analysis assistant.
+    const prompt = `You are FoodAI's nutrition profile assistant.
 
-Analyze the following user's nutrition profile.
+Analyze the following calculated user profile.
 
-${languageInstruction}
+PROFILE:
 
-USER PROFILE
+Age: ${profile.age}
+Sex: ${profile.sex}
+Height: ${profile.height} cm
+Current weight: ${profile.weight} kg
+Target weight: ${profile.targetWeight ?? "not provided"} kg
+BMI: ${profile.bmi}
+BMR: ${profile.bmr} kcal
+TDEE: ${profile.tdee} kcal
+Goal: ${profile.goal}
+Estimated calorie target: ${profile.calories} kcal/day
+Protein target: ${profile.protein} g/day
+Water target: ${profile.water} ml/day
 
-Age: ${age}
-Sex: ${sex}
-Height: ${height} cm
-Current weight: ${weight} kg
-Target weight: ${targetWeight || "Not provided"} kg
-Activity multiplier: ${activity}
-Goal: ${goal}
+Language:
+${language === "ar" ? "Arabic" : "English"}
 
-CALCULATED DATA
-
-BMI: ${bmi}
-BMI category: ${bmiCategory}
-BMR: ${bmr} kcal/day
-Estimated maintenance calories (TDEE): ${tdee} kcal/day
-Current calorie target: ${calorieTarget} kcal/day
-Protein target: ${proteinTarget} g/day
-Water target: ${waterTarget} L/day
-
-Provide a practical personalized nutrition analysis.
+Provide concise, practical general wellness guidance.
 
 Discuss:
+1. What the calculated numbers mean.
+2. Whether the calorie target represents a moderate approach.
+3. Protein and hydration.
+4. Practical food tracking suggestions.
+5. A realistic consistency strategy.
 
-1. BMI interpretation
-2. Current calorie target
-3. Protein target
-4. Hydration target
-5. Whether the calorie target appears reasonable
-6. Practical meal structure
-7. How to use FoodAI's food and meal tracking
-8. Three simple actions the user can start with
-9. What should be monitored over the next few weeks
-10. Important limitations or reasons to consult a qualified healthcare professional
+Do not diagnose medical conditions.
+Do not prescribe medication.
+Do not claim certainty.
+Do not provide dangerous extreme dieting advice.
 
-IMPORTANT:
-- Do not diagnose medical conditions.
-- Do not claim that BMI alone determines health.
-- Do not recommend extreme calorie restriction.
-- Do not recommend dangerous rapid weight loss.
-- Do not invent medical history.
-- Do not pretend to be a doctor.
-- Use the supplied calculations rather than inventing new personal data.
-- Be practical rather than motivational.
-- Keep the answer concise enough for an app interface.
+Return plain text only.`;
 
-Return plain text with clear headings and bullet points.
-`;
+    const url =
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: "POST",
 
-        headers: {
-          "Content-Type": "application/json"
+    const response =
+      await fetch(url, {
+
+        method:"POST",
+
+        headers:{
+          "Content-Type":
+            "application/json"
         },
 
-        body: JSON.stringify({
-          contents: [
+        body:JSON.stringify({
+
+          contents:[
+
             {
-              parts: [
+              role:"user",
+
+              parts:[
                 {
-                  text: prompt
+                  text:prompt
                 }
               ]
+
             }
+
           ],
 
-          generationConfig: {
-            temperature: 0.3,
-
-            maxOutputTokens: 1200
+          generationConfig:{
+            temperature:0.3
           }
+
         })
-      }
-    );
 
-    const raw = await response.text();
+      });
 
-    if (!response.ok) {
-      let message = raw;
 
-      try {
-        const errorJson = JSON.parse(raw);
+    const data =
+      await response.json();
 
-        message =
-          errorJson?.error?.message ||
-          errorJson?.error ||
-          raw;
-      } catch {}
+
+    if(!response.ok){
+
+      console.error(
+        "Gemini profile error:",
+        JSON.stringify(data)
+      );
 
       return res.status(response.status).json({
-        error: `Gemini profile analysis failed: ${message}`
+        error:
+          data?.error?.message ||
+          "Gemini profile analysis failed."
       });
+
     }
 
-    let gemini;
 
-    try {
-      gemini = JSON.parse(raw);
-    } catch {
-      return res.status(500).json({
-        error: "Invalid response from Gemini."
-      });
-    }
-
-    const analysis =
-      gemini?.candidates?.[0]?.content?.parts
-        ?.map(part => part.text || "")
+    const text =
+      data?.candidates?.[0]?.content?.parts
+        ?.map(part=>part.text || "")
         .join("")
         .trim();
 
-    if (!analysis) {
-      return res.status(500).json({
-        error: "Gemini returned an empty profile analysis."
+
+    if(!text){
+
+      return res.status(502).json({
+        error:
+          "Gemini returned no profile analysis."
       });
+
     }
 
+
     return res.status(200).json({
-      analysis
+      analysis:text
     });
 
-  } catch (error) {
+
+  }catch(error){
+
     console.error(
-      "Profile analysis error:",
+      "Profile API error:",
       error
     );
 
     return res.status(500).json({
       error:
-        error.message ||
+        error?.message ||
         "Profile analysis failed."
     });
+
   }
+
 }
