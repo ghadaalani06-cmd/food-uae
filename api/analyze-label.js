@@ -1,6 +1,5 @@
-// api/analyze-label.js
-
 export default async function handler(req, res) {
+
   if (req.method !== "POST") {
     return res.status(405).json({
       error: "Method not allowed"
@@ -8,70 +7,90 @@ export default async function handler(req, res) {
   }
 
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
+
+    const apiKey =
+      process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
+
       return res.status(500).json({
-        error: "GEMINI_API_KEY is missing in Vercel environment variables."
+        error:
+          "GEMINI_API_KEY is missing in Vercel."
       });
+
     }
 
-    const { image, language = "en" } = req.body || {};
+    const {
+      image,
+      language = "en"
+    } = req.body || {};
 
     if (!image) {
+
       return res.status(400).json({
         error: "Image is required."
       });
+
     }
 
-    const match = image.match(
-      /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/
-    );
+    const match =
+      image.match(
+        /^data:(image\/[^;]+);base64,(.+)$/
+      );
 
     if (!match) {
+
       return res.status(400).json({
         error: "Invalid image format."
       });
+
     }
 
-    const mimeType = match[1];
-    const base64Data = match[2];
+    const mimeType =
+      match[1];
 
-    const model = "gemini-2.5-flash";
+    const base64Data =
+      match[2];
 
-    const prompt = `
-You are FoodAI, a nutrition-label extraction assistant.
+    const model =
+      process.env.GEMINI_MODEL ||
+      "gemini-2.5-flash";
 
-Read the nutrition label in the image.
 
-Extract the information that is actually visible.
+    const prompt = `You are FoodAI.
 
-IMPORTANT:
-- Do NOT invent values that are not visible.
-- If a value cannot be read, return null.
-- Preserve the serving size exactly when possible.
-- Distinguish between per serving and per 100g when visible.
-- Return ONLY valid JSON.
-- No markdown.
-- No explanation outside JSON.
+Read the nutrition facts label in the image.
 
 Language:
 ${language === "ar" ? "Arabic" : "English"}
 
-Return exactly:
+IMPORTANT:
+- Extract values from the label.
+- Do not invent information.
+- Use null when a value is not visible.
+- Keep units appropriate to the label.
+- Prefer values PER SERVING.
+- If the image is too blurry to confidently read the label, set needsBetterPhoto to true.
+- Return ONLY valid JSON.
+- No markdown.
+- No explanation outside JSON.
+
+Return:
 
 {
-  "food": {
-    "name": "product name",
-    "nameAr": "Arabic product name if visible or inferable",
-    "serving": "serving size",
+  "label": {
+    "name": "",
+    "nameAr": "",
+    "servingSize": "",
+    "servingsPerContainer": null,
+    "confidence": 0.0,
+    "needsBetterPhoto": false,
     "nutrition": {
       "calories": null,
       "protein": null,
       "carbs": null,
       "fat": null,
       "fiber": null,
-      "sugar": null,
       "sodium": null,
       "potassium": null,
       "calcium": null,
@@ -80,30 +99,26 @@ Return exactly:
       "vitaminA": null,
       "vitaminC": null,
       "vitaminD": null,
+      "vitaminE": null,
+      "vitaminK": null,
+      "vitaminB1": null,
+      "vitaminB2": null,
+      "vitaminB3": null,
+      "vitaminB6": null,
       "vitaminB12": null,
       "folate": null
-    }
+    },
+    "source": "nutrition label"
   }
-}
+}`;
 
-All numeric nutrition values must be numbers or null.
+    const url =
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-For calories:
-- Return kcal.
 
-For protein/carbohydrates/fat/fiber/sugar:
-- Return grams.
+    const response =
+      await fetch(url, {
 
-For sodium/potassium/calcium/magnesium/iron:
-- Return milligrams where the label provides them.
-
-For vitamins:
-- Return the numeric amount shown on the label.
-`;
-
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
         method: "POST",
 
         headers: {
@@ -111,101 +126,116 @@ For vitamins:
         },
 
         body: JSON.stringify({
+
           contents: [
+
             {
+              role: "user",
+
               parts: [
+
                 {
                   text: prompt
                 },
+
                 {
                   inline_data: {
                     mime_type: mimeType,
                     data: base64Data
                   }
                 }
+
               ]
+
             }
+
           ],
 
           generationConfig: {
             temperature: 0,
-
             responseMimeType: "application/json"
           }
-        })
-      }
-    );
 
-    const raw = await response.text();
+        })
+
+      });
+
+
+    const data =
+      await response.json();
+
 
     if (!response.ok) {
-      let message = raw;
 
-      try {
-        const errorJson = JSON.parse(raw);
-
-        message =
-          errorJson?.error?.message ||
-          errorJson?.error ||
-          raw;
-      } catch {}
+      console.error(
+        "Gemini label error:",
+        JSON.stringify(data)
+      );
 
       return res.status(response.status).json({
-        error: `Gemini label analysis failed: ${message}`
+        error:
+          data?.error?.message ||
+          "Gemini label analysis failed."
       });
+
     }
 
-    let gemini;
-
-    try {
-      gemini = JSON.parse(raw);
-    } catch {
-      return res.status(500).json({
-        error: "Invalid response from Gemini."
-      });
-    }
 
     const text =
-      gemini?.candidates?.[0]?.content?.parts
+      data?.candidates?.[0]?.content?.parts
         ?.map(part => part.text || "")
         .join("")
         .trim();
 
+
     if (!text) {
-      return res.status(500).json({
-        error: "Gemini returned an empty label analysis."
+
+      return res.status(502).json({
+        error:
+          "Gemini returned no label analysis."
       });
+
     }
 
-    let result;
+
+    let parsed;
 
     try {
-      result = JSON.parse(text);
-    } catch {
-      const cleaned = text
-        .replace(/^```json\s*/i, "")
-        .replace(/^```\s*/i, "")
-        .replace(/\s*```$/i, "")
-        .trim();
 
-      try {
-        result = JSON.parse(cleaned);
-      } catch {
-        return res.status(500).json({
-          error: "Gemini returned malformed label JSON."
-        });
-      }
+      parsed =
+        JSON.parse(text);
+
+    } catch {
+
+      const cleaned =
+        text
+          .replace(/^```json/i, "")
+          .replace(/^```/i, "")
+          .replace(/```$/i, "")
+          .trim();
+
+      parsed =
+        JSON.parse(cleaned);
+
     }
 
-    return res.status(200).json(result);
+
+    return res.status(200).json(parsed);
+
 
   } catch (error) {
-    console.error("Label analysis error:", error);
+
+    console.error(
+      "Label API error:",
+      error
+    );
 
     return res.status(500).json({
       error:
-        error.message ||
+        error?.message ||
         "Nutrition label analysis failed."
     });
+
   }
+
 }
