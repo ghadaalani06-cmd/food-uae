@@ -42,6 +42,30 @@
   --muted: #7B7580;
   --border: #E7E2E8;
   --shadow: 0 12px 35px rgba(70,60,80,.06);
+  --input-bg: #ffffff;
+  --soft-bg: #FAF8F6;
+  --soft-purple-bg: #FAF7FC;
+}
+
+/* DARK THEME */
+
+:root[data-theme="dark"] {
+  --primary: #A99CDE;
+  --primary2: #BDB2EA;
+  --pink: #D6A8C5;
+  --green: #91B99D;
+  --orange: #D8B77F;
+  --red: #D99B9B;
+  --blue: #9BAFD0;
+  --bg: #17151B;
+  --card: #211F27;
+  --text: #F1EDF4;
+  --muted: #B4AFBA;
+  --border: #393540;
+  --shadow: 0 12px 35px rgba(0,0,0,.20);
+  --input-bg: #28252E;
+  --soft-bg: #28252E;
+  --soft-purple-bg: #292631;
 }
 
 body {
@@ -63,7 +87,47 @@ body {
     );
 
   color: var(--text);
+  transition: background .25s ease, color .25s ease;
 }
+
+:root[data-theme="dark"] body {
+  background:
+    linear-gradient(
+      135deg,
+      #17151B 0%,
+      #1D1A22 48%,
+      #211B22 100%
+    );
+}
+
+:root[data-theme="dark"] .nav button,
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .search-row input {
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] .nutrient {
+  background: var(--soft-bg);
+}
+
+:root[data-theme="dark"] .upload,
+:root[data-theme="dark"] .ai-box {
+  background: var(--soft-purple-bg);
+}
+
+:root[data-theme="dark"] .btn-secondary {
+  background: #302D36;
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .lang option {
+  background: #28252E;
+  color: #F1EDF4;
+}
+
 
 button,
 input,
@@ -97,6 +161,7 @@ button {
   padding: 22px;
   box-shadow: var(--shadow);
   margin-bottom: 18px;
+  transition: box-shadow .25s ease;
 }
 
 .header-top {
@@ -127,6 +192,21 @@ button {
 
 .lang option {
   color: #3F3B46;
+}
+
+.theme-toggle {
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,.2);
+  color: white;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover,
+.lang:hover {
+  background: rgba(255,255,255,.28);
 }
 
 /* NAV */
@@ -533,6 +613,16 @@ button {
         AI Food & Nutrition Tracker
       </div>
     </div>
+
+    <button
+      id="themeToggle"
+      class="lang theme-toggle"
+      type="button"
+      aria-label="Toggle dark mode"
+      title="Toggle dark mode"
+    >
+      🌙 <span id="themeToggleText" data-i18n="darkMode">Dark</span>
+    </button>
 
     <select id="language" class="lang">
       <option value="en">English</option>
@@ -1288,6 +1378,12 @@ const translations = {
     tagline:
       "AI Food & Nutrition Tracker",
 
+    darkMode:
+      "Dark",
+
+    lightMode:
+      "Light",
+
     dashboard:
       "Dashboard",
 
@@ -1399,6 +1495,12 @@ const translations = {
 
     tagline:
       "متتبع الطعام والتغذية بالذكاء الاصطناعي",
+
+    darkMode:
+      "الوضع الداكن",
+
+    lightMode:
+      "الوضع الفاتح",
 
     dashboard:
       "لوحة التحكم",
@@ -1551,6 +1653,72 @@ function applyLanguage() {
     });
 }
 
+/* =========================================================
+   LIGHT / DARK THEME
+========================================================= */
+
+const savedTheme =
+  localStorage.getItem("foodai_theme") || "light";
+
+function applyTheme(theme) {
+
+  const root = document.documentElement;
+  const toggle = document.getElementById("themeToggle");
+  const text = document.getElementById("themeToggleText");
+
+  root.dataset.theme = theme;
+
+  localStorage.setItem(
+    "foodai_theme",
+    theme
+  );
+
+  const metaTheme =
+    document.querySelector('meta[name="theme-color"]');
+
+  if (metaTheme) {
+    metaTheme.setAttribute(
+      "content",
+      theme === "dark"
+        ? "#211F27"
+        : "#9B8FD4"
+    );
+  }
+
+  if (toggle && text) {
+    const isDark = theme === "dark";
+    toggle.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+    toggle.setAttribute(
+      "title",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+    toggle.firstChild.textContent = isDark ? "☀️ " : "🌙 ";
+    text.dataset.i18n = isDark ? "lightMode" : "darkMode";
+    text.textContent =
+      isDark
+        ? (currentLanguage === "ar" ? "الوضع الفاتح" : "Light")
+        : (currentLanguage === "ar" ? "الوضع الداكن" : "Dark");
+  }
+}
+
+applyTheme(savedTheme);
+
+document
+  .getElementById("themeToggle")
+  .addEventListener("click", () => {
+
+    const nextTheme =
+      document.documentElement.dataset.theme === "dark"
+        ? "light"
+        : "dark";
+
+    applyTheme(nextTheme);
+  });
+
+
 document
   .getElementById("language")
   .value = currentLanguage;
@@ -1568,11 +1736,15 @@ document
     );
 
     applyLanguage();
+    applyTheme(
+      document.documentElement.dataset.theme || "light"
+    );
 
   });
 
 
 applyLanguage();
+applyTheme(savedTheme);
 
 
 /* =========================================================
