@@ -630,13 +630,6 @@ button {
   </button>
 
   <button
-    data-page="database"
-    data-i18n="database"
-  >
-    Food Database
-  </button>
-
-  <button
     data-page="profile"
     data-i18n="profile"
   >
@@ -825,7 +818,7 @@ button {
 
     <button
       class="btn btn-secondary"
-      onclick="showPage('database')"
+      onclick="showPage('scanner'); setTimeout(()=>document.getElementById('foodSearch')?.focus(),50)"
       data-i18n="searchFood"
     >
       🔎 Search Food
@@ -865,8 +858,7 @@ button {
   style="color:var(--muted)"
   data-i18n="scannerHelp"
 >
-  Take or upload a food photo. FoodAI will estimate
-  nutrition using AI.
+  Take or upload a food photo. FoodAI will identify the food using AI.
 </p>
 
 
@@ -943,15 +935,8 @@ button {
     class="food-title"
   ></div>
 
-  <div
-    id="resultDescription"
-    style="color:var(--muted);margin-top:5px"
-  ></div>
-
-  <div
-    id="resultServing"
-    style="margin-top:10px;font-weight:700"
-  ></div>
+  <div id="resultDescription" style="display:none"></div>
+  <div id="resultServing" style="display:none"></div>
 
   <div
     id="resultConfidence"
@@ -959,96 +944,12 @@ button {
   ></div>
 
 
-  <div class="nutrition">
-
-    <div class="nutrient">
-      <strong id="rCalories">0</strong>
-      <span>Calories</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rProtein">0 g</strong>
-      <span>Protein</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rCarbs">0 g</strong>
-      <span>Carbs</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rFat">0 g</strong>
-      <span>Fat</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rFiber">0 g</strong>
-      <span>Fiber</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rSugar">0 g</strong>
-      <span>Sugar</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rSodium">0 mg</strong>
-      <span>Sodium</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rPotassium">0 mg</strong>
-      <span>Potassium</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rCalcium">0 mg</strong>
-      <span>Calcium</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rIron">0 mg</strong>
-      <span>Iron</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rMagnesium">0 mg</strong>
-      <span>Magnesium</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rVitaminC">0 mg</strong>
-      <span>Vitamin C</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rVitaminA">0 mg</strong>
-      <span>Vitamin A</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rVitaminD">0 mg</strong>
-      <span>Vitamin D</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rVitaminB12">0 mg</strong>
-      <span>Vitamin B12</span>
-    </div>
-
-    <div class="nutrient">
-      <strong id="rFolate">0 mg</strong>
-      <span>Folate</span>
-    </div>
-
-  </div>
+  <!-- Nutrition details are intentionally hidden in the Food Scanner.
+       Nutrition values remain available internally for meal tracking. -->
 
 
-  <div
-    id="healthNotes"
-    class="ai-box"
-    style="margin-top:20px"
-  ></div>
+
+  <div id="healthNotes" style="display:none"></div>
 
 
   <div class="actions">
@@ -1065,23 +966,11 @@ button {
 
 </div>
 
-</section>
 
 
-<!-- ======================================================
-     DATABASE
-====================================================== -->
+<div class="card" style="margin-top:20px">
 
-<section
-  id="database"
-  class="page"
->
-
-<div class="card">
-
-<h2 data-i18n="foodDatabase">
-  Food Database
-</h2>
+<h2 data-i18n="foodDatabase">Food Search</h2>
 
 <div class="search-row">
 
@@ -1101,11 +990,7 @@ button {
 
 </div>
 
-<div
-  id="databaseStatus"
-  class="status"
-></div>
-
+<div id="databaseStatus" class="status"></div>
 <div id="foodList"></div>
 
 </div>
@@ -1719,7 +1604,7 @@ const translations = {
       "ماسح الطعام",
 
     scannerHelp:
-      "التقط أو ارفع صورة للطعام وسيقوم FoodAI بتقدير التغذية باستخدام الذكاء الاصطناعي.",
+      "التقط أو ارفع صورة للطعام وسيقوم FoodAI بالتعرف على الطعام باستخدام الذكاء الاصطناعي.",
 
     uploadFood:
       "ارفع أو التقط صورة للطعام",
@@ -2470,16 +2355,7 @@ async function searchFood() {
             </div>
 
             <div class="food-item-small">
-              ${calories
-                ? escapeHTML(String(calories)) + " kcal / 100g"
-                : "Nutrition unavailable"}
-              ${
-                protein
-                  ? " • " +
-                    escapeHTML(String(protein)) +
-                    "g protein"
-                  : ""
-              }
+              Food
             </div>
 
           </div>
@@ -2946,36 +2822,16 @@ async function analyzeProfile() {
     );
 
   } catch (error) {
-    console.warn(
-      "Profile AI backend unavailable; using local profile analysis.",
-      error
+    console.error("Profile AI request failed.", error);
+    setStatus(
+      "profileStatus",
+      currentLanguage === "ar"
+        ? "تعذر الوصول إلى تحليل الذكاء الاصطناعي. تأكدي من إعداد /api/analyze-profile.js ثم حاولي مرة أخرى."
+        : "AI Profile Analysis is unavailable. Please check /api/analyze-profile.js and try again.",
+      "error"
     );
-
-    /* The app still works if /api/analyze-profile.js is missing,
-       misconfigured, or temporarily unavailable. */
-    try {
-      const localAnalysis = buildLocalProfileAnalysis(profile);
-      renderProfileAnalysis(localAnalysis);
-      saveAnalyzedGoals(localAnalysis.recommendedGoals);
-
-      setStatus(
-        "profileStatus",
-        currentLanguage === "ar"
-          ? "خدمة الذكاء الاصطناعي غير متاحة حالياً، لذلك تم عرض تحليل محلي لملفك."
-          : "The AI service is unavailable right now, so a local profile analysis is shown.",
-        "success"
-      );
-    } catch (localError) {
-      console.error(localError);
-      setStatus(
-        "profileStatus",
-        currentLanguage === "ar"
-          ? "تعذر تحليل الملف. يرجى التحقق من بياناتك."
-          : "Profile analysis failed. Please check your profile data.",
-        "error"
-      );
-    }
-  } finally {
+  }
+  finally {
     if (button) button.disabled = false;
   }
 }
