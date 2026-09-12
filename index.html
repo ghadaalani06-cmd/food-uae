@@ -2827,155 +2827,279 @@ document
 
 async function analyzeProfile() {
 
-  const profile =
-    getProfileFromForm();
+  const profile = getProfileFromForm();
 
-  if (
-    !profile.age ||
-    !profile.height ||
-    !profile.weight
-  ) {
-
+  if (!profile.age || !profile.height || !profile.weight) {
     setStatus(
       "profileStatus",
-      "Please enter age, height and weight first.",
+      currentLanguage === "ar"
+        ? "يرجى إدخال العمر والطول والوزن أولاً."
+        : "Please enter age, height and weight first.",
       "error"
     );
-
     return;
-
   }
 
   setStatus(
     "profileStatus",
-    "AI is analyzing your profile...",
+    currentLanguage === "ar"
+      ? "جاري تحليل ملفك..."
+      : "FoodAI is analyzing your profile...",
     "loading"
   );
 
+  const button = document.getElementById("analyzeProfile");
+  if (button) button.disabled = true;
+
   try {
+    /*
+      Profile analysis uses its own endpoint. Food analysis remains on
+      /api/analyze. This prevents the two request formats from colliding.
+    */
+    const response = await fetch("/api/analyze-profile.js", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...profile,
+        language: currentLanguage
+      })
+    });
 
-    const response =
-      await fetch(
-        "/api/analyze",
-        {
-          method: "POST",
+    const result = await safeJSON(response);
 
-          headers: {
-            "Content-Type":
-              "application/json"
-          },
-
-          body: JSON.stringify({
-            mode: "profile",
-            profile,
-            language:
-              currentLanguage
-          })
-
-        }
-      );
-
-    const result =
-      await safeJSON(response);
-
-    if (!response.ok || !result.ok) {
-
+    if (!response.ok) {
       throw new Error(
         result.error ||
-        "Profile analysis failed."
+        (currentLanguage === "ar"
+          ? "فشل تحليل الملف الشخصي."
+          : "Profile analysis failed.")
       );
-
     }
 
-    renderProfileAnalysis(
-      result.data
-    );
+    /* Support both common API response shapes:
+       { analysis: "..." } and { ok: true, data: {...} } */
+    const analysisText =
+      result.analysis ||
+      result.result ||
+      result.message;
+
+    if (analysisText && typeof analysisText === "string") {
+      renderProfileAnalysisText(analysisText);
+    } else if (result.data) {
+      renderProfileAnalysis(result.data);
+    } else {
+      throw new Error(
+        currentLanguage === "ar"
+          ? "لم يُرجع الخادم تحليلاً صالحاً."
+          : "The profile API returned no usable analysis."
+      );
+    }
 
     setStatus(
       "profileStatus",
-      "Profile analysis completed.",
+      currentLanguage === "ar"
+        ? "تم تحليل ملفك بنجاح."
+        : "Profile analysis completed successfully.",
       "success"
     );
 
-  } catch(error) {
-
-    setStatus(
-      "profileStatus",
-      error.message ||
-      "Profile analysis failed.",
-      "error"
+  } catch (error) {
+    console.warn(
+      "Profile AI backend unavailable; using local profile analysis.",
+      error
     );
 
-  }
+    /* The app still works if /api/analyze-profile.js is missing,
+       misconfigured, or temporarily unavailable. */
+    try {
+      const localAnalysis = buildLocalProfileAnalysis(profile);
+      renderProfileAnalysis(localAnalysis);
 
+      setStatus(
+        "profileStatus",
+        currentLanguage === "ar"
+          ? "خدمة الذكاء الاصطناعي غير متاحة حالياً، لذلك تم عرض تحليل محلي لملفك."
+          : "The AI service is unavailable right now, so a local profile analysis is shown.",
+        "success"
+      );
+    } catch (localError) {
+      console.error(localError);
+      setStatus(
+        "profileStatus",
+        currentLanguage === "ar"
+          ? "تعذر تحليل الملف. يرجى التحقق من بياناتك."
+          : "Profile analysis failed. Please check your profile data.",
+        "error"
+      );
+    }
+  } finally {
+    if (button) button.disabled = false;
+  }
 }
 
 
 function getProfileFromForm() {
 
-  const height =
-    Number(
-      document.getElementById("height").value
-    );
-
-  const weight =
-    Number(
-      document.getElementById("weight").value
-    );
+  const height = Number(document.getElementById("height").value);
+  const weight = Number(document.getElementById("weight").value);
+  const age = Number(document.getElementById("age").value);
 
   let bmi = null;
-
-  if (
-    height &&
-    weight
-  ) {
-
-    bmi =
-      weight /
-      Math.pow(
-        height / 100,
-        2
-      );
-
+  if (height > 0 && weight > 0) {
+    bmi = weight / Math.pow(height / 100, 2);
   }
 
   return {
-
-    age:
-      Number(
-        document.getElementById("age").value
-      ),
-
-    sex:
-      document.getElementById("sex").value,
-
+    age,
+    sex: document.getElementById("sex").value,
     height,
-
     weight,
+    targetWeight: Number(document.getElementById("targetWeight").value) || null,
+    goal: document.getElementById("goal").value,
+    activity: document.getElementById("activity").value,
+    water: Number(document.getElementById("water").value) || 0,
+    calorieGoal: Number(document.getElementById("calorieGoal")?.value) || null,
+    proteinGoal: Number(document.getElementById("proteinGoal")?.value) || null,
+    waterGoal: Number(document.getElementById("waterGoal")?.value) || null,
+    bmi: bmi ? Number(bmi.toFixed(1)) : null
+  };
+}
 
-    targetWeight:
-      Number(
-        document.getElementById("targetWeight").value
-      ),
 
-    goal:
-      document.getElementById("goal").value,
+function buildLocalProfileAnalysis(profile) {
+  const weight = Number(profile.weight) || 0;
+  const height = Number(profile.height) || 0;
+  const age = Number(profile.age) || 0;
+  const bmi = Number(profile.bmi) || 0;
 
-    activity:
-      document.getElementById("activity").value,
-
-    water:
-      Number(
-        document.getElementById("water").value
-      ),
-
-    bmi:
-      bmi
-        ? Number(bmi.toFixed(1))
-        : null
-
+  const activityFactors = {
+    sedentary: 1.2,
+    light: 1.375,
+    moderate: 1.55,
+    active: 1.725,
+    very: 1.9
   };
 
+  const factor = activityFactors[profile.activity] || 1.375;
+  const sexAdjustment = profile.sex === "male" ? 5 : -161;
+  const bmr = Math.round(
+    (10 * weight) +
+    (6.25 * height) -
+    (5 * age) +
+    sexAdjustment
+  );
+  const maintenance = Math.round(bmr * factor);
+
+  let calorieTarget = maintenance;
+  if (profile.goal === "lose") calorieTarget = Math.max(1200, maintenance - 300);
+  if (profile.goal === "gain") calorieTarget = maintenance + 250;
+  if (profile.calorieGoal) calorieTarget = profile.calorieGoal;
+
+  let proteinTarget = Math.round(weight * (
+    profile.goal === "gain" ? 1.6 :
+    profile.goal === "lose" ? 1.4 : 1.2
+  ));
+  if (profile.proteinGoal) proteinTarget = profile.proteinGoal;
+
+  let waterTarget = profile.waterGoal || (Math.round(weight * 30) / 100);
+  if (!Number.isFinite(waterTarget) || waterTarget <= 0) waterTarget = 2;
+
+  let bmiAssessment;
+  if (bmi < 18.5) {
+    bmiAssessment = currentLanguage === "ar"
+      ? `مؤشر كتلة الجسم ${bmi.toFixed(1)} أقل من النطاق المعتاد للبالغين.`
+      : `Your BMI of ${bmi.toFixed(1)} is below the usual adult range.`;
+  } else if (bmi < 25) {
+    bmiAssessment = currentLanguage === "ar"
+      ? `مؤشر كتلة الجسم ${bmi.toFixed(1)} ضمن النطاق المعتاد للبالغين.`
+      : `Your BMI of ${bmi.toFixed(1)} is within the usual adult range.`;
+  } else if (bmi < 30) {
+    bmiAssessment = currentLanguage === "ar"
+      ? `مؤشر كتلة الجسم ${bmi.toFixed(1)} أعلى من النطاق المعتاد للبالغين.`
+      : `Your BMI of ${bmi.toFixed(1)} is above the usual adult range.`;
+  } else {
+    bmiAssessment = currentLanguage === "ar"
+      ? `مؤشر كتلة الجسم ${bmi.toFixed(1)} يقع ضمن نطاق السمنة وفق تصنيف BMI.`
+      : `Your BMI of ${bmi.toFixed(1)} falls in the obesity range by BMI classification.`;
+  }
+
+  const isArabic = currentLanguage === "ar";
+  const goalText = profile.goal === "lose"
+    ? (isArabic ? "خسارة الوزن" : "weight loss")
+    : profile.goal === "gain"
+      ? (isArabic ? "زيادة الوزن" : "weight gain")
+      : (isArabic ? "الحفاظ على الوزن" : "weight maintenance");
+
+  const priorityActions = isArabic
+    ? [
+        "اجعل هدفك اليومي قابلاً للمتابعة وسجّل وجباتك بانتظام.",
+        "وزّع البروتين على الوجبات الرئيسية بدلاً من تناوله في وجبة واحدة.",
+        "أضف الخضار والفواكه ومصادر الألياف إلى وجباتك اليومية.",
+        "راقب الماء والسعرات على مدار اليوم.",
+        "راجع الوزن والتقدم بشكل دوري بدلاً من الحكم على يوم واحد."
+      ]
+    : [
+        "Use a daily target you can consistently track and log meals regularly.",
+        "Spread protein across your main meals rather than relying on one meal.",
+        "Include vegetables, fruit and other high-fiber foods each day.",
+        "Monitor water and calories throughout the day.",
+        "Review weight and progress over time rather than judging one day."
+      ];
+
+  const recommendations = isArabic
+    ? [
+        `الهدف الحالي: ${goalText}.`,
+        `السعرات اليومية المستهدفة: ${Math.round(calorieTarget)} kcal.`,
+        `البروتين اليومي المستهدف: ${Math.round(proteinTarget)} g.`,
+        `الماء اليومي المستهدف: ${Number(waterTarget).toFixed(1)} L.`
+      ]
+    : [
+        `Current goal: ${goalText}.`,
+        `Daily calorie target: ${Math.round(calorieTarget)} kcal.`,
+        `Daily protein target: ${Math.round(proteinTarget)} g.`,
+        `Daily water target: ${Number(waterTarget).toFixed(1)} L.`
+      ];
+
+  const foodsToPrioritize = isArabic
+    ? ["الخضار والفواكه", "البروتينات قليلة الدهون", "الحبوب الكاملة والبقوليات", "الماء"]
+    : ["Vegetables and fruit", "Lean protein sources", "Whole grains and legumes", "Water"];
+
+  const foodsToLimit = isArabic
+    ? ["المشروبات السكرية", "الأطعمة شديدة التصنيع", "الوجبات التي ترفع السعرات دون قيمة غذائية كبيرة"]
+    : ["Sugary drinks", "Highly processed foods", "Meals that add substantial calories with little nutritional value"];
+
+  return {
+    summary: isArabic
+      ? `بناءً على بياناتك الحالية، هدفك هو ${goalText}. هذه إرشادات عامة لمساعدتك على متابعة التغذية اليومية.`
+      : `Based on your current profile, your goal is ${goalText}. These are general guidelines to help you track daily nutrition.`,
+    bmiAssessment,
+    calorieTarget,
+    proteinTarget,
+    waterTarget,
+    priorityActions,
+    recommendations,
+    foodsToPrioritize,
+    foodsToLimit,
+    weeklyFocus: isArabic
+      ? "ركّز هذا الأسبوع على تسجيل الوجبات بانتظام وتحقيق أهداف السعرات والبروتين والماء في معظم الأيام."
+      : "This week, focus on consistent meal logging and meeting your calorie, protein and water targets on most days.",
+    warning: isArabic
+      ? "هذه حسابات وإرشادات عامة وليست تشخيصاً أو نصيحة طبية."
+      : "These calculations and recommendations are general information, not medical advice."
+  };
+}
+
+
+function renderProfileAnalysisText(text) {
+  const box = document.getElementById("profileAI");
+  const content = document.getElementById("profileAnalysis");
+  box.style.display = "block";
+  content.innerHTML = `
+    <div class="ai-box">
+      <h3>${currentLanguage === "ar" ? "تحليل الملف" : "Profile Analysis"}</h3>
+      <div style="white-space:pre-wrap;line-height:1.7">${escapeHTML(text)}</div>
+    </div>
+  `;
 }
 
 
