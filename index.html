@@ -2112,10 +2112,48 @@ async function analyzeFoodLocally(dataUrl) {
 }
 
 function normalizeFoodResult(food) {
-  const n=food?.nutrients||{};
-  return {...food,foodName:food.foodName||food.name||food.title||"Food",foodNameArabic:food.foodNameArabic||food.nameArabic||food.foodName||food.name||"Food",servingSize:food.servingSize||food.serving||"1 serving",confidence:food.confidence??food.confidenceScore??0,calories:Number(food.calories??n.calories??0),protein:Number(food.protein??n.protein_g??n.protein??0),carbs:Number(food.carbs??n.carbs_g??n.carbs??0),fat:Number(food.fat??n.fat_g??n.fat??0),fiber:Number(food.fiber??n.fiber_g??n.fiber??0),sugar:Number(food.sugar??n.sugar_g??n.sugar??0),sodium:Number(food.sodium??n.sodium_mg??n.sodium??0),potassium:Number(food.potassium??n.potassium_mg??0),calcium:Number(food.calcium??n.calcium_mg??0),iron:Number(food.iron??n.iron_mg??0),magnesium:Number(food.magnesium??n.magnesium_mg??0),vitaminC:Number(food.vitaminC??n.vitamin_c_mg??0),vitaminA:Number(food.vitaminA??n.vitamin_a_ug??0),vitaminD:Number(food.vitaminD??n.vitamin_d_ug??0),vitaminB12:Number(food.vitaminB12??n.vitamin_b12_ug??0),folate:Number(food.folate??n.folate_ug??0),healthNotes:Array.isArray(food.healthNotes)?food.healthNotes:[],suggestion:food.suggestion||""};
-}
+  // Different AI endpoints return nutrition under slightly different names.
+  // Normalize all of them, then fill any missing/zero values from FoodAI's
+  // local nutrition estimates using the food name. This prevents a valid AI
+  // food identification from producing a screen full of zeros.
+  const n = food?.nutrients || food?.nutrition || food?.nutritionInfo || {};
+  const name = food?.foodName || food?.name || food?.title || food?.food || "Food";
+  const local = localFoodNutrition(name);
 
+  const pick = (...values) => {
+    for (const v of values) {
+      const num = Number(v);
+      if (Number.isFinite(num) && num > 0) return num;
+    }
+    return 0;
+  };
+
+  return {
+    ...food,
+    foodName: name,
+    foodNameArabic: food.foodNameArabic || food.nameArabic || name,
+    servingSize: food.servingSize || food.serving || "1 serving",
+    confidence: food.confidence ?? food.confidenceScore ?? 0,
+    calories: pick(food.calories, n.calories, n.energy_kcal, n.kcal, local.calories),
+    protein: pick(food.protein, food.protein_g, n.protein_g, n.protein, local.protein),
+    carbs: pick(food.carbs, food.carbs_g, food.carbohydrates, n.carbs_g, n.carbs, n.carbohydrates_g, n.carbohydrates, local.carbs),
+    fat: pick(food.fat, food.fat_g, n.fat_g, n.fat, local.fat),
+    fiber: pick(food.fiber, food.fiber_g, n.fiber_g, n.fiber, local.fiber),
+    sugar: pick(food.sugar, food.sugar_g, n.sugar_g, n.sugar, local.sugar),
+    sodium: pick(food.sodium, food.sodium_mg, n.sodium_mg, n.sodium, local.sodium),
+    potassium: pick(food.potassium, food.potassium_mg, n.potassium_mg, n.potassium, local.potassium),
+    calcium: pick(food.calcium, food.calcium_mg, n.calcium_mg, n.calcium, local.calcium),
+    iron: pick(food.iron, food.iron_mg, n.iron_mg, n.iron, local.iron),
+    magnesium: pick(food.magnesium, food.magnesium_mg, n.magnesium_mg, n.magnesium, local.magnesium),
+    vitaminC: pick(food.vitaminC, food.vitamin_c, food.vitamin_c_mg, n.vitaminC, n.vitamin_c, n.vitamin_c_mg, local.vitaminC),
+    vitaminA: pick(food.vitaminA, food.vitamin_a, food.vitamin_a_ug, n.vitaminA, n.vitamin_a, n.vitamin_a_ug, local.vitaminA),
+    vitaminD: pick(food.vitaminD, food.vitamin_d, food.vitamin_d_ug, n.vitaminD, n.vitamin_d, n.vitamin_d_ug, local.vitaminD),
+    vitaminB12: pick(food.vitaminB12, food.vitamin_b12, food.vitamin_b12_ug, n.vitaminB12, n.vitamin_b12, n.vitamin_b12_ug, local.vitaminB12),
+    folate: pick(food.folate, food.folate_ug, n.folate, n.folate_ug, local.folate),
+    healthNotes: Array.isArray(food.healthNotes) ? food.healthNotes : [],
+    suggestion: food.suggestion || ""
+  };
+}
 
 
 /* =========================================================
