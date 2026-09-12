@@ -12,7 +12,7 @@
 
 <meta
   name="theme-color"
-  content="#9B8FD4"
+  content="#6d5dfc"
 >
 
 <meta
@@ -29,43 +29,19 @@
 }
 
 :root {
-  --primary: #9B8FD4;
-  --primary2: #B5A9E6;
-  --pink: #D9A7C7;
-  --green: #8FB89A;
-  --orange: #D8B477;
-  --red: #D98F8F;
-  --blue: #8FA8C8;
-  --bg: #F7F5F2;
+  --primary: #6d5dfc;
+  --primary2: #8b5cf6;
+  --pink: #ec4899;
+  --green: #16a34a;
+  --orange: #f59e0b;
+  --red: #ef4444;
+  --blue: #2563eb;
+  --bg: #f7f7fb;
   --card: #ffffff;
-  --text: #3F3B46;
-  --muted: #7B7580;
-  --border: #E7E2E8;
-  --shadow: 0 12px 35px rgba(70,60,80,.06);
-  --input-bg: #ffffff;
-  --soft-bg: #FAF8F6;
-  --soft-purple-bg: #FAF7FC;
-}
-
-/* DARK THEME */
-
-:root[data-theme="dark"] {
-  --primary: #A99CDE;
-  --primary2: #BDB2EA;
-  --pink: #D6A8C5;
-  --green: #91B99D;
-  --orange: #D8B77F;
-  --red: #D99B9B;
-  --blue: #9BAFD0;
-  --bg: #17151B;
-  --card: #211F27;
-  --text: #F1EDF4;
-  --muted: #B4AFBA;
-  --border: #393540;
-  --shadow: 0 12px 35px rgba(0,0,0,.20);
-  --input-bg: #28252E;
-  --soft-bg: #28252E;
-  --soft-purple-bg: #292631;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --shadow: 0 12px 35px rgba(0,0,0,.08);
 }
 
 body {
@@ -81,53 +57,13 @@ body {
   background:
     linear-gradient(
       135deg,
-      #F7F4FB 0%,
+      #f7f5ff 0%,
       #fff 45%,
-      #FCF5F8 100%
+      #fff5fb 100%
     );
 
   color: var(--text);
-  transition: background .25s ease, color .25s ease;
 }
-
-:root[data-theme="dark"] body {
-  background:
-    linear-gradient(
-      135deg,
-      #17151B 0%,
-      #1D1A22 48%,
-      #211B22 100%
-    );
-}
-
-:root[data-theme="dark"] .nav button,
-:root[data-theme="dark"] .field input,
-:root[data-theme="dark"] .field select,
-:root[data-theme="dark"] .search-row input {
-  background: var(--input-bg);
-  color: var(--text);
-}
-
-:root[data-theme="dark"] .stat,
-:root[data-theme="dark"] .nutrient {
-  background: var(--soft-bg);
-}
-
-:root[data-theme="dark"] .upload,
-:root[data-theme="dark"] .ai-box {
-  background: var(--soft-purple-bg);
-}
-
-:root[data-theme="dark"] .btn-secondary {
-  background: #302D36;
-  color: var(--text);
-}
-
-:root[data-theme="dark"] .lang option {
-  background: #28252E;
-  color: #F1EDF4;
-}
-
 
 button,
 input,
@@ -151,9 +87,9 @@ button {
   background:
     linear-gradient(
       135deg,
-      #9B8FD4,
-      #B5A9E6,
-      #D9A7C7
+      #6d5dfc,
+      #8b5cf6,
+      #ec4899
     );
 
   color: white;
@@ -161,7 +97,6 @@ button {
   padding: 22px;
   box-shadow: var(--shadow);
   margin-bottom: 18px;
-  transition: box-shadow .25s ease;
 }
 
 .header-top {
@@ -191,22 +126,7 @@ button {
 }
 
 .lang option {
-  color: #3F3B46;
-}
-
-.theme-toggle {
-  border: 0;
-  border-radius: 14px;
-  padding: 10px 14px;
-  background: rgba(255,255,255,.2);
-  color: white;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.theme-toggle:hover,
-.lang:hover {
-  background: rgba(255,255,255,.28);
+  color: #111;
 }
 
 /* NAV */
@@ -272,7 +192,7 @@ button {
 .stat {
   padding: 18px;
   border-radius: 20px;
-  background: #FAF8F6;
+  background: #fafafa;
   border: 1px solid var(--border);
 }
 
@@ -290,11 +210,11 @@ button {
 /* SCANNER */
 
 .upload {
-  border: 2px dashed #C9BFE2;
+  border: 2px dashed #c4b5fd;
   border-radius: 22px;
   padding: 35px 20px;
   text-align: center;
-  background: #FAF7FC;
+  background: #faf8ff;
 }
 
 .upload-icon {
@@ -344,8 +264,8 @@ button {
 }
 
 .btn-secondary {
-  background: #F2EFF2;
-  color: #3F3B46;
+  background: #f4f4f5;
+  color: #18181b;
 }
 
 .btn-green {
@@ -379,7 +299,7 @@ button {
 }
 
 .nutrient {
-  background: #FAF8F6;
+  background: #fafafa;
   border: 1px solid var(--border);
   padding: 15px;
   border-radius: 16px;
@@ -466,8 +386,8 @@ button {
   background:
     linear-gradient(
       135deg,
-      #EEEAF7,
-      #F7EAF0
+      #ede9fe,
+      #fce7f3
     );
 }
 
@@ -481,8 +401,8 @@ button {
 .ai-box {
   border-radius: 20px;
   padding: 20px;
-  background: #FAF7FC;
-  border: 1px solid #DDD5E8;
+  background: #faf8ff;
+  border: 1px solid #ddd6fe;
 }
 
 .ai-list {
@@ -515,8 +435,8 @@ button {
 
 .delete {
   border: 0;
-  background: #F8E5E5;
-  color: #A96868;
+  background: #fee2e2;
+  color: #b91c1c;
   border-radius: 10px;
   padding: 6px 9px;
 }
@@ -535,18 +455,86 @@ button {
 }
 
 .status.error {
-  background: #F8E5E5;
-  color: #9B6464;
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .status.success {
-  background: #E5F2E8;
-  color: #5F8068;
+  background: #dcfce7;
+  color: #166534;
 }
 
 .status.loading {
-  background: #EEEAF7;
-  color: #75669A;
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+
+/* GOALS */
+
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+}
+
+.goal-card {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 17px;
+  background: linear-gradient(135deg,#faf8ff,#fff);
+}
+
+.goal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.goal-icon {
+  font-size: 25px;
+}
+
+.goal-title {
+  font-weight: 900;
+  font-size: 14px;
+  flex: 1;
+}
+
+.goal-progress-text {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 7px;
+}
+
+.progress {
+  height: 9px;
+  background: #eeeef3;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg,var(--primary),var(--pink));
+  transition: width .3s ease;
+}
+
+.goal-empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+@media(max-width:800px) {
+  .goals-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* MOBILE */
@@ -613,16 +601,6 @@ button {
         AI Food & Nutrition Tracker
       </div>
     </div>
-
-    <button
-      id="themeToggle"
-      class="lang theme-toggle"
-      type="button"
-      aria-label="Toggle dark mode"
-      title="Toggle dark mode"
-    >
-      🌙 <span id="themeToggleText" data-i18n="darkMode">Dark</span>
-    </button>
 
     <select id="language" class="lang">
       <option value="en">English</option>
@@ -746,6 +724,82 @@ button {
       >
         BMI
       </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="card">
+
+  <h2 data-i18n="yourGoals">
+    Your Goals
+  </h2>
+
+  <p
+    id="goalSummary"
+    style="color:var(--muted);margin-top:-8px"
+  ></p>
+
+  <div class="goals-grid">
+
+    <div class="goal-card">
+      <div class="goal-top">
+        <div class="goal-icon">🔥</div>
+        <div class="goal-title" data-i18n="calorieGoal">Daily Calories</div>
+      </div>
+      <div class="progress">
+        <div id="goalCaloriesBar" class="progress-bar"></div>
+      </div>
+      <div id="goalCaloriesText" class="goal-progress-text">0 / -- kcal</div>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-top">
+        <div class="goal-icon">💪</div>
+        <div class="goal-title" data-i18n="proteinGoal">Daily Protein</div>
+      </div>
+      <div class="progress">
+        <div id="goalProteinBar" class="progress-bar"></div>
+      </div>
+      <div id="goalProteinText" class="goal-progress-text">0 / -- g</div>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-top">
+        <div class="goal-icon">💧</div>
+        <div class="goal-title" data-i18n="waterGoal">Daily Water</div>
+      </div>
+      <div class="progress">
+        <div id="goalWaterBar" class="progress-bar"></div>
+      </div>
+      <div id="goalWaterText" class="goal-progress-text">0 / -- L</div>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-top">
+        <div class="goal-icon">⚖️</div>
+        <div class="goal-title" data-i18n="weightGoal">Weight Goal</div>
+      </div>
+      <div id="goalWeightText" class="goal-progress-text">--</div>
+      <div id="goalWeightProgress" class="goal-progress-text"></div>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-top">
+        <div class="goal-icon">🎯</div>
+        <div class="goal-title" data-i18n="goalType">Goal Type</div>
+      </div>
+      <div id="goalTypeText" class="goal-progress-text">--</div>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-top">
+        <div class="goal-icon">📊</div>
+        <div class="goal-title" data-i18n="todayProgress">Today's Progress</div>
+      </div>
+      <div id="goalTodayText" class="goal-progress-text">0%</div>
     </div>
 
   </div>
@@ -1229,7 +1283,68 @@ button {
 
 </div>
 
+
+<div class="field">
+
+<label data-i18n="calorieGoal">
+  Daily Calorie Goal (kcal)
+</label>
+
+<input
+  id="calorieGoal"
+  type="number"
+  min="500"
+  max="10000"
+  step="10"
+  placeholder="e.g. 1800"
+>
+
 </div>
+
+
+<div class="field">
+
+<label data-i18n="proteinGoal">
+  Daily Protein Goal (g)
+</label>
+
+<input
+  id="proteinGoal"
+  type="number"
+  min="10"
+  max="500"
+  step="1"
+  placeholder="e.g. 100"
+>
+
+</div>
+
+
+<div class="field">
+
+<label data-i18n="waterGoal">
+  Daily Water Goal (L)
+</label>
+
+<input
+  id="waterGoal"
+  type="number"
+  min="0.5"
+  max="10"
+  step="0.1"
+  placeholder="e.g. 2.5"
+>
+
+</div>
+
+</div>
+
+<p
+  style="color:var(--muted);font-size:13px"
+  data-i18n="goalHelp"
+>
+  Set your own daily targets to see progress on the Dashboard.
+</p>
 
 
 <div class="actions">
@@ -1378,12 +1493,6 @@ const translations = {
     tagline:
       "AI Food & Nutrition Tracker",
 
-    darkMode:
-      "Dark",
-
-    lightMode:
-      "Light",
-
     dashboard:
       "Dashboard",
 
@@ -1413,6 +1522,30 @@ const translations = {
 
     bmi:
       "BMI",
+
+    yourGoals:
+      "Your Goals",
+
+    calorieGoal:
+      "Daily Calories",
+
+    proteinGoal:
+      "Daily Protein",
+
+    waterGoal:
+      "Daily Water",
+
+    weightGoal:
+      "Weight Goal",
+
+    goalType:
+      "Goal Type",
+
+    todayProgress:
+      "Today's Progress",
+
+    goalHelp:
+      "Set your own daily targets to see progress on the Dashboard.",
 
     quickActions:
       "Quick Actions",
@@ -1496,12 +1629,6 @@ const translations = {
     tagline:
       "متتبع الطعام والتغذية بالذكاء الاصطناعي",
 
-    darkMode:
-      "الوضع الداكن",
-
-    lightMode:
-      "الوضع الفاتح",
-
     dashboard:
       "لوحة التحكم",
 
@@ -1531,6 +1658,30 @@ const translations = {
 
     bmi:
       "مؤشر كتلة الجسم",
+
+    yourGoals:
+      "أهدافك",
+
+    calorieGoal:
+      "السعرات اليومية",
+
+    proteinGoal:
+      "البروتين اليومي",
+
+    waterGoal:
+      "الماء اليومي",
+
+    weightGoal:
+      "هدف الوزن",
+
+    goalType:
+      "نوع الهدف",
+
+    todayProgress:
+      "تقدم اليوم",
+
+    goalHelp:
+      "حدد أهدافك اليومية لرؤية تقدمك في لوحة التحكم.",
 
     quickActions:
       "إجراءات سريعة",
@@ -1653,72 +1804,6 @@ function applyLanguage() {
     });
 }
 
-/* =========================================================
-   LIGHT / DARK THEME
-========================================================= */
-
-const savedTheme =
-  localStorage.getItem("foodai_theme") || "light";
-
-function applyTheme(theme) {
-
-  const root = document.documentElement;
-  const toggle = document.getElementById("themeToggle");
-  const text = document.getElementById("themeToggleText");
-
-  root.dataset.theme = theme;
-
-  localStorage.setItem(
-    "foodai_theme",
-    theme
-  );
-
-  const metaTheme =
-    document.querySelector('meta[name="theme-color"]');
-
-  if (metaTheme) {
-    metaTheme.setAttribute(
-      "content",
-      theme === "dark"
-        ? "#211F27"
-        : "#9B8FD4"
-    );
-  }
-
-  if (toggle && text) {
-    const isDark = theme === "dark";
-    toggle.setAttribute(
-      "aria-label",
-      isDark ? "Switch to light mode" : "Switch to dark mode"
-    );
-    toggle.setAttribute(
-      "title",
-      isDark ? "Switch to light mode" : "Switch to dark mode"
-    );
-    toggle.firstChild.textContent = isDark ? "☀️ " : "🌙 ";
-    text.dataset.i18n = isDark ? "lightMode" : "darkMode";
-    text.textContent =
-      isDark
-        ? (currentLanguage === "ar" ? "الوضع الفاتح" : "Light")
-        : (currentLanguage === "ar" ? "الوضع الداكن" : "Dark");
-  }
-}
-
-applyTheme(savedTheme);
-
-document
-  .getElementById("themeToggle")
-  .addEventListener("click", () => {
-
-    const nextTheme =
-      document.documentElement.dataset.theme === "dark"
-        ? "light"
-        : "dark";
-
-    applyTheme(nextTheme);
-  });
-
-
 document
   .getElementById("language")
   .value = currentLanguage;
@@ -1736,15 +1821,12 @@ document
     );
 
     applyLanguage();
-    applyTheme(
-      document.documentElement.dataset.theme || "light"
-    );
+    updateDashboard();
 
   });
 
 
 applyLanguage();
-applyTheme(savedTheme);
 
 
 /* =========================================================
@@ -1948,295 +2030,89 @@ document
 async function analyzeFood() {
 
   if (!imageData) {
+
     setStatus(
       "scannerStatus",
-      currentLanguage === "ar"
-        ? "يرجى اختيار صورة للطعام أولاً."
-        : "Please choose a food photo first.",
+      "Please choose a food photo first.",
       "error"
     );
+
     return;
+
   }
 
   setStatus(
     "scannerStatus",
-    currentLanguage === "ar"
-      ? "جاري تحليل صورة الطعام على جهازك..."
-      : "FoodAI is analyzing your photo on this device...",
+    "FoodAI is analyzing your photo...",
     "loading"
   );
 
   try {
-    const classifier = await getLocalFoodClassifier();
 
-    const predictions = await classifier(imageData, { topk: 5 });
-    const best = Array.isArray(predictions) ? predictions[0] : null;
+    const response =
+      await fetch(
+        "/api/analyze",
+        {
+          method: "POST",
 
-    if (!best || !best.label) {
-      throw new Error(
-        currentLanguage === "ar"
-          ? "لم يتم التعرف على الطعام في الصورة. جرّب صورة أوضح."
-          : "The food could not be recognized. Try a clearer photo."
+          headers: {
+            "Content-Type":
+              "application/json"
+          },
+
+          body: JSON.stringify({
+            mode: "food",
+            image: imageData,
+            language: currentLanguage
+          })
+
+        }
       );
+
+    const result =
+      await safeJSON(response);
+
+    if (!response.ok || !result.ok) {
+
+      throw new Error(
+        result.error ||
+        "Food analysis failed."
+      );
+
     }
 
-    const label = prettyFoodName(best.label);
-    const confidence = Math.round((Number(best.score) || 0) * 100);
+    currentFood =
+      result.data;
 
-    setStatus(
-      "scannerStatus",
-      currentLanguage === "ar"
-        ? `تم التعرف على ${label}. جاري الحصول على معلومات التغذية...`
-        : `${label} recognized. Getting nutrition information...`,
-      "loading"
+    displayFoodResult(
+      currentFood
     );
 
-    const databaseFood = await searchOpenFoodFactsByName(label);
-    const nutrients = databaseFood?.nutrients || makeLocalNutrients(label);
-
-    currentFood = {
-      foodName: databaseFood?.name || label,
-      foodNameArabic: databaseFood?.nameArabic || null,
-      description: databaseFood
-        ? (currentLanguage === "ar"
-            ? "تم التعرف على الطعام باستخدام الذكاء الاصطناعي المحلي، وتم العثور على معلومات غذائية من Open Food Facts."
-            : "Food recognized with on-device AI and matched with nutrition information from Open Food Facts.")
-        : (currentLanguage === "ar"
-            ? "تم التعرف على الطعام باستخدام الذكاء الاصطناعي على جهازك. القيم الغذائية تقديرية وقد تختلف حسب الكمية وطريقة التحضير."
-            : "Food recognized with on-device AI. Nutrition values are estimates and can vary by portion and preparation."),
-      servingSize: databaseFood?.serving || "1 serving (estimated)",
-      confidence,
-      calories: nutrients.calories,
-      protein: nutrients.protein_g,
-      carbs: nutrients.carbs_g,
-      fat: nutrients.fat_g,
-      fiber: nutrients.fiber_g,
-      sugar: nutrients.sugar_g,
-      sodium: nutrients.sodium_mg,
-      potassium: nutrients.potassium_mg,
-      calcium: nutrients.calcium_mg,
-      iron: nutrients.iron_mg,
-      magnesium: nutrients.magnesium_mg,
-      vitaminC: nutrients.vitamin_c_mg,
-      vitaminA: nutrients.vitamin_a_mcg,
-      vitaminD: nutrients.vitamin_d_mcg,
-      vitaminB12: nutrients.vitamin_b12_mcg,
-      folate: nutrients.folate_mcg,
-      healthNotes: databaseFood ? [] : [
-        currentLanguage === "ar"
-          ? "لم يتم العثور على تطابق مؤكد في قاعدة الطعام، لذلك بعض القيم تقديرية."
-          : "No confirmed database match was found, so some nutrition values are estimates."
-      ],
-      suggestion: currentLanguage === "ar"
-        ? "استخدم حجم الحصة الفعلي للحصول على تقدير أدق."
-        : "Use the actual portion size for a more accurate estimate."
-    };
-
-    displayFoodResult(currentFood);
-
     setStatus(
       "scannerStatus",
-      currentLanguage === "ar"
-        ? "تم تحليل الطعام بنجاح."
-        : "Food analyzed successfully.",
+      "Food analyzed successfully.",
       "success"
     );
 
-  } catch (error) {
-    console.error("FoodAI local analysis error:", error);
+  } catch(error) {
+
+    console.error(error);
 
     setStatus(
       "scannerStatus",
-      currentLanguage === "ar"
-        ? `تعذر تحليل الصورة: ${error?.message || "خطأ غير معروف"}`
-        : `Food analysis failed: ${error?.message || "Unknown error"}`,
+      error.message ||
+      "Food analysis failed.",
       "error"
     );
+
   }
+
 }
 
 
 /* =========================================================
-   ON-DEVICE FOOD AI
-   No API key and no Hugging Face inference credits required.
+   DISPLAY FOOD
 ========================================================= */
-
-let localFoodClassifier = null;
-let localFoodAIImport = null;
-
-const LOCAL_FOOD_MODEL =
-  "onnx-community/swin-finetuned-food101-ONNX";
-
-async function getLocalFoodClassifier() {
-  if (localFoodClassifier) return localFoodClassifier;
-
-  if (!localFoodAIImport) {
-    localFoodAIImport = import(
-      "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1"
-    );
-  }
-
-  const { pipeline, env } = await localFoodAIImport;
-
-  env.useBrowserCache = true;
-  env.useWasmCache = true;
-  env.allowRemoteModels = true;
-  env.allowLocalModels = false;
-
-  if (navigator.gpu) {
-    try {
-      localFoodClassifier = await pipeline(
-        "image-classification",
-        LOCAL_FOOD_MODEL,
-        { device: "webgpu" }
-      );
-      return localFoodClassifier;
-    } catch (error) {
-      console.warn("WebGPU food model failed; falling back to WASM.", error);
-    }
-  }
-
-  localFoodClassifier = await pipeline(
-    "image-classification",
-    LOCAL_FOOD_MODEL
-  );
-
-  return localFoodClassifier;
-}
-
-function prettyFoodName(label) {
-  return String(label || "Food")
-    .replace(/_/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/\b\w/g, c => c.toUpperCase());
-}
-
-function emptyFoodNutrients() {
-  return {
-    calories: null,
-    protein_g: null,
-    carbs_g: null,
-    fat_g: null,
-    fiber_g: null,
-    sugar_g: null,
-    sodium_mg: null,
-    potassium_mg: null,
-    calcium_mg: null,
-    iron_mg: null,
-    magnesium_mg: null,
-    vitamin_c_mg: null,
-    vitamin_a_mcg: null,
-    vitamin_d_mcg: null,
-    vitamin_b12_mcg: null,
-    folate_mcg: null
-  };
-}
-
-function makeLocalNutrients(label) {
-  const key = String(label || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  const map = {
-    "pizza": [285, 12, 36, 10, 2.5, 3.8, 640],
-    "hamburger": [354, 17, 29, 19, 1.5, 5, 520],
-    "french fries": [365, 4, 48, 17, 4, 1, 700],
-    "fried rice": [250, 7, 35, 9, 2, 2, 500],
-    "sushi": [150, 7, 25, 3, 1, 2, 350],
-    "spaghetti": [220, 8, 35, 6, 3, 3, 300],
-    "ice cream": [207, 4, 24, 11, 0, 21, 80],
-    "chocolate cake": [350, 5, 50, 15, 2, 35, 300],
-    "chicken wings": [290, 23, 3, 20, 0, 0, 500],
-    "grilled salmon": [208, 20, 0, 13, 0, 0, 60],
-    "caesar salad": [180, 7, 10, 12, 3, 2, 450],
-    "apple pie": [237, 2, 34, 11, 2, 15, 330]
-  };
-
-  const values = map[key] || [250, 10, 30, 10, 3, 5, 450];
-  const [calories, protein, carbs, fat, fiber, sugar, sodium] = values;
-  const n = emptyFoodNutrients();
-  n.calories = calories;
-  n.protein_g = protein;
-  n.carbs_g = carbs;
-  n.fat_g = fat;
-  n.fiber_g = fiber;
-  n.sugar_g = sugar;
-  n.sodium_mg = sodium;
-  return n;
-}
-
-async function searchOpenFoodFactsByName(label) {
-  try {
-    const url =
-      "https://world.openfoodfacts.org/api/v2/search" +
-      "?search_terms=" + encodeURIComponent(label) +
-      "&page_size=5" +
-      "&fields=product_name,product_name_en,generic_name,brands,serving_size,quantity,ingredients_text,nutriments";
-
-    const response = await fetch(url, {
-      headers: { "Accept": "application/json" }
-    });
-
-    if (!response.ok) return null;
-
-    const data = await response.json();
-    const products = Array.isArray(data?.products)
-      ? data.products
-      : [];
-
-    const product = products.find(p =>
-      p && (p.product_name || p.product_name_en || p.generic_name) && p.nutriments
-    );
-
-    if (!product) return null;
-
-    const n = product.nutriments || {};
-    const nutrients = emptyFoodNutrients();
-
-    const val = (...keys) => {
-      for (const key of keys) {
-        if (n[key] !== undefined && n[key] !== null && n[key] !== "") {
-          const x = Number(n[key]);
-          if (Number.isFinite(x)) return x;
-        }
-      }
-      return null;
-    };
-
-    nutrients.calories = val("energy-kcal_100g", "energy-kcal_value");
-    nutrients.protein_g = val("proteins_100g", "proteins_value");
-    nutrients.carbs_g = val("carbohydrates_100g", "carbohydrates_value");
-    nutrients.fat_g = val("fat_100g", "fat_value");
-    nutrients.fiber_g = val("fiber_100g", "fiber_value");
-    nutrients.sugar_g = val("sugars_100g", "sugars_value");
-    nutrients.sodium_mg = val("sodium_100g", "sodium_value");
-    if (nutrients.sodium_mg !== null && nutrients.sodium_mg < 10) {
-      nutrients.sodium_mg *= 1000;
-    }
-    nutrients.potassium_mg = val("potassium_100g", "potassium_value");
-    nutrients.calcium_mg = val("calcium_100g", "calcium_value");
-    nutrients.iron_mg = val("iron_100g", "iron_value");
-    nutrients.magnesium_mg = val("magnesium_100g", "magnesium_value");
-    nutrients.vitamin_c_mg = val("vitamin-c_100g", "vitamin-c_value");
-    nutrients.vitamin_a_mcg = val("vitamin-a_100g", "vitamin-a_value");
-    nutrients.vitamin_d_mcg = val("vitamin-d_100g", "vitamin-d_value");
-    nutrients.vitamin_b12_mcg = val("vitamin-b12_100g", "vitamin-b12_value");
-    nutrients.folate_mcg = val("folates_100g", "folates_value");
-
-    return {
-      name: product.product_name_en || product.product_name || product.generic_name || label,
-      serving: product.serving_size || product.quantity || "100 g",
-      nutrients
-    };
-  } catch (error) {
-    console.warn("Open Food Facts lookup failed:", error);
-    return null;
-  }
-}
-
 
 function displayFoodResult(food) {
 
@@ -2751,6 +2627,21 @@ function loadProfile() {
     profile.water
   );
 
+  setValue(
+    "calorieGoal",
+    profile.calorieGoal
+  );
+
+  setValue(
+    "proteinGoal",
+    profile.proteinGoal
+  );
+
+  setValue(
+    "waterGoal",
+    profile.waterGoal
+  );
+
   updateBMI();
 
 }
@@ -2786,6 +2677,12 @@ function saveProfile() {
         document.getElementById("weight").value
       ),
 
+    startingWeight:
+      Number(
+        getProfile()?.startingWeight ||
+        document.getElementById("weight").value
+      ),
+
     goal:
       document.getElementById("goal").value,
 
@@ -2800,6 +2697,21 @@ function saveProfile() {
     water:
       Number(
         document.getElementById("water").value
+      ),
+
+    calorieGoal:
+      Number(
+        document.getElementById("calorieGoal").value
+      ),
+
+    proteinGoal:
+      Number(
+        document.getElementById("proteinGoal").value
+      ),
+
+    waterGoal:
+      Number(
+        document.getElementById("waterGoal").value
       )
 
   };
@@ -2915,166 +2827,87 @@ document
 
 async function analyzeProfile() {
 
-  const profile = getProfileFromForm();
+  const profile =
+    getProfileFromForm();
 
-  if (!profile.age || !profile.height || !profile.weight) {
+  if (
+    !profile.age ||
+    !profile.height ||
+    !profile.weight
+  ) {
+
     setStatus(
       "profileStatus",
-      currentLanguage === "ar"
-        ? "يرجى إدخال العمر والطول والوزن أولاً."
-        : "Please enter age, height and weight first.",
+      "Please enter age, height and weight first.",
       "error"
     );
+
     return;
+
   }
 
   setStatus(
     "profileStatus",
-    currentLanguage === "ar"
-      ? "جاري إنشاء تحليل شخصي لملفك..."
-      : "FoodAI is creating your personalized profile analysis...",
+    "AI is analyzing your profile...",
     "loading"
   );
 
   try {
-    const analysis = buildLocalProfileAnalysis(profile);
-    renderProfileAnalysis(analysis);
+
+    const response =
+      await fetch(
+        "/api/analyze",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/json"
+          },
+
+          body: JSON.stringify({
+            mode: "profile",
+            profile,
+            language:
+              currentLanguage
+          })
+
+        }
+      );
+
+    const result =
+      await safeJSON(response);
+
+    if (!response.ok || !result.ok) {
+
+      throw new Error(
+        result.error ||
+        "Profile analysis failed."
+      );
+
+    }
+
+    renderProfileAnalysis(
+      result.data
+    );
 
     setStatus(
       "profileStatus",
-      currentLanguage === "ar"
-        ? "تم تحليل ملفك بنجاح."
-        : "Profile analysis completed successfully.",
+      "Profile analysis completed.",
       "success"
     );
-  } catch (error) {
-    console.error("Profile analysis error:", error);
+
+  } catch(error) {
+
     setStatus(
       "profileStatus",
-      currentLanguage === "ar"
-        ? "تعذر تحليل الملف. يرجى التحقق من البيانات."
-        : "Profile analysis failed. Please check your profile data.",
+      error.message ||
+      "Profile analysis failed.",
       "error"
     );
-  }
-}
 
-
-function buildLocalProfileAnalysis(profile) {
-  const bmi = Number(profile.bmi || 0);
-  const heightM = Number(profile.height) / 100;
-  const weight = Number(profile.weight);
-  const age = Number(profile.age);
-
-  const activityFactors = {
-    sedentary: 1.2,
-    light: 1.375,
-    moderate: 1.55,
-    active: 1.725,
-    very: 1.725,
-    veryActive: 1.725,
-    athlete: 1.9
-  };
-
-  const factor = activityFactors[profile.activity] || 1.375;
-  const sexAdjustment = profile.sex === "male" ? 5 : -161;
-  const bmr = Math.round((10 * weight) + (6.25 * Number(profile.height)) - (5 * age) + sexAdjustment);
-  const maintenance = Math.round(bmr * factor);
-
-  let calorieTarget = maintenance;
-  if (profile.goal === "lose_weight") calorieTarget = Math.max(1200, maintenance - 300);
-  if (profile.goal === "gain_muscle") calorieTarget = maintenance + 200;
-  if (profile.goal === "gain_weight") calorieTarget = maintenance + 250;
-
-  const proteinTarget = Math.round(weight * (
-    profile.goal === "gain_muscle" ? 1.6 :
-    profile.goal === "lose_weight" ? 1.4 : 1.2
-  ));
-
-  const waterTarget = Number(profile.water) > 0
-    ? Number(profile.water) / 1000
-    : Math.round((weight * 30) / 100) / 10;
-
-  let bmiAssessment;
-  if (bmi < 18.5) {
-    bmiAssessment = currentLanguage === "ar"
-      ? `مؤشر كتلة الجسم لديك ${bmi.toFixed(1)}، وهو أقل من النطاق المعتاد للبالغين. مؤشر كتلة الجسم أداة فحص تقريبية وليس تشخيصاً.`
-      : `Your BMI is ${bmi.toFixed(1)}, which is below the usual adult range. BMI is an approximate screening measure, not a diagnosis.`;
-  } else if (bmi < 25) {
-    bmiAssessment = currentLanguage === "ar"
-      ? `مؤشر كتلة الجسم لديك ${bmi.toFixed(1)}، وهو ضمن النطاق المعتاد للبالغين. مؤشر كتلة الجسم أداة فحص تقريبية وليس تشخيصاً.`
-      : `Your BMI is ${bmi.toFixed(1)}, which is within the usual adult range. BMI is an approximate screening measure, not a diagnosis.`;
-  } else if (bmi < 30) {
-    bmiAssessment = currentLanguage === "ar"
-      ? `مؤشر كتلة الجسم لديك ${bmi.toFixed(1)}، وهو ضمن نطاق زيادة الوزن وفق التصنيفات الشائعة للبالغين. مؤشر كتلة الجسم أداة فحص تقريبية وليس تشخيصاً.`
-      : `Your BMI is ${bmi.toFixed(1)}, which falls in the commonly used adult overweight range. BMI is an approximate screening measure, not a diagnosis.`;
-  } else {
-    bmiAssessment = currentLanguage === "ar"
-      ? `مؤشر كتلة الجسم لديك ${bmi.toFixed(1)}، وهو ضمن نطاق السمنة وفق التصنيفات الشائعة للبالغين. مؤشر كتلة الجسم أداة فحص تقريبية وليس تشخيصاً.`
-      : `Your BMI is ${bmi.toFixed(1)}, which falls in the commonly used adult obesity range. BMI is an approximate screening measure, not a diagnosis.`;
   }
 
-  const goalLabel = {
-    lose_weight: currentLanguage === "ar" ? "خسارة الوزن" : "weight loss",
-    maintain: currentLanguage === "ar" ? "الحفاظ على الوزن" : "weight maintenance",
-    gain_muscle: currentLanguage === "ar" ? "بناء العضلات" : "building muscle",
-    gain_weight: currentLanguage === "ar" ? "زيادة الوزن" : "weight gain",
-    healthy_eating: currentLanguage === "ar" ? "الأكل الصحي" : "healthier eating"
-  }[profile.goal] || (currentLanguage === "ar" ? "هدفك الغذائي" : "your nutrition goal");
-
-  const summary = currentLanguage === "ar"
-    ? `بناءً على عمرك (${age}) وطولك (${profile.height} سم) ووزنك (${weight} كغ) ومستوى نشاطك، تم إنشاء تحليل مخصص يركز على ${goalLabel}. احتياجك الأساسي المقدر للطاقة حوالي ${bmr} سعرة يومياً، واحتياج المحافظة التقريبي حوالي ${maintenance} سعرة.`
-    : `Based on your age (${age}), height (${profile.height} cm), weight (${weight} kg), and activity level, this personalized analysis focuses on ${goalLabel}. Your estimated BMR is about ${bmr} kcal/day and estimated maintenance needs are about ${maintenance} kcal/day.`;
-
-  const priorityActions = currentLanguage === "ar"
-    ? [
-        `استهدف حوالي ${calorieTarget} سعرة حرارية يومياً كنقطة بداية، ثم راقب تقدمك وعدّل مع الوقت.`,
-        `حاول الوصول إلى حوالي ${proteinTarget} غ بروتين يومياً مع توزيعه على الوجبات.`,
-        `استهدف حوالي ${waterTarget.toFixed(1)} لتر من السوائل يومياً ما لم يوصِ مختص صحي بغير ذلك.`,
-        "اجعل الخضروات والفواكه والحبوب الكاملة ومصادر البروتين جزءاً منتظماً من وجباتك.",
-        "سجّل الوجبات والكميات بانتظام لتحسين دقة المتابعة."
-      ]
-    : [
-        `Use about ${calorieTarget} kcal/day as a starting point, then monitor your progress and adjust over time.`,
-        `Aim for about ${proteinTarget} g of protein/day and spread it across meals.`,
-        `Aim for about ${waterTarget.toFixed(1)} L of fluids/day unless a health professional has advised otherwise.`,
-        "Make vegetables, fruit, whole grains, and protein sources regular parts of your meals.",
-        "Log meals and portions consistently to make your tracking more useful."
-      ];
-
-  const recommendations = currentLanguage === "ar"
-    ? [
-        "ركز على جودة الطعام والحصص، وليس السعرات فقط.",
-        "إذا كان هدفك تغيير الوزن، تابع الاتجاه الأسبوعي بدلاً من الحكم على يوم واحد.",
-        "استخدم قيم قاعدة الطعام عندما تكون متاحة، وسجّل حجم الحصة الفعلي عند استخدام الماسح."
-      ]
-    : [
-        "Focus on food quality and portions, not calories alone.",
-        "If changing weight is your goal, watch the weekly trend rather than judging a single day.",
-        "Use database nutrition values when available and record the actual portion when scanning food."
-      ];
-
-  return {
-    summary,
-    bmiAssessment,
-    calorieTarget,
-    proteinTarget,
-    waterTarget,
-    priorityActions,
-    recommendations,
-    foodsToPrioritize: currentLanguage === "ar"
-      ? ["الخضروات والفواكه", "البروتينات الخالية من الدهون", "الحبوب الكاملة", "المكسرات والبذور بكميات مناسبة", "الماء"]
-      : ["Vegetables and fruit", "Lean protein sources", "Whole grains", "Nuts and seeds in appropriate portions", "Water"],
-    foodsToLimit: currentLanguage === "ar"
-      ? ["المشروبات السكرية", "الأطعمة شديدة التصنيع", "الحصص الكبيرة المتكررة", "الأطعمة العالية بالصوديوم عند الإفراط فيها"]
-      : ["Sugary drinks", "Highly processed foods", "Repeated oversized portions", "Excessively high-sodium foods"],
-    weeklyFocus: currentLanguage === "ar"
-      ? "ركز هذا الأسبوع على تسجيل الوجبات، البروتين، الماء، وحجم الحصص باستمرار."
-      : "This week, focus on consistent meal logging, protein, hydration, and portion awareness.",
-    warning: currentLanguage === "ar"
-      ? "هذا التحليل عام وتعليمي ولا يغني عن الطبيب أو أخصائي التغذية."
-      : "This is general educational information and is not a substitute for a doctor or registered dietitian."
-  };
 }
 
 
@@ -3357,7 +3190,266 @@ function updateDashboard() {
 
   }
 
+  updateGoalsDashboard(
+    profile,
+    calories,
+    protein
+  );
+
 }
+
+
+function updateGoalsDashboard(
+  profile,
+  calories,
+  protein
+) {
+
+  const calorieGoal =
+    Number(profile?.calorieGoal) || 0;
+
+  const proteinGoal =
+    Number(profile?.proteinGoal) || 0;
+
+  const waterGoal =
+    Number(profile?.waterGoal) || 0;
+
+  const waterToday =
+    Number(profile?.water) || 0;
+
+  setProgress(
+    "goalCaloriesBar",
+    calories,
+    calorieGoal
+  );
+
+  setProgress(
+    "goalProteinBar",
+    protein,
+    proteinGoal
+  );
+
+  setProgress(
+    "goalWaterBar",
+    waterToday,
+    waterGoal
+  );
+
+  setText(
+    "goalCaloriesText",
+    calorieGoal
+      ? Math.round(calories) +
+        " / " +
+        Math.round(calorieGoal) +
+        " kcal"
+      : currentLanguage === "ar"
+        ? "حدد هدف السعرات في الملف الشخصي"
+        : "Set a calorie goal in Profile"
+  );
+
+  setText(
+    "goalProteinText",
+    proteinGoal
+      ? Math.round(protein) +
+        " / " +
+        Math.round(proteinGoal) +
+        " g"
+      : currentLanguage === "ar"
+        ? "حدد هدف البروتين في الملف الشخصي"
+        : "Set a protein goal in Profile"
+  );
+
+  setText(
+    "goalWaterText",
+    waterGoal
+      ? waterToday.toFixed(1) +
+        " / " +
+        waterGoal.toFixed(1) +
+        " L"
+      : currentLanguage === "ar"
+        ? "حدد هدف الماء في الملف الشخصي"
+        : "Set a water goal in Profile"
+  );
+
+  const weight =
+    Number(profile?.weight) || 0;
+
+  const targetWeight =
+    Number(profile?.targetWeight) || 0;
+
+  if (
+    weight &&
+    targetWeight
+  ) {
+
+    const goal = profile?.goal || "lose";
+
+    setText(
+      "goalWeightText",
+      currentLanguage === "ar"
+        ? "الحالي: " +
+          weight.toFixed(1) +
+          " كغ • المستهدف: " +
+          targetWeight.toFixed(1) +
+          " كغ"
+        : "Current: " +
+          weight.toFixed(1) +
+          " kg • Target: " +
+          targetWeight.toFixed(1) +
+          " kg"
+    );
+
+    let progress = 0;
+
+    if (goal === "lose" && weight > targetWeight) {
+      const startWeight =
+        Number(profile?.startingWeight) || weight;
+
+      progress =
+        startWeight > targetWeight
+          ? ((startWeight - weight) /
+             (startWeight - targetWeight)) * 100
+          : 0;
+    } else if (goal === "gain" && weight < targetWeight) {
+      const startWeight =
+        Number(profile?.startingWeight) || weight;
+
+      progress =
+        targetWeight > startWeight
+          ? ((weight - startWeight) /
+             (targetWeight - startWeight)) * 100
+          : 0;
+    } else if (goal === "maintain") {
+      progress =
+        Math.max(
+          0,
+          100 -
+          Math.abs(weight - targetWeight) * 10
+        );
+    } else if (
+      (goal === "lose" && weight <= targetWeight) ||
+      (goal === "gain" && weight >= targetWeight)
+    ) {
+      progress = 100;
+    }
+
+    progress =
+      Math.max(
+        0,
+        Math.min(100, progress)
+      );
+
+    setText(
+      "goalWeightProgress",
+      currentLanguage === "ar"
+        ? "التقدم: " + Math.round(progress) + "%"
+        : "Progress: " + Math.round(progress) + "%"
+    );
+
+  } else {
+
+    setText(
+      "goalWeightText",
+      currentLanguage === "ar"
+        ? "أدخل الوزن والوزن المستهدف في الملف الشخصي"
+        : "Add your weight and target weight in Profile"
+    );
+
+    setText(
+      "goalWeightProgress",
+      ""
+    );
+
+  }
+
+  const goalLabels = {
+    en: {
+      lose: "Lose weight",
+      maintain: "Maintain weight",
+      gain: "Gain weight"
+    },
+    ar: {
+      lose: "خسارة الوزن",
+      maintain: "الحفاظ على الوزن",
+      gain: "زيادة الوزن"
+    }
+  };
+
+  setText(
+    "goalTypeText",
+    goalLabels[currentLanguage][profile?.goal || "lose"]
+  );
+
+  const caloriePct =
+    calorieGoal
+      ? Math.min(100, (calories / calorieGoal) * 100)
+      : 0;
+
+  const proteinPct =
+    proteinGoal
+      ? Math.min(100, (protein / proteinGoal) * 100)
+      : 0;
+
+  const waterPct =
+    waterGoal
+      ? Math.min(100, (waterToday / waterGoal) * 100)
+      : 0;
+
+  const progressValues =
+    [caloriePct, proteinPct, waterPct]
+      .filter(value => value > 0);
+
+  const overall =
+    progressValues.length
+      ? Math.round(
+          progressValues.reduce(
+            (a,b) => a + b,
+            0
+          ) / progressValues.length
+        )
+      : 0;
+
+  setText(
+    "goalTodayText",
+    overall + "%"
+  );
+
+  setText(
+    "goalSummary",
+    currentLanguage === "ar"
+      ? "تابع أهدافك اليومية من السعرات والبروتين والماء، بالإضافة إلى هدف الوزن."
+      : "Track your daily calorie, protein and water goals, plus your weight goal."
+  );
+
+}
+
+
+function setProgress(
+  id,
+  current,
+  target
+) {
+
+  const el =
+    document.getElementById(id);
+
+  if (!el) return;
+
+  const percentage =
+    target > 0
+      ? Math.max(
+          0,
+          Math.min(
+            100,
+            (Number(current) / Number(target)) * 100
+          )
+        )
+      : 0;
+
+  el.style.width =
+    percentage + "%";
+}
+
 
 
 /* =========================================================
