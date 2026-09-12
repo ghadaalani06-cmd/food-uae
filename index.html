@@ -1337,6 +1337,14 @@ button {
 
 </div>
 
+<div class="field">
+<label data-i18n="goalSource">Goal Source</label>
+<select id="goalMode">
+  <option value="analysis" data-i18n="goalFromAnalysis">Use Profile Analysis Goals</option>
+  <option value="manual" data-i18n="goalManual">Use Manual Goals</option>
+</select>
+</div>
+
 </div>
 
 <p
@@ -1545,7 +1553,13 @@ const translations = {
       "Today's Progress",
 
     goalHelp:
-      "Set your own daily targets to see progress on the Dashboard.",
+      "Choose Profile Analysis Goals or set your own Manual Goals.",
+    goalSource:
+      "Goal Source",
+    goalFromAnalysis:
+      "Use Profile Analysis Goals",
+    goalManual:
+      "Use Manual Goals",
 
     quickActions:
       "Quick Actions",
@@ -1681,7 +1695,13 @@ const translations = {
       "تقدم اليوم",
 
     goalHelp:
-      "حدد أهدافك اليومية لرؤية تقدمك في لوحة التحكم.",
+      "اختر أهداف تحليل الملف الشخصي أو حدد أهدافك يدوياً.",
+    goalSource:
+      "مصدر الأهداف",
+    goalFromAnalysis:
+      "استخدام أهداف تحليل الملف الشخصي",
+    goalManual:
+      "استخدام الأهداف اليدوية",
 
     quickActions:
       "إجراءات سريعة",
@@ -2028,86 +2048,99 @@ document
 
 
 async function analyzeFood() {
-
   if (!imageData) {
-
-    setStatus(
-      "scannerStatus",
-      "Please choose a food photo first.",
-      "error"
-    );
-
+    setStatus("scannerStatus", currentLanguage === "ar" ? "يرجى اختيار صورة للطعام أولاً." : "Please choose a food photo first.", "error");
     return;
-
   }
-
-  setStatus(
-    "scannerStatus",
-    "FoodAI is analyzing your photo...",
-    "loading"
-  );
-
+  const button = document.getElementById("analyzeFood");
+  if (button) button.disabled = true;
+  setStatus("scannerStatus", currentLanguage === "ar" ? "جاري تحليل صورة الطعام..." : "Analyzing your food photo...", "loading");
   try {
-
-    const response =
-      await fetch(
-        "/api/analyze",
-        {
-          method: "POST",
-
-          headers: {
-            "Content-Type":
-              "application/json"
-          },
-
-          body: JSON.stringify({
-            mode: "food",
-            image: imageData,
-            language: currentLanguage
-          })
-
-        }
-      );
-
-    const result =
-      await safeJSON(response);
-
-    if (!response.ok || !result.ok) {
-
-      throw new Error(
-        result.error ||
-        "Food analysis failed."
-      );
-
+    const response = await fetch("/api/analyze", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({mode:"food", image:imageData, language:currentLanguage})
+    });
+    const result = await safeJSON(response);
+    const apiFood = result?.data || result?.food || result?.result;
+    if (response.ok && apiFood && typeof apiFood === "object") {
+      currentFood = normalizeFoodResult(apiFood);
+      displayFoodResult(currentFood);
+      setStatus("scannerStatus", currentLanguage === "ar" ? "تم تحليل الطعام بنجاح." : "Food analyzed successfully.", "success");
+      return;
     }
-
-    currentFood =
-      result.data;
-
-    displayFoodResult(
-      currentFood
-    );
-
-    setStatus(
-      "scannerStatus",
-      "Food analyzed successfully.",
-      "success"
-    );
-
-  } catch(error) {
-
-    console.error(error);
-
-    setStatus(
-      "scannerStatus",
-      error.message ||
-      "Food analysis failed.",
-      "error"
-    );
-
+    throw new Error(result?.error || "Food AI returned no usable result.");
+  } catch (apiError) {
+    console.warn("Food API failed; using local browser scanner.", apiError);
+    try {
+      currentFood = await analyzeFoodLocally(imageData);
+      displayFoodResult(currentFood);
+      setStatus("scannerStatus", currentLanguage === "ar" ? "تم التعرف على الطعام محلياً." : "Food recognized locally.", "success");
+    } catch (localError) {
+      console.error(localError);
+      setStatus("scannerStatus", currentLanguage === "ar" ? "تعذر تحليل الصورة. جربي صورة واضحة للطعام." : "Food scanning failed. Please try a clear food photo.", "error");
+    }
+  } finally {
+    if (button) button.disabled = false;
   }
-
 }
+
+let localFoodClassifier = null;
+let localFoodImport = null;
+const LOCAL_FOOD_MODEL = "onnx-community/swin-finetuned-food101-ONNX";
+
+async function getLocalFoodClassifier() {
+  if (localFoodClassifier) return localFoodClassifier;
+  if (!localFoodImport) localFoodImport = import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+  const {pipeline, env} = await localFoodImport;
+  env.useBrowserCache = true;
+  env.useWasmCache = true;
+  env.allowRemoteModels = true;
+  env.allowLocalModels = false;
+  if (navigator.gpu) {
+    try {
+      localFoodClassifier = await pipeline("image-classification", LOCAL_FOOD_MODEL, {device:"webgpu"});
+      return localFoodClassifier;
+    } catch(e) { console.warn("WebGPU failed; using WASM.",e); }
+  }
+  localFoodClassifier = await pipeline("image-classification", LOCAL_FOOD_MODEL);
+  return localFoodClassifier;
+}
+
+function localFoodNutrition(label) {
+  const key = String(label||"").toLowerCase().replace(/_/g," ").replace(/\s+/g," ").trim();
+  const map = {
+    "pizza":[285,12,36,10,2.5,3.8,4.5,640], "hamburger":[354,17,29,19,1.5,5,7,520],
+    "cheeseburger":[410,21,31,24,1.5,6,9,720], "french fries":[365,4,48,17,4,1,2.5,700],
+    "fried chicken":[320,25,10,20,1,0,4.5,700], "chicken curry":[330,25,12,20,3,3,8,700],
+    "sushi":[350,15,55,8,3,7,2,600], "fried rice":[330,9,48,11,2,3,2.5,650],
+    "omelette":[220,14,3,17,1,1,5,350], "pancakes":[350,8,52,12,2,12,4,500],
+    "ice cream":[210,4,24,11,0,21,7,90], "hummus":[170,7,14,9,4,0,1.5,350],
+    "falafel":[330,13,32,18,7,2,3,500], "samosa":[260,6,32,12,4,3,2,450],
+    "broccoli":[55,4,11,1,5,2,0.1,40], "banana":[105,1,27,0.4,3.1,14,0.1,1],
+    "apple":[95,0.5,25,0.3,4.4,19,0,2], "orange":[62,1.2,15,0.2,3.1,12,0,0]
+  };
+  if(map[key]) return map[key];
+  const found=Object.keys(map).find(k=>key.includes(k)||k.includes(key));
+  return map[found]||[250,10,30,10,3,5,3,450];
+}
+
+async function analyzeFoodLocally(dataUrl) {
+  setStatus("scannerStatus", currentLanguage === "ar" ? "جاري تشغيل نموذج الطعام على جهازك..." : "Running the food model on your device...", "loading");
+  const classifier=await getLocalFoodClassifier();
+  const predictions=await classifier(dataUrl,{topk:5});
+  const best=Array.isArray(predictions)?predictions[0]:null;
+  if(!best?.label) throw new Error("No food prediction returned.");
+  const label=String(best.label).replace(/_/g," ").replace(/\s+/g," ").trim().replace(/\b\w/g,c=>c.toUpperCase());
+  const [calories,protein,carbs,fat,fiber,sugar,saturated,sodium]=localFoodNutrition(label);
+  return {foodName:label,foodNameArabic:label,description:currentLanguage === "ar" ? "تم التعرف على الطعام محلياً. القيم الغذائية تقديرية." : "Food was recognized locally. Nutrition values are estimates.",servingSize:"1 serving (estimated)",confidence:Math.round((Number(best.score)||0)*100),calories,protein,carbs,fat,fiber,sugar,sodium,potassium:0,calcium:0,iron:0,magnesium:0,vitaminC:0,vitaminA:0,vitaminD:0,vitaminB12:0,folate:0,healthNotes:[currentLanguage === "ar" ? "القيم الغذائية تقديرية وقد تختلف حسب الكمية والوصفة." : "Nutrition values are estimated and may vary by portion and recipe."],suggestion:currentLanguage === "ar" ? "تحققي من حجم الحصة قبل حفظ الوجبة." : "Check the serving size before saving."};
+}
+
+function normalizeFoodResult(food) {
+  const n=food?.nutrients||{};
+  return {...food,foodName:food.foodName||food.name||food.title||"Food",foodNameArabic:food.foodNameArabic||food.nameArabic||food.foodName||food.name||"Food",servingSize:food.servingSize||food.serving||"1 serving",confidence:food.confidence??food.confidenceScore??0,calories:Number(food.calories??n.calories??0),protein:Number(food.protein??n.protein_g??n.protein??0),carbs:Number(food.carbs??n.carbs_g??n.carbs??0),fat:Number(food.fat??n.fat_g??n.fat??0),fiber:Number(food.fiber??n.fiber_g??n.fiber??0),sugar:Number(food.sugar??n.sugar_g??n.sugar??0),sodium:Number(food.sodium??n.sodium_mg??n.sodium??0),potassium:Number(food.potassium??n.potassium_mg??0),calcium:Number(food.calcium??n.calcium_mg??0),iron:Number(food.iron??n.iron_mg??0),magnesium:Number(food.magnesium??n.magnesium_mg??0),vitaminC:Number(food.vitaminC??n.vitamin_c_mg??0),vitaminA:Number(food.vitaminA??n.vitamin_a_ug??0),vitaminD:Number(food.vitaminD??n.vitamin_d_ug??0),vitaminB12:Number(food.vitaminB12??n.vitamin_b12_ug??0),folate:Number(food.folate??n.folate_ug??0),healthNotes:Array.isArray(food.healthNotes)?food.healthNotes:[],suggestion:food.suggestion||""};
+}
+
 
 
 /* =========================================================
@@ -2143,13 +2176,13 @@ function displayFoodResult(food) {
   document
     .getElementById("resultServing")
     .textContent =
-      "Serving: " +
+      (currentLanguage === "ar" ? "الحصة: " : "Serving: ") +
       (food.servingSize || "Estimated serving");
 
   document
     .getElementById("resultConfidence")
     .textContent =
-      "AI confidence: " +
+      (currentLanguage === "ar" ? "دقة التعرف: " : "AI confidence: ") +
       (food.confidence || 0) +
       "%";
 
@@ -2641,6 +2674,10 @@ function loadProfile() {
     "waterGoal",
     profile.waterGoal
   );
+  setValue(
+    "goalMode",
+    profile.goalMode || "analysis"
+  );
 
   updateBMI();
 
@@ -2887,6 +2924,11 @@ async function analyzeProfile() {
       renderProfileAnalysisText(analysisText);
     } else if (result.data) {
       renderProfileAnalysis(result.data);
+      saveAnalyzedGoals({
+        calories: result.data.calorieTarget,
+        protein: result.data.proteinTarget,
+        water: result.data.waterTarget
+      });
     } else {
       throw new Error(
         currentLanguage === "ar"
@@ -2914,6 +2956,7 @@ async function analyzeProfile() {
     try {
       const localAnalysis = buildLocalProfileAnalysis(profile);
       renderProfileAnalysis(localAnalysis);
+      saveAnalyzedGoals(localAnalysis.recommendedGoals);
 
       setStatus(
         "profileStatus",
@@ -2935,6 +2978,19 @@ async function analyzeProfile() {
   } finally {
     if (button) button.disabled = false;
   }
+}
+
+
+function saveAnalyzedGoals(goals) {
+  const stored = getProfile() || {};
+  const normalized = {
+    calories: Number(goals?.calories) || 0,
+    protein: Number(goals?.protein) || 0,
+    water: Number(goals?.water) || 0
+  };
+  if (!normalized.calories && !normalized.protein && !normalized.water) return;
+  stored.analysisGoals = normalized;
+  localStorage.setItem(STORAGE.profile, JSON.stringify(stored));
 }
 
 
@@ -2961,6 +3017,7 @@ function getProfileFromForm() {
     calorieGoal: Number(document.getElementById("calorieGoal")?.value) || null,
     proteinGoal: Number(document.getElementById("proteinGoal")?.value) || null,
     waterGoal: Number(document.getElementById("waterGoal")?.value) || null,
+    goalMode: document.getElementById("goalMode")?.value || "analysis",
     bmi: bmi ? Number(bmi.toFixed(1)) : null
   };
 }
@@ -2993,16 +3050,23 @@ function buildLocalProfileAnalysis(profile) {
   let calorieTarget = maintenance;
   if (profile.goal === "lose") calorieTarget = Math.max(1200, maintenance - 300);
   if (profile.goal === "gain") calorieTarget = maintenance + 250;
-  if (profile.calorieGoal) calorieTarget = profile.calorieGoal;
-
-  let proteinTarget = Math.round(weight * (
+  const recommendedCalories = calorieTarget;
+  const recommendedProtein = Math.round(weight * (
     profile.goal === "gain" ? 1.6 :
     profile.goal === "lose" ? 1.4 : 1.2
   ));
-  if (profile.proteinGoal) proteinTarget = profile.proteinGoal;
+  const recommendedWater = Math.max(1, Math.round(weight * 30) / 100);
+  const useManual = profile.goalMode === "manual";
 
-  let waterTarget = profile.waterGoal || (Math.round(weight * 30) / 100);
-  if (!Number.isFinite(waterTarget) || waterTarget <= 0) waterTarget = 2;
+  if (useManual && profile.calorieGoal) calorieTarget = profile.calorieGoal;
+
+  const proteinTarget = useManual && profile.proteinGoal
+    ? profile.proteinGoal
+    : recommendedProtein;
+
+  const waterTarget = useManual && profile.waterGoal
+    ? profile.waterGoal
+    : recommendedWater;
 
   let bmiAssessment;
   if (bmi < 18.5) {
@@ -3076,6 +3140,11 @@ function buildLocalProfileAnalysis(profile) {
     calorieTarget,
     proteinTarget,
     waterTarget,
+    recommendedGoals: {
+      calories: Math.round(recommendedCalories),
+      protein: Math.round(recommendedProtein),
+      water: Number(recommendedWater.toFixed(1))
+    },
     priorityActions,
     recommendations,
     foodsToPrioritize,
@@ -3329,14 +3398,20 @@ function updateGoalsDashboard(
   protein
 ) {
 
-  const calorieGoal =
-    Number(profile?.calorieGoal) || 0;
+  const mode = profile?.goalMode || "analysis";
+  const analysisGoals = profile?.analysisGoals || {};
 
-  const proteinGoal =
-    Number(profile?.proteinGoal) || 0;
+  const calorieGoal = mode === "manual"
+    ? Number(profile?.calorieGoal) || 0
+    : Number(analysisGoals.calories) || Number(profile?.calorieGoal) || 0;
 
-  const waterGoal =
-    Number(profile?.waterGoal) || 0;
+  const proteinGoal = mode === "manual"
+    ? Number(profile?.proteinGoal) || 0
+    : Number(analysisGoals.protein) || Number(profile?.proteinGoal) || 0;
+
+  const waterGoal = mode === "manual"
+    ? Number(profile?.waterGoal) || 0
+    : Number(analysisGoals.water) || Number(profile?.waterGoal) || 0;
 
   const waterToday =
     Number(profile?.water) || 0;
@@ -3502,6 +3577,13 @@ function updateGoalsDashboard(
   setText(
     "goalTypeText",
     goalLabels[currentLanguage][profile?.goal || "lose"]
+  );
+
+  setText(
+    "goalSourceText",
+    mode === "manual"
+      ? (currentLanguage === "ar" ? "الأهداف اليدوية" : "Manual goals")
+      : (currentLanguage === "ar" ? "أهداف تحليل الملف الشخصي" : "Profile analysis goals")
   );
 
   const caloriePct =
