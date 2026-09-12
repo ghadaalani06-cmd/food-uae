@@ -377,30 +377,6 @@ button {
   color: var(--muted);
 }
 
-.food-item-details {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: #faf8ff;
-  border: 1px solid #e9e4ff;
-  line-height: 1.55;
-  font-size: 13px;
-}
-
-.food-item-details strong {
-  display: block;
-  margin-bottom: 4px;
-}
-
-.food-item-ingredients {
-  color: var(--text);
-  margin-bottom: 8px;
-}
-
-.food-item-description {
-  color: var(--muted);
-}
-
 /* PROFILE */
 
 .bmi {
@@ -966,8 +942,6 @@ button {
     id="resultConfidence"
     class="confidence"
   ></div>
-
-  <div id="resultFoodDetails"></div>
 
   <div class="nutrition" style="margin-top:18px">
     <div class="stat"><div class="stat-value" id="rCalories">0</div><div class="stat-label" data-i18n="calories">Calories</div></div>
@@ -1557,14 +1531,6 @@ const translations = {
 
     foodDatabase:
       "Food Database",
-    ingredientsMealDescription:
-      "Ingredients & Meal Description",
-    ingredients:
-      "Ingredients",
-    mealDescription:
-      "Meal Description",
-    noIngredients:
-      "Ingredients were not provided by the database.",
 
     search:
       "Search",
@@ -1738,14 +1704,6 @@ const translations = {
 
     foodDatabase:
       "قاعدة بيانات الطعام",
-    ingredientsMealDescription:
-      "المكونات ووصف الوجبة",
-    ingredients:
-      "المكونات",
-    mealDescription:
-      "وصف الوجبة",
-    noIngredients:
-      "لم يتم توفير المكونات من قاعدة البيانات.",
 
     search:
       "بحث",
@@ -2187,20 +2145,6 @@ function displayFoodResult(food) {
       (currentLanguage === "ar" ? "الحصة: " : "Serving: ") +
       (food.servingSize || "Estimated serving");
 
-  const details = document.getElementById("resultFoodDetails");
-  if (details) {
-    const ingredients = Array.isArray(food.ingredients)
-      ? food.ingredients.join(currentLanguage === "ar" ? "، " : ", ")
-      : (food.ingredients || "");
-    const description = food.description || (currentLanguage === "ar" ? "لا يوجد وصف إضافي." : "No additional description available.");
-    details.innerHTML = `
-      <h3>${escapeHTML(t("ingredientsMealDescription"))}</h3>
-      <div class="food-item-details">
-        <div class="food-item-ingredients"><b>${escapeHTML(t("ingredients"))}:</b> ${escapeHTML(ingredients || t("noIngredients"))}</div>
-        <div class="food-item-description"><b>${escapeHTML(t("mealDescription"))}:</b> ${escapeHTML(description)}</div>
-      </div>`;
-  }
-
   document
     .getElementById("resultConfidence")
     .textContent =
@@ -2392,198 +2336,134 @@ document
   );
 
 
+/* =========================================================
+   FOOD DATABASE — MIDDLE EASTERN / UAE + OPEN FOOD FACTS
+========================================================= */
+
+const MIDDLE_EASTERN_DATABASE = [
+  {key:"chicken shawarma", name:"Chicken Shawarma", ar:"شاورما دجاج", aliases:["shawarma","chicken shawarma","شاورما","شاورما دجاج"], description:"A Middle Eastern wrap made with seasoned chicken, Arabic bread, garlic sauce or tahini, pickles, tomato and onion.", arDescription:"وجبة شرق أوسطية تتكون من دجاج متبل، خبز عربي، صلصة الثوم أو الطحينة، مخللات، طماطم وبصل.", ingredients:["Chicken", "Arabic bread", "Garlic sauce", "Pickles", "Tomato", "Onion", "Olive oil", "Shawarma spices"], ingredientsAr:["دجاج", "خبز عربي", "صلصة الثوم", "مخللات", "طماطم", "بصل", "زيت الزيتون", "بهارات الشاورما"], servingSize:"1 wrap", calories:520, protein:32, carbs:48, fat:22, fiber:4, sugar:4, sodium:850, potassium:520, calcium:110, iron:3.2, magnesium:55, vitaminC:14, vitaminA:85, vitaminD:0.4, vitaminB12:1.7, folate:70},
+  {key:"hummus", name:"Hummus", ar:"حمص", aliases:["hummus","houmous","حمص"], description:"A creamy dip made from chickpeas, tahini, lemon juice, garlic, olive oil and salt.", arDescription:"غموس كريمي مصنوع من الحمص والطحينة وعصير الليمون والثوم وزيت الزيتون والملح.", ingredients:["Chickpeas", "Tahini", "Lemon juice", "Garlic", "Olive oil", "Salt"], ingredientsAr:["حمص", "طحينة", "عصير الليمون", "ثوم", "زيت الزيتون", "ملح"], servingSize:"100 g", calories:170, protein:7, carbs:14, fat:9, fiber:4, sugar:1.5, sodium:350, potassium:230, calcium:50, iron:2.0, magnesium:35, vitaminC:2, vitaminA:2, vitaminD:0, vitaminB12:0, folate:45},
+  {key:"falafel", name:"Falafel", ar:"فلافل", aliases:["falafel","taamia","فلافل","طعمية"], description:"Crispy Middle Eastern fritters made mainly from ground chickpeas or fava beans, herbs, garlic and spices.", arDescription:"أقراص مقلية مقرمشة مصنوعة أساساً من الحمص أو الفول مع الأعشاب والثوم والبهارات.", ingredients:["Chickpeas", "Parsley", "Cilantro", "Onion", "Garlic", "Cumin", "Oil"], ingredientsAr:["حمص", "بقدونس", "كزبرة", "بصل", "ثوم", "كمون", "زيت"], servingSize:"4 pieces", calories:330, protein:13, carbs:32, fat:18, fiber:7, sugar:2, sodium:500, potassium:330, calcium:75, iron:3.0, magnesium:65, vitaminC:5, vitaminA:80, vitaminD:0, vitaminB12:0, folate:110},
+  {key:"fattoush", name:"Fattoush", ar:"فتوش", aliases:["fattoush","fattush","فتوش"], description:"A fresh Levantine salad with lettuce, tomato, cucumber, radish, herbs, toasted Arabic bread, lemon and olive oil.", arDescription:"سلطة شامية طازجة من الخس والطماطم والخيار والفجل والأعشاب وخبز عربي محمص والليمون وزيت الزيتون.", ingredients:["Lettuce", "Tomato", "Cucumber", "Radish", "Parsley", "Mint", "Arabic bread", "Lemon", "Olive oil", "Sumac"], ingredientsAr:["خس", "طماطم", "خيار", "فجل", "بقدونس", "نعناع", "خبز عربي", "ليمون", "زيت الزيتون", "سماق"], servingSize:"1 bowl", calories:210, protein:4, carbs:22, fat:12, fiber:5, sugar:7, sodium:320, potassium:470, calcium:80, iron:1.7, magnesium:35, vitaminC:30, vitaminA:310, vitaminD:0, vitaminB12:0, folate:80},
+  {key:"tabbouleh", name:"Tabbouleh", ar:"تبولة", aliases:["tabbouleh","tabouli","تبولة"], description:"A Levantine parsley salad with bulgur, tomato, mint, onion, lemon juice and olive oil.", arDescription:"سلطة شامية من البقدونس والبرغل والطماطم والنعناع والبصل وعصير الليمون وزيت الزيتون.", ingredients:["Parsley", "Bulgur", "Tomato", "Mint", "Onion", "Lemon juice", "Olive oil"], ingredientsAr:["بقدونس", "برغل", "طماطم", "نعناع", "بصل", "عصير الليمون", "زيت الزيتون"], servingSize:"1 bowl", calories:180, protein:4, carbs:18, fat:10, fiber:5, sugar:4, sodium:180, potassium:430, calcium:65, iron:2.0, magnesium:40, vitaminC:35, vitaminA:270, vitaminD:0, vitaminB12:0, folate:100},
+  {key:"mutabbal", name:"Mutabbal / Baba Ghanoush", ar:"متبل / بابا غنوج", aliases:["mutabbal","moutabal","baba ghanoush","baba ganoush","متبل","بابا غنوج"], description:"Roasted eggplant blended with tahini, lemon, garlic and olive oil.", arDescription:"باذنجان مشوي ممزوج بالطحينة والليمون والثوم وزيت الزيتون.", ingredients:["Eggplant", "Tahini", "Lemon juice", "Garlic", "Olive oil", "Salt"], ingredientsAr:["باذنجان", "طحينة", "عصير الليمون", "ثوم", "زيت الزيتون", "ملح"], servingSize:"100 g", calories:150, protein:4, carbs:10, fat:11, fiber:4, sugar:3, sodium:300, potassium:260, calcium:65, iron:1.5, magnesium:30, vitaminC:5, vitaminA:20, vitaminD:0, vitaminB12:0, folate:35},
+  {key:"manakish zaatar", name:"Manakish Zaatar", ar:"مناقيش زعتر", aliases:["manakish","manakeesh","manoushe","zaatar manakish","مناقيش","مناقيش زعتر"], description:"A Levantine flatbread topped with zaatar, sesame and olive oil, baked until crisp.", arDescription:"خبز مسطح شامي مغطى بالزعتر والسمسم وزيت الزيتون ومخبوز حتى يصبح مقرمشاً.", ingredients:["Flour", "Zaatar", "Sesame", "Olive oil", "Water", "Yeast"], ingredientsAr:["دقيق", "زعتر", "سمسم", "زيت الزيتون", "ماء", "خميرة"], servingSize:"1 piece", calories:330, protein:9, carbs:48, fat:11, fiber:4, sugar:2, sodium:500, potassium:180, calcium:100, iron:3.0, magnesium:45, vitaminC:1, vitaminA:10, vitaminD:0, vitaminB12:0, folate:75},
+  {key:"kibbeh", name:"Kibbeh", ar:"كبة", aliases:["kibbeh","kibbe","kibbeh bil sanieh","كبة","كبة بالصينية"], description:"A traditional Levantine dish combining bulgur, minced meat, onion and spices; it may be baked or fried.", arDescription:"طبق شامي تقليدي يجمع البرغل واللحم المفروم والبصل والبهارات، ويمكن أن يكون مخبوزاً أو مقلياً.", ingredients:["Bulgur", "Lean minced beef", "Onion", "Olive oil", "Allspice", "Cinnamon"], ingredientsAr:["برغل", "لحم بقري مفروم قليل الدهن", "بصل", "زيت الزيتون", "بهار مشكل", "قرفة"], servingSize:"3 pieces", calories:390, protein:22, carbs:31, fat:20, fiber:5, sugar:2, sodium:500, potassium:360, calcium:45, iron:3.4, magnesium:45, vitaminC:3, vitaminA:20, vitaminD:0.2, vitaminB12:2.0, folate:45},
+  {key:"sambousek", name:"Sambousek", ar:"سمبوسك", aliases:["sambousek","sambusa","sambosa","سمبوسك","سمبوسة"], description:"A stuffed pastry commonly filled with cheese, minced meat or vegetables and baked or fried.", arDescription:"معجنات محشوة غالباً بالجبن أو اللحم المفروم أو الخضار وتكون مخبوزة أو مقلية.", ingredients:["Pastry dough", "Cheese or minced meat", "Onion", "Herbs", "Oil"], ingredientsAr:["عجينة", "جبن أو لحم مفروم", "بصل", "أعشاب", "زيت"], servingSize:"3 pieces", calories:300, protein:10, carbs:29, fat:16, fiber:2, sugar:2, sodium:520, potassium:130, calcium:120, iron:1.7, magnesium:20, vitaminC:2, vitaminA:70, vitaminD:0.2, vitaminB12:0.7, folate:45},
+  {key:"chicken machboos", name:"Chicken Machboos", ar:"مكبوس دجاج", aliases:["machboos","majboos","chicken machboos","chicken majboos","مكبوس","مجبوس","مكبوس دجاج","مجبوس دجاج"], description:"A Gulf rice dish made with spiced basmati rice, chicken, tomato, onion, garlic, dried lime and aromatic spices.", arDescription:"طبق أرز خليجي من الأرز البسمتي المتبل مع الدجاج والطماطم والبصل والثوم والليمون المجفف والبهارات العطرية.", ingredients:["Basmati rice", "Chicken", "Tomato", "Onion", "Garlic", "Dried lime", "Cardamom", "Cinnamon", "Cooking oil", "Spices"], ingredientsAr:["أرز بسمتي", "دجاج", "طماطم", "بصل", "ثوم", "ليمون مجفف", "هيل", "قرفة", "زيت الطبخ", "بهارات"], servingSize:"1 plate", calories:620, protein:35, carbs:72, fat:20, fiber:3, sugar:5, sodium:720, potassium:600, calcium:70, iron:3.0, magnesium:55, vitaminC:12, vitaminA:80, vitaminD:0.5, vitaminB12:1.8, folate:80},
+  {key:"chicken mandi", name:"Chicken Mandi", ar:"مندي دجاج", aliases:["mandi","chicken mandi","مندي","مندي دجاج"], description:"A Yemeni and Gulf-style dish of tender chicken served over aromatic rice cooked with spices and often dried lime.", arDescription:"طبق يمني وخليجي من الدجاج الطري يقدم فوق أرز عطري مطبوخ بالبهارات وغالباً الليمون المجفف.", ingredients:["Chicken", "Basmati rice", "Onion", "Cardamom", "Cloves", "Cinnamon", "Dried lime", "Oil"], ingredientsAr:["دجاج", "أرز بسمتي", "بصل", "هيل", "قرنفل", "قرفة", "ليمون مجفف", "زيت"], servingSize:"1 plate", calories:650, protein:39, carbs:70, fat:22, fiber:3, sugar:3, sodium:650, potassium:570, calcium:65, iron:3.2, magnesium:55, vitaminC:5, vitaminA:35, vitaminD:0.5, vitaminB12:2.0, folate:70},
+  {key:"chicken kabsa", name:"Chicken Kabsa", ar:"كبسة دجاج", aliases:["kabsa","chicken kabsa","كبسة","كبسة دجاج"], description:"A Saudi-style spiced rice dish made with chicken, tomato, onion, garlic and a warm blend of spices.", arDescription:"طبق أرز سعودي متبل بالدجاج والطماطم والبصل والثوم ومزيج من البهارات الدافئة.", ingredients:["Basmati rice", "Chicken", "Tomato", "Onion", "Garlic", "Cardamom", "Cinnamon", "Black lime", "Oil", "Kabsa spices"], ingredientsAr:["أرز بسمتي", "دجاج", "طماطم", "بصل", "ثوم", "هيل", "قرفة", "لومي", "زيت", "بهارات الكبسة"], servingSize:"1 plate", calories:640, protein:37, carbs:73, fat:20, fiber:3, sugar:5, sodium:700, potassium:590, calcium:70, iron:3.1, magnesium:55, vitaminC:12, vitaminA:85, vitaminD:0.5, vitaminB12:1.9, folate:80},
+  {key:"harees", name:"Harees", ar:"هريس", aliases:["harees","haris","هريس"], description:"A Gulf comfort food made by slow-cooking wheat with chicken or meat until smooth and creamy, usually seasoned simply.", arDescription:"طبق خليجي تقليدي يُحضّر بطهي القمح ببطء مع الدجاج أو اللحم حتى يصبح ناعماً وكريمياً.", ingredients:["Wheat", "Chicken", "Water", "Ghee or butter", "Salt"], ingredientsAr:["قمح", "دجاج", "ماء", "سمن أو زبدة", "ملح"], servingSize:"1 bowl", calories:420, protein:25, carbs:48, fat:15, fiber:5, sugar:1, sodium:480, potassium:300, calcium:45, iron:2.2, magnesium:45, vitaminC:0, vitaminA:70, vitaminD:0.3, vitaminB12:1.3, folate:35},
+  {key:"thareed", name:"Thareed", ar:"ثريد", aliases:["thareed","tharid","fareed","ثريد","فريد"], description:"A Gulf dish of thin bread soaked in a rich vegetable and meat or chicken stew.", arDescription:"طبق خليجي من الخبز الرقيق المشرب بمرق غني بالخضار واللحم أو الدجاج.", ingredients:["Arabic bread", "Chicken or meat", "Tomato", "Potato", "Carrot", "Zucchini", "Onion", "Cooking oil", "Spices"], ingredientsAr:["خبز عربي", "دجاج أو لحم", "طماطم", "بطاطس", "جزر", "كوسا", "بصل", "زيت الطبخ", "بهارات"], servingSize:"1 bowl", calories:500, protein:28, carbs:55, fat:19, fiber:6, sugar:7, sodium:700, potassium:650, calcium:80, iron:3.0, magnesium:50, vitaminC:20, vitaminA:300, vitaminD:0.3, vitaminB12:1.5, folate:65},
+  {key:"luqaimat", name:"Luqaimat", ar:"لقيمات", aliases:["luqaimat","lokma","لقيمات","لقمة القاضي"], description:"Small golden Gulf-style fried dough bites served with date syrup, honey or molasses and sometimes sesame.", arDescription:"كرات عجين صغيرة ذهبية مقلية تقدم مع دبس التمر أو العسل أو الدبس وأحياناً السمسم.", ingredients:["Flour", "Yeast", "Milk", "Sugar", "Oil", "Date syrup or honey", "Sesame"], ingredientsAr:["دقيق", "خميرة", "حليب", "سكر", "زيت", "دبس التمر أو عسل", "سمسم"], servingSize:"6 pieces", calories:360, protein:6, carbs:55, fat:13, fiber:2, sugar:22, sodium:180, potassium:140, calcium:60, iron:1.5, magnesium:20, vitaminC:0, vitaminA:30, vitaminD:0.5, vitaminB12:0.4, folate:35},
+  {key:"kunafa", name:"Kunafa", ar:"كنافة", aliases:["kunafa","knafeh","kunafah","كنافة","كنافه","كنافة نابلسية"], description:"A Middle Eastern dessert made with shredded pastry or semolina, sweet cheese or cream, syrup and sometimes pistachios.", arDescription:"حلوى شرق أوسطية من عجينة شعرية أو السميد مع الجبن الحلو أو القشطة والقطر وأحياناً الفستق.", ingredients:["Kataifi pastry", "Sweet cheese", "Butter or ghee", "Sugar syrup", "Pistachios"], ingredientsAr:["عجينة كنافة", "جبن حلو", "زبدة أو سمن", "قطر", "فستق"], servingSize:"1 slice", calories:450, protein:9, carbs:55, fat:22, fiber:2, sugar:30, sodium:300, potassium:180, calcium:170, iron:1.4, magnesium:25, vitaminC:0, vitaminA:130, vitaminD:0.5, vitaminB12:0.8, folate:25},
+  {key:"baklava", name:"Baklava", ar:"بقلاوة", aliases:["baklava","بقلاوة"], description:"Layered filo pastry filled with nuts and baked with butter, then finished with sweet syrup.", arDescription:"طبقات من عجينة الفيلو محشوة بالمكسرات ومخبوزة مع الزبدة ثم تغطى بالقطر الحلو.", ingredients:["Filo pastry", "Pistachios or walnuts", "Butter", "Sugar syrup", "Lemon"], ingredientsAr:["عجينة فيلو", "فستق أو جوز", "زبدة", "قطر", "ليمون"], servingSize:"2 pieces", calories:300, protein:5, carbs:34, fat:17, fiber:2, sugar:20, sodium:110, potassium:110, calcium:35, iron:1.2, magnesium:25, vitaminC:1, vitaminA:100, vitaminD:0.2, vitaminB12:0.1, folate:20},
+  {key:"arabic bread", name:"Arabic Bread / Khubz", ar:"خبز عربي", aliases:["arabic bread","khubz","pita","pitta","خبز عربي","خبز لبناني"], description:"Round flatbread commonly served with hummus, grilled meats, salads and other Middle Eastern dishes.", arDescription:"خبز مسطح دائري يقدم عادة مع الحمص واللحوم المشوية والسلطات والأطباق الشرق أوسطية.", ingredients:["Wheat flour", "Water", "Yeast", "Salt"], ingredientsAr:["دقيق القمح", "ماء", "خميرة", "ملح"], servingSize:"1 medium piece", calories:170, protein:6, carbs:35, fat:1.5, fiber:2, sugar:1, sodium:300, potassium:90, calcium:55, iron:1.8, magnesium:20, vitaminC:0, vitaminA:0, vitaminD:0, vitaminB12:0, folate:55},
+  {key:"dates", name:"Dates", ar:"تمر", aliases:["dates","date fruit","تمر","تمور"], description:"Naturally sweet Middle Eastern fruit, commonly eaten fresh or dried and used in desserts and drinks.", arDescription:"فاكهة شرق أوسطية حلوة طبيعياً تؤكل طازجة أو مجففة وتستخدم في الحلويات والمشروبات.", ingredients:["Dates"], ingredientsAr:["تمر"], servingSize:"3 dates", calories:200, protein:1.5, carbs:53, fat:0.2, fiber:5, sugar:45, sodium:2, potassium:500, calcium:45, iron:1.2, magnesium:40, vitaminC:0.5, vitaminA:5, vitaminD:0, vitaminB12:0, folate:18},
+  {key:"mixed grill", name:"Middle Eastern Mixed Grill", ar:"مشاوي مشكلة", aliases:["mixed grill","arabic mixed grill","mixed kebab","مشاوي مشكلة","مشاوي عربية"], description:"A platter of grilled meat and chicken such as kebab, shish tawook and kofta, often served with bread, salad and dips.", arDescription:"طبق من اللحوم والدجاج المشوي مثل الكباب وشيش طاووق والكفتة ويقدم غالباً مع الخبز والسلطة والغموس.", ingredients:["Chicken", "Beef or lamb", "Onion", "Parsley", "Garlic", "Spices", "Olive oil", "Arabic bread", "Salad"], ingredientsAr:["دجاج", "لحم بقري أو ضأن", "بصل", "بقدونس", "ثوم", "بهارات", "زيت الزيتون", "خبز عربي", "سلطة"], servingSize:"1 platter", calories:680, protein:55, carbs:28, fat:39, fiber:4, sugar:5, sodium:850, potassium:700, calcium:90, iron:5.0, magnesium:55, vitaminC:12, vitaminA:90, vitaminD:0.7, vitaminB12:4.0, folate:65}
+];
+
+function normalizeFoodSearchText(value){
+  return String(value||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[ًٌٍَُِّْـ]/g,"").replace(/[^a-z0-9\\u0600-\\u06ff\\s]/g," ").replace(/\\s+/g," ").trim();
+}
+
+function localMiddleEasternMatches(query){
+  const q=normalizeFoodSearchText(query);
+  if(!q) return [];
+  return MIDDLE_EASTERN_DATABASE.filter(food=>{
+    const hay=[food.key,food.name,food.ar,...food.aliases].map(normalizeFoodSearchText).join(" ");
+    return hay.includes(q) || q.split(" ").filter(Boolean).some(token=>token.length>1 && hay.includes(token));
+  }).slice(0,12);
+}
+
+function localDatabaseFood(food){
+  return {
+    source:"Middle Eastern / UAE Food Database",
+    name:food.name,
+    foodName:food.name,
+    foodNameArabic:food.ar,
+    description:food.description,
+    descriptionArabic:food.arDescription,
+    servingSize:food.servingSize,
+    calories:food.calories, protein:food.protein, carbs:food.carbs, fat:food.fat,
+    fiber:food.fiber, sugar:food.sugar, sodium:food.sodium, potassium:food.potassium,
+    calcium:food.calcium, iron:food.iron, magnesium:food.magnesium, vitaminC:food.vitaminC,
+    vitaminA:food.vitaminA, vitaminD:food.vitaminD, vitaminB12:food.vitaminB12, folate:food.folate,
+    ingredients:food.ingredients,
+    ingredientsArabic:food.ingredientsAr
+  };
+}
+
+function renderDatabaseItem(food, type="local"){
+  const item=document.createElement("div");
+  item.className="food-item";
+  const isAr=currentLanguage==="ar";
+  const name=isAr?(food.foodNameArabic||food.name||food.foodName):(food.foodName||food.name||"Unknown food");
+  const description=isAr?(food.descriptionArabic||food.description||""):(food.description||"");
+  const ingredients=isAr?(food.ingredientsArabic||food.ingredients||[]): (food.ingredients||[]);
+  const ingredientText=ingredients.length?ingredients.join(" • "):"";
+  const source=type==="local"?(isAr?"🍽️ أطعمة شرق أوسطية وخليجية / إماراتية":"🍽️ Middle Eastern & Gulf / UAE food"):(food.brands||"Open Food Facts");
+  const payload={...food,name:food.foodName||food.name,description,descriptionArabic:food.descriptionArabic,ingredients,ingredientsArabic:food.ingredientsArabic,calories:Number(food.calories)||0,protein:Number(food.protein)||0,carbs:Number(food.carbs)||0,fat:Number(food.fat)||0,fiber:Number(food.fiber)||0,sugar:Number(food.sugar)||0,sodium:Number(food.sodium)||0,potassium:Number(food.potassium)||0,calcium:Number(food.calcium)||0,iron:Number(food.iron)||0,magnesium:Number(food.magnesium)||0,vitaminC:Number(food.vitaminC)||0,vitaminA:Number(food.vitaminA)||0,vitaminD:Number(food.vitaminD)||0,vitaminB12:Number(food.vitaminB12)||0,folate:Number(food.folate)||0,servingSize:food.servingSize||"100 g"};
+  item.innerHTML=`<div style="flex:1;min-width:0"><div class="food-item-name">${escapeHTML(name)}</div><div class="food-item-small">${escapeHTML(source)}</div><div class="food-item-small" style="margin-top:7px"><strong>${isAr?"وصف الوجبة":"Meal Description"}:</strong> ${escapeHTML(description)}</div><div class="food-item-small" style="margin-top:5px"><strong>${isAr?"المكونات":"Ingredients"}:</strong> ${escapeHTML(ingredientText|| (isAr?"غير متوفرة":"Not provided by the database"))}</div><div class="food-item-small" style="margin-top:5px">${number(payload.calories)} kcal • ${number(payload.protein)} g ${isAr?"بروتين":"protein"} • ${escapeHTML(payload.servingSize)}</div></div><button class="btn btn-secondary" type="button">+</button>`;
+  item.querySelector("button").addEventListener("click",()=>addDatabaseFood(payload));
+  return item;
+}
+
 async function searchFood() {
+  const query=document.getElementById("foodSearch").value.trim();
+  if(!query) return;
+  setStatus("databaseStatus",currentLanguage==="ar"?"جاري البحث في قاعدة الطعام...":"Searching food database...","loading");
+  const list=document.getElementById("foodList");
+  list.innerHTML="";
 
-  const query =
-    document
-      .getElementById("foodSearch")
-      .value
-      .trim();
+  const localMatches=localMiddleEasternMatches(query);
+  localMatches.forEach(food=>list.appendChild(renderDatabaseItem(localDatabaseFood(food),"local")));
 
-  if (!query) return;
-
-  setStatus(
-    "databaseStatus",
-    "Searching food database...",
-    "loading"
-  );
-
-  const list =
-    document.getElementById("foodList");
-
-  list.innerHTML = "";
-
-  try {
-
-    const url =
-      "https://world.openfoodfacts.org/cgi/search.pl" +
-      "?search_terms=" +
-      encodeURIComponent(query) +
-      "&search_simple=1" +
-      "&action=process" +
-      "&json=1" +
-      "&page_size=20";
-
-    const response =
-      await fetch(url);
-
-    if (!response.ok) {
-      throw new Error(
-        "Food database request failed."
-      );
-    }
-
-    const data =
-      await response.json();
-
-    const products =
-      data.products || [];
-
-    if (!products.length) {
-
-      list.innerHTML =
-        "<p>No foods found.</p>";
-
-      setStatus(
-        "databaseStatus",
-        "No foods found.",
-        "success"
-      );
-
-      return;
-
-    }
-
-    products.forEach(product => {
-      const item = document.createElement("div");
-      item.className = "food-item";
-
-      const name = product.product_name || product.generic_name || "Unknown food";
-      const brand = product.brands || "";
-      const ingredientsText = getProductIngredients(product);
-      const mealDescription = buildMealDescription(product, ingredientsText);
-      const calories = product.nutriments?.["energy-kcal_100g"];
-      const protein = product.nutriments?.proteins_100g;
-      const carbs = product.nutriments?.carbohydrates_100g;
-      const fat = product.nutriments?.fat_100g;
-      const fiber = product.nutriments?.fiber_100g;
-      const sugar = product.nutriments?.sugars_100g;
-      const sodium = product.nutriments?.sodium_100g;
-
-      item.innerHTML = `
-        <div style="flex:1;min-width:0">
-          <div class="food-item-name">${escapeHTML(name)}</div>
-          ${brand ? `<div class="food-item-small">${escapeHTML(brand)}</div>` : ""}
-          <div class="food-item-small">${escapeHTML(currentLanguage === "ar" ? "قاعدة بيانات الطعام" : "Food Database")}</div>
-          <div class="food-item-details">
-            <strong>${escapeHTML(t("ingredientsMealDescription"))}</strong>
-            <div class="food-item-ingredients"><b>${escapeHTML(t("ingredients"))}:</b> ${escapeHTML(ingredientsText || t("noIngredients"))}</div>
-            <div class="food-item-description"><b>${escapeHTML(t("mealDescription"))}:</b> ${escapeHTML(mealDescription)}</div>
-          </div>
-        </div>
-        <button class="btn btn-secondary" onclick='addDatabaseFood(${JSON.stringify({
-          name,
-          ingredients: ingredientsText,
-          description: mealDescription,
-          calories: calories || 0,
-          protein: protein || 0,
-          carbs: carbs || 0,
-          fat: fat || 0,
-          fiber: fiber || 0,
-          sugar: sugar || 0,
-          sodium: sodium || 0
-        }).replace(/'/g, "&#39;")})'>+</button>
-      `;
+  try{
+    const url="https://world.openfoodfacts.org/cgi/search.pl?search_terms="+encodeURIComponent(query)+"&search_simple=1&action=process&json=1&page_size=12";
+    const response=await fetch(url);
+    if(!response.ok) throw new Error("Food database request failed.");
+    const data=await response.json();
+    const products=(data.products||[]).filter(p=>p.product_name);
+    products.forEach(product=>{
+      const n=product.nutriments||{};
+      const item=renderDatabaseItem({
+        source:"Open Food Facts",
+        name:product.product_name,
+        foodName:product.product_name,
+        foodNameArabic:product.product_name_ar||product.product_name_en||product.product_name,
+        brands:product.brands||"",
+        description:[product.brands,product.categories].filter(Boolean).join(" • ")||"Food product from Open Food Facts.",
+        ingredients:product.ingredients_text?product.ingredients_text.split(/[,;]+/).map(x=>x.trim()).filter(Boolean).slice(0,20):[],
+        ingredientsArabic:product.ingredients_text_ar?product.ingredients_text_ar.split(/[,;]+/).map(x=>x.trim()).filter(Boolean).slice(0,20):[],
+        calories:n["energy-kcal_100g"],protein:n.proteins_100g,carbs:n.carbohydrates_100g,fat:n.fat_100g,fiber:n.fiber_100g,sugar:n.sugars_100g,sodium:n.sodium_100g,potassium:n.potassium_100g,calcium:n.calcium_100g,iron:n.iron_100g,magnesium:n.magnesium_100g,vitaminC:n["vitamin-c_100g"],vitaminA:n["vitamin-a_100g"],vitaminD:n["vitamin-d_100g"],vitaminB12:n["vitamin-b12_100g"],folate:n["vitamin-b9_100g"],servingSize:product.serving_size||"100 g"
+      },"off");
       list.appendChild(item);
     });
 
-    setStatus(
-      "databaseStatus",
-      "Food database loaded.",
-      "success"
-    );
-
-  } catch(error) {
-
-    setStatus(
-      "databaseStatus",
-      error.message ||
-      "Food database search failed.",
-      "error"
-    );
-
+    if(!localMatches.length && !products.length){
+      list.innerHTML=`<p>${currentLanguage==="ar"?"لم يتم العثور على طعام. جربي اسماً مثل شاورما أو كبسة أو حمص.":"No foods found. Try shawarma, kabsa, hummus, machboos or falafel."}</p>`;
+    } else {
+      setStatus("databaseStatus",currentLanguage==="ar"?`تم العثور على ${localMatches.length} أطعمة شرق أوسطية/خليجية بالإضافة إلى نتائج قاعدة المنتجات.`:`Found ${localMatches.length} Middle Eastern/Gulf foods plus food database results.` ,"success");
+    }
+  }catch(error){
+    if(!localMatches.length){
+      setStatus("databaseStatus",error.message||"Food database search failed.","error");
+    }else{
+      setStatus("databaseStatus",currentLanguage==="ar"?"تم عرض الأطعمة الشرق أوسطية. قاعدة المنتجات غير متاحة حالياً.":"Middle Eastern foods are shown. The product database is temporarily unavailable.","success");
+    }
   }
-
 }
 
-
-function addDatabaseFood(food) {
-  const meals = getMeals();
-  const meal = {
-    id: Date.now(),
-    date: new Date().toISOString(),
-    foodName: food.name,
-    calories: Number(food.calories) || 0,
-    protein: Number(food.protein) || 0,
-    carbs: Number(food.carbs) || 0,
-    fat: Number(food.fat) || 0,
-    fiber: Number(food.fiber) || 0,
-    sugar: Number(food.sugar) || 0,
-    sodium: Number(food.sodium) || 0,
-    potassium: Number(food.potassium) || 0,
-    calcium: Number(food.calcium) || 0,
-    iron: Number(food.iron) || 0,
-    magnesium: Number(food.magnesium) || 0,
-    vitaminC: Number(food.vitaminC) || 0,
-    vitaminA: Number(food.vitaminA) || 0,
-    vitaminD: Number(food.vitaminD) || 0,
-    vitaminB12: Number(food.vitaminB12) || 0,
-    folate: Number(food.folate) || 0,
-    servingSize: "100 g",
-    ingredients: food.ingredients || "",
-    description: food.description || ""
-  };
-
-  meals.unshift(meal);
-  localStorage.setItem(STORAGE.meals, JSON.stringify(meals));
+function addDatabaseFood(food){
+  const meals=getMeals();
+  meals.unshift({id:Date.now(),date:new Date().toISOString(),foodName:food.name||food.foodName||"Food",foodNameArabic:food.foodNameArabic||food.name||"Food",description:food.description||"",descriptionArabic:food.descriptionArabic||"",ingredients:Array.isArray(food.ingredients)?food.ingredients:[],ingredientsArabic:Array.isArray(food.ingredientsArabic)?food.ingredientsArabic:[],calories:Number(food.calories)||0,protein:Number(food.protein)||0,carbs:Number(food.carbs)||0,fat:Number(food.fat)||0,fiber:Number(food.fiber)||0,sugar:Number(food.sugar)||0,sodium:Number(food.sodium)||0,potassium:Number(food.potassium)||0,calcium:Number(food.calcium)||0,iron:Number(food.iron)||0,magnesium:Number(food.magnesium)||0,vitaminC:Number(food.vitaminC)||0,vitaminA:Number(food.vitaminA)||0,vitaminD:Number(food.vitaminD)||0,vitaminB12:Number(food.vitaminB12)||0,folate:Number(food.folate)||0,servingSize:food.servingSize||"100 g",source:food.source||"Food Database"});
+  localStorage.setItem(STORAGE.meals,JSON.stringify(meals));
   updateDashboard();
-  alert(currentLanguage === "ar" ? "تمت إضافة الطعام مع المكونات ووصف الوجبة." : "Food added with ingredients and meal description.");
+  renderHistory();
+  alert(currentLanguage==="ar"?"تمت إضافة الطعام مع المكونات والوصف.":"Food added with ingredients and meal description.");
 }
 
-function t(key) {
-  return translations[currentLanguage]?.[key] || translations.en[key] || key;
-}
-
-function getProductIngredients(product) {
-  const raw = currentLanguage === "ar"
-    ? (product.ingredients_text_ar || product.ingredients_text_en || product.ingredients_text || "")
-    : (product.ingredients_text_en || product.ingredients_text || product.ingredients_text_ar || "");
-  if (!raw) return "";
-  return String(raw).replace(/\s+/g, " ").trim();
-}
-
-function cleanFoodNameForDescription(name) {
-  return String(name || "food").replace(/\s+/g, " ").trim();
-}
-
-function buildMealDescription(product, ingredientsText) {
-  const name = cleanFoodNameForDescription(
-    currentLanguage === "ar"
-      ? (product.product_name_ar || product.product_name || product.generic_name || "الطعام")
-      : (product.product_name_en || product.product_name || product.generic_name || "food")
-  );
-  if (ingredientsText) {
-    return currentLanguage === "ar"
-      ? `وجبة/منتج باسم ${name}، وتحتوي حسب بيانات قاعدة الطعام على: ${ingredientsText}.`
-      : `${name} is a food/product described by the database ingredients: ${ingredientsText}.`;
-  }
-  const categories = currentLanguage === "ar"
-    ? (product.categories_tags || []).map(x => String(x).replace(/^en:/, "").replace(/-/g, " ")).slice(0, 4).join("، ")
-    : (product.categories_tags || []).map(x => String(x).replace(/^en:/, "").replace(/-/g, " ")).slice(0, 4).join(", ");
-  return categories
-    ? (currentLanguage === "ar" ? `${name}، مصنف ضمن ${categories}.` : `${name}, categorized in ${categories}.`)
-    : (currentLanguage === "ar" ? `وصف ${name} يعتمد على معلومات المنتج المتاحة في قاعدة الطعام.` : `Description for ${name} is based on the product information available in the food database.`);
-}
 
 /* =========================================================
    PROFILE
@@ -3681,16 +3561,12 @@ function renderHistory() {
           >
 
             ${number(meal.calories)} kcal
+
             • ${number(meal.protein)}g protein
+
             • ${number(meal.carbs)}g carbs
+
             • ${number(meal.fat)}g fat
-          </div>
-          ${(meal.ingredients || meal.description) ? `
-            <div class="food-item-details" style="margin-top:12px">
-              <strong>${escapeHTML(t("ingredientsMealDescription"))}</strong>
-              ${meal.ingredients ? `<div class="food-item-ingredients"><b>${escapeHTML(t("ingredients"))}:</b> ${escapeHTML(Array.isArray(meal.ingredients) ? meal.ingredients.join(", ") : meal.ingredients)}</div>` : ""}
-              ${meal.description ? `<div class="food-item-description"><b>${escapeHTML(t("mealDescription"))}:</b> ${escapeHTML(meal.description)}</div>` : ""}
-            </div>` : ""}
 
           </div>
 
