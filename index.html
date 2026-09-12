@@ -1323,11 +1323,22 @@ button {
   style="display:none"
 >
 
-<h2>
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;">
+<h2 style="margin:0">
   ✨ AI Analysis
 </h2>
 
-<div id="profileAnalysis"></div>
+<button
+  id="saveProfileAnalysis"
+  class="btn btn-primary"
+  type="button"
+  disabled
+>
+  💾 <span data-i18n="saveProfileAnalysis">Save Profile Analysis</span>
+</button>
+</div>
+
+<div id="profileAnalysis" style="margin-top:16px"></div>
 
 </div>
 
@@ -1385,8 +1396,11 @@ button {
 
 const STORAGE = {
   profile: "foodai_profile",
-  meals: "foodai_meals"
+  meals: "foodai_meals",
+  profileAnalysis: "foodai_profile_analysis"
 };
+
+let currentProfileAnalysis = null;
 
 let currentLanguage =
   localStorage.getItem("foodai_language") || "en";
@@ -1568,6 +1582,12 @@ const translations = {
     analyzeProfile:
       "✨ AI Profile Analysis",
 
+    saveProfileAnalysis:
+      "Save Profile Analysis",
+
+    analysisSaved:
+      "Profile analysis saved.",
+
     mealHistory:
       "Meal History"
 
@@ -1740,6 +1760,12 @@ const translations = {
 
     analyzeProfile:
       "✨ تحليل الملف بالذكاء الاصطناعي",
+
+    saveProfileAnalysis:
+      "حفظ تحليل الملف الشخصي",
+
+    analysisSaved:
+      "تم حفظ تحليل الملف الشخصي.",
 
     mealHistory:
       "سجل الوجبات"
@@ -2865,6 +2891,13 @@ document
     analyzeProfile
   );
 
+document
+  .getElementById("saveProfileAnalysis")
+  .addEventListener(
+    "click",
+    saveProfileAnalysis
+  );
+
 
 async function analyzeProfile() {
 
@@ -2925,8 +2958,10 @@ async function analyzeProfile() {
       result.message;
 
     if (analysisText && typeof analysisText === "string") {
+      currentProfileAnalysis = { type: "text", content: analysisText, savedAt: new Date().toISOString() };
       renderProfileAnalysisText(analysisText);
     } else if (result.data) {
+      currentProfileAnalysis = { type: "data", content: result.data, savedAt: new Date().toISOString() };
       renderProfileAnalysis(result.data);
       saveAnalyzedGoals({
         calories: result.data.calorieTarget,
@@ -3147,6 +3182,8 @@ function renderProfileAnalysisText(text) {
   const box = document.getElementById("profileAI");
   const content = document.getElementById("profileAnalysis");
   box.style.display = "block";
+  const saveButton = document.getElementById("saveProfileAnalysis");
+  if (saveButton) saveButton.disabled = false;
   content.innerHTML = `
     <div class="ai-box">
       <h3>${currentLanguage === "ar" ? "تحليل الملف" : "Profile Analysis"}</h3>
@@ -3166,6 +3203,9 @@ function renderProfileAnalysis(data) {
 
   box.style.display =
     "block";
+
+  const saveButton = document.getElementById("saveProfileAnalysis");
+  if (saveButton) saveButton.disabled = false;
 
   content.innerHTML = `
 
@@ -3255,6 +3295,58 @@ function renderProfileAnalysis(data) {
 
   `;
 
+}
+
+
+function saveProfileAnalysis() {
+  if (!currentProfileAnalysis) {
+    showToast(currentLanguage === "ar" ? "لا يوجد تحليل لحفظه." : "There is no profile analysis to save.");
+    return;
+  }
+
+  const saved = {
+    ...currentProfileAnalysis,
+    savedAt: new Date().toISOString(),
+    language: currentLanguage,
+    profile: getProfileFromForm()
+  };
+
+  localStorage.setItem(STORAGE.profileAnalysis, JSON.stringify(saved));
+
+  const storedProfile = getProfile() || {};
+  storedProfile.savedProfileAnalysis = saved;
+  localStorage.setItem(STORAGE.profile, JSON.stringify(storedProfile));
+
+  showToast(t("analysisSaved"));
+}
+
+
+function restoreSavedProfileAnalysis() {
+  try {
+    const raw = localStorage.getItem(STORAGE.profileAnalysis);
+    if (!raw) return;
+
+    const saved = JSON.parse(raw);
+    if (!saved || !saved.content) return;
+
+    currentProfileAnalysis = saved;
+
+    if (saved.type === "text") {
+      renderProfileAnalysisText(saved.content);
+    } else if (saved.type === "data") {
+      renderProfileAnalysis(saved.content);
+    }
+
+    setStatus(
+      "profileStatus",
+      currentLanguage === "ar"
+        ? "تم استعادة تحليل الملف المحفوظ."
+        : "Saved profile analysis restored.",
+      "success"
+    );
+  } catch (error) {
+    console.warn("Could not restore saved profile analysis.", error);
+  }
 }
 
 
@@ -3991,6 +4083,8 @@ updateDashboard();
 
 renderHistory();
 
+
+restoreSavedProfileAnalysis();
 </script>
 
 </body>
