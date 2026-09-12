@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
@@ -10,162 +9,631 @@
 
 <style>
 *{box-sizing:border-box}
+
 :root{
---primary:#6d5dfc;--primary2:#8b5cf6;--pink:#ec4899;
---green:#16a34a;--orange:#f59e0b;--red:#ef4444;
---blue:#2563eb;--bg:#f7f7fb;--card:#fff;--text:#18181b;
---muted:#71717a;--border:#e4e4e7;--shadow:0 12px 35px rgba(0,0,0,.08)
+--primary:#6d5dfc;
+--primary2:#8b5cf6;
+--pink:#ec4899;
+--green:#16a34a;
+--orange:#f59e0b;
+--red:#ef4444;
+--blue:#2563eb;
+--bg:#f7f7fb;
+--card:#fff;
+--text:#18181b;
+--muted:#71717a;
+--border:#e4e4e7;
+--shadow:0 12px 35px rgba(0,0,0,.08)
 }
+
 body{
-margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+margin:0;
+font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 background:linear-gradient(135deg,#f7f5ff 0%,#fff 45%,#fff5fb 100%);
 color:var(--text)
 }
+
 button,input,select{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.6;cursor:not-allowed}
-.app{max-width:1200px;margin:auto;padding:18px}
+
+.app{
+max-width:1200px;
+margin:auto;
+padding:18px
+}
 
 .header{
 background:linear-gradient(135deg,#6d5dfc,#8b5cf6,#ec4899);
-color:#fff;border-radius:28px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px
+color:#fff;
+border-radius:28px;
+padding:22px;
+box-shadow:var(--shadow);
+margin-bottom:18px
 }
-.header-top{display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-size:28px;font-weight:900}
-.tagline{opacity:.88;font-size:13px;margin-top:3px}
-.lang{border:0;border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.2);color:#fff}
+
+.header-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px
+}
+
+.logo{
+font-size:28px;
+font-weight:900
+}
+
+.tagline{
+opacity:.88;
+font-size:13px;
+margin-top:3px
+}
+
+.lang{
+border:0;
+border-radius:14px;
+padding:10px 14px;
+background:rgba(255,255,255,.2);
+color:#fff
+}
+
 .lang option{color:#111}
 
-.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}
-.nav button{border:1px solid var(--border);background:#fff;border-radius:16px;padding:12px 8px;color:var(--muted);font-weight:700}
-.nav button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.nav{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:8px;
+margin-bottom:18px
+}
+
+.nav button{
+border:1px solid var(--border);
+background:#fff;
+border-radius:16px;
+padding:12px 8px;
+color:var(--muted);
+font-weight:700
+}
+
+.nav button.active{
+background:var(--primary);
+color:#fff;
+border-color:var(--primary)
+}
 
 .page{display:none}
 .page.active{display:block}
 
 .card{
-background:var(--card);border:1px solid var(--border);border-radius:22px;
-padding:20px;box-shadow:var(--shadow);margin-bottom:18px
+background:var(--card);
+border:1px solid var(--border);
+border-radius:22px;
+padding:20px;
+box-shadow:var(--shadow);
+margin-bottom:18px
 }
+
 .card h2,.card h3{margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.stat{padding:18px;border-radius:20px;background:#fafafa;border:1px solid var(--border)}
-.stat-value{font-size:25px;font-weight:900}
-.stat-label{color:var(--muted);font-size:13px;margin-top:5px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:14px
+}
+
+.stat{
+padding:18px;
+border-radius:20px;
+background:#fafafa;
+border:1px solid var(--border)
+}
+
+.stat-value{
+font-size:25px;
+font-weight:900
+}
+
+.stat-label{
+color:var(--muted);
+font-size:13px;
+margin-top:5px
+}
 
 .upload{
-border:2px dashed #c4b5fd;border-radius:22px;padding:35px 20px;text-align:center;background:#faf8ff
+border:2px dashed #c4b5fd;
+border-radius:22px;
+padding:35px 20px;
+text-align:center;
+background:#faf8ff
 }
+
 .upload-icon{font-size:52px}
+
 .upload input{display:none}
+
 .upload-label{
-display:inline-block;background:var(--primary);color:#fff;padding:13px 20px;
-border-radius:15px;font-weight:800;margin-top:12px
+display:inline-block;
+background:var(--primary);
+color:#fff;
+padding:13px 20px;
+border-radius:15px;
+font-weight:800;
+margin-top:12px
 }
-.preview{width:100%;max-height:380px;object-fit:contain;border-radius:20px;margin-top:18px;display:none}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
-.btn{border:0;border-radius:15px;padding:13px 18px;font-weight:800}
-.btn-primary{background:var(--primary);color:#fff}
-.btn-secondary{background:#f4f4f5;color:#18181b}
-.btn-green{background:var(--green);color:#fff}
+
+.preview{
+width:100%;
+max-height:380px;
+object-fit:contain;
+border-radius:20px;
+margin-top:18px;
+display:none
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:15px
+}
+
+.btn{
+border:0;
+border-radius:15px;
+padding:13px 18px;
+font-weight:800
+}
+
+.btn-primary{
+background:var(--primary);
+color:#fff
+}
+
+.btn-secondary{
+background:#f4f4f5;
+color:#18181b
+}
+
+.btn-green{
+background:var(--green);
+color:#fff
+}
+
+.btn-danger{
+background:#fee2e2;
+color:#991b1b
+}
 
 .result{display:none}
-.food-title{font-size:28px;font-weight:900}
-.confidence{color:var(--muted);font-size:13px}
-.nutrition{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
-.nutrient{background:#fafafa;border:1px solid var(--border);padding:15px;border-radius:16px}
-.nutrient strong{display:block;font-size:20px}
-.nutrient span{color:var(--muted);font-size:12px}
 
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.field label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
-.field input,.field select{
-width:100%;border:1px solid var(--border);border-radius:14px;padding:13px;background:#fff
+.food-title{
+font-size:28px;
+font-weight:900
 }
 
-.search-row{display:flex;gap:10px}
-.search-row input{flex:1;padding:14px;border:1px solid var(--border);border-radius:14px}
+.confidence{
+color:var(--muted);
+font-size:13px
+}
+
+.nutrition{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:10px;
+margin-top:18px
+}
+
+.nutrient{
+background:#fafafa;
+border:1px solid var(--border);
+padding:15px;
+border-radius:16px
+}
+
+.nutrient strong{
+display:block;
+font-size:20px
+}
+
+.nutrient span{
+color:var(--muted);
+font-size:12px
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px
+}
+
+.field label{
+display:block;
+font-size:13px;
+font-weight:800;
+margin-bottom:6px
+}
+
+.field input,
+.field select{
+width:100%;
+border:1px solid var(--border);
+border-radius:14px;
+padding:13px;
+background:#fff
+}
+
+.search-row{
+display:flex;
+gap:10px
+}
+
+.search-row input{
+flex:1;
+padding:14px;
+border:1px solid var(--border);
+border-radius:14px
+}
 
 .food-item{
-border:1px solid var(--border);padding:15px;border-radius:17px;margin-top:10px;
-display:flex;justify-content:space-between;gap:12px;align-items:center
+border:1px solid var(--border);
+padding:15px;
+border-radius:17px;
+margin-top:10px;
+display:flex;
+justify-content:space-between;
+gap:12px;
+align-items:center
 }
-.food-item-name{font-weight:900}
-.food-item-small{font-size:12px;color:var(--muted)}
 
-.bmi{text-align:center;padding:25px;border-radius:22px;background:linear-gradient(135deg,#ede9fe,#fce7f3)}
-.bmi-number{font-size:48px;font-weight:900}
+.food-item-name{
+font-weight:900
+}
 
-.ai-box{border-radius:20px;padding:20px;background:#faf8ff;border:1px solid #ddd6fe}
-.ai-list{padding-left:20px}
-[dir="rtl"] .ai-list{padding-right:20px;padding-left:0}
+.food-item-small{
+font-size:12px;
+color:var(--muted)
+}
 
-.meal{padding:16px;border:1px solid var(--border);border-radius:17px;margin-bottom:10px}
-.meal-top{display:flex;justify-content:space-between;gap:10px}
-.meal-name{font-weight:900}
-.delete{border:0;background:#fee2e2;color:#b91c1c;border-radius:10px;padding:6px 9px}
+.bmi{
+text-align:center;
+padding:25px;
+border-radius:22px;
+background:linear-gradient(135deg,#ede9fe,#fce7f3)
+}
 
-.status{margin-top:14px;padding:12px;border-radius:13px;display:none}
+.bmi-number{
+font-size:48px;
+font-weight:900
+}
+
+.ai-box{
+border-radius:20px;
+padding:20px;
+background:#faf8ff;
+border:1px solid #ddd6fe
+}
+
+.ai-list{
+padding-left:20px
+}
+
+[dir="rtl"] .ai-list{
+padding-right:20px;
+padding-left:0
+}
+
+.meal{
+padding:16px;
+border:1px solid var(--border);
+border-radius:17px;
+margin-bottom:10px
+}
+
+.meal-top{
+display:flex;
+justify-content:space-between;
+gap:10px
+}
+
+.meal-name{
+font-weight:900
+}
+
+.delete{
+border:0;
+background:#fee2e2;
+color:#b91c1c;
+border-radius:10px;
+padding:6px 9px
+}
+
+.status{
+margin-top:14px;
+padding:12px;
+border-radius:13px;
+display:none
+}
+
 .status.show{display:block}
 .status.error{background:#fee2e2;color:#991b1b}
 .status.success{background:#dcfce7;color:#166534}
 .status.loading{background:#ede9fe;color:#5b21b6}
 
-.goals-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.goal-card{border:1px solid var(--border);border-radius:20px;padding:17px;background:linear-gradient(135deg,#faf8ff,#fff)}
-.goal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.goals-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:14px
+}
+
+.goal-card{
+border:1px solid var(--border);
+border-radius:20px;
+padding:17px;
+background:linear-gradient(135deg,#faf8ff,#fff)
+}
+
+.goal-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-bottom:10px
+}
+
 .goal-icon{font-size:25px}
-.goal-title{font-weight:900;font-size:14px;flex:1}
-.goal-progress-text{color:var(--muted);font-size:12px;font-weight:700;margin-top:7px}
-.progress{height:9px;background:#eeeef3;border-radius:99px;overflow:hidden}
-.progress-bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--pink));transition:width .3s ease}
+
+.goal-title{
+font-weight:900;
+font-size:14px;
+flex:1
+}
+
+.goal-progress-text{
+color:var(--muted);
+font-size:12px;
+font-weight:700;
+margin-top:7px
+}
+
+.progress{
+height:9px;
+background:#eeeef3;
+border-radius:99px;
+overflow:hidden
+}
+
+.progress-bar{
+height:100%;
+width:0;
+border-radius:99px;
+background:linear-gradient(90deg,var(--primary),var(--pink));
+transition:width .3s ease
+}
+
+/* NEW */
+
+.serving-box{
+margin-top:20px;
+padding:18px;
+border-radius:20px;
+background:linear-gradient(135deg,#f5f3ff,#fff);
+border:1px solid #ddd6fe
+}
+
+.serving-row{
+display:grid;
+grid-template-columns:1fr 130px;
+gap:10px;
+align-items:end
+}
+
+.serving-buttons{
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+margin-top:10px
+}
+
+.serving-buttons button{
+border:1px solid var(--border);
+background:#fff;
+border-radius:10px;
+padding:7px 11px;
+font-weight:700
+}
+
+.ingredients-box{
+margin-top:20px;
+padding:18px;
+border:1px solid var(--border);
+border-radius:20px;
+background:#fff
+}
+
+.ingredient-row{
+display:grid;
+grid-template-columns:minmax(0,1fr) 110px 90px 42px;
+gap:8px;
+margin-top:9px
+}
+
+.ingredient-row input,
+.ingredient-row select{
+width:100%;
+border:1px solid var(--border);
+border-radius:10px;
+padding:9px;
+background:#fff
+}
+
+.ingredient-remove{
+border:0;
+border-radius:10px;
+background:#fee2e2;
+color:#991b1b;
+font-weight:900
+}
+
+.ingredient-add{
+margin-top:10px
+}
+
+.database-detail{
+margin-top:12px;
+padding-top:12px;
+border-top:1px solid var(--border)
+}
+
+.badge{
+display:inline-block;
+padding:5px 9px;
+border-radius:999px;
+background:#ede9fe;
+color:#5b21b6;
+font-size:11px;
+font-weight:800
+}
+
+.small-note{
+font-size:12px;
+color:var(--muted);
+line-height:1.5
+}
 
 @media(max-width:800px){
+
 .app{padding:10px}
-.header{border-radius:20px;padding:17px}
-.nav{grid-template-columns:repeat(2,minmax(0,1fr))}
-.grid,.nutrition{grid-template-columns:repeat(2,minmax(0,1fr))}
-.form-grid{grid-template-columns:1fr}
-.search-row{flex-direction:column}
-.food-item{flex-direction:column;align-items:stretch}
-.goals-grid{grid-template-columns:1fr}
+
+.header{
+border-radius:20px;
+padding:17px
+}
+
+.nav{
+grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+.grid,
+.nutrition{
+grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+.form-grid{
+grid-template-columns:1fr
+}
+
+.search-row{
+flex-direction:column
+}
+
+.food-item{
+flex-direction:column;
+align-items:stretch
+}
+
+.goals-grid{
+grid-template-columns:1fr
+}
+
+.serving-row{
+grid-template-columns:1fr
+}
+
+.ingredient-row{
+grid-template-columns:1fr 1fr
+}
+
+.ingredient-row input:first-child{
+grid-column:1/-1
+}
+
+.ingredient-remove{
+height:42px
+}
+}
+
+@media(max-width:480px){
+
+.grid,
+.nutrition{
+grid-template-columns:1fr 1fr
+}
+
+.logo{
+font-size:23px
+}
+
+.card{
+padding:15px
+}
+
+.food-title{
+font-size:23px
+}
 }
 </style>
-
 </head>
 
 <body>
+
 <div class="app">
 
 <header class="header">
+
 <div class="header-top">
+
 <div>
 <div class="logo">🍎 FoodAI</div>
-<div class="tagline" data-i18n="tagline">AI Food & Nutrition Tracker</div>
+<div class="tagline" data-i18n="tagline">
+AI Food & Nutrition Tracker
+</div>
 </div>
 
 <select id="language" class="lang">
 <option value="en">English</option>
 <option value="ar">العربية</option>
 </select>
+
 </div>
 </header>
 
+
 <nav class="nav">
-<button class="active" data-page="dashboard" data-i18n="dashboard">Dashboard</button>
-<button data-page="scanner" data-i18n="scanner">Food Scanner</button>
-<button data-page="profile" data-i18n="profile">Profile</button>
-<button data-page="history" data-i18n="history">Meal History</button>
+
+<button class="active" data-page="dashboard" data-i18n="dashboard">
+Dashboard
+</button>
+
+<button data-page="scanner" data-i18n="scanner">
+Food Scanner
+</button>
+
+<button data-page="profile" data-i18n="profile">
+Profile
+</button>
+
+<button data-page="history" data-i18n="history">
+Meal History
+</button>
+
 </nav>
 
-<!-- DASHBOARD -->
+
+<!-- =====================================================
+DASHBOARD
+===================================================== -->
 
 <section id="dashboard" class="page active">
 
 <div class="card">
-<h2 data-i18n="dashboardTitle">Today's Nutrition</h2>
+
+<h2 data-i18n="dashboardTitle">
+Today's Nutrition
+</h2>
 
 <div class="grid">
+
 <div class="stat">
 <div id="dashCalories" class="stat-value">0</div>
 <div class="stat-label" data-i18n="calories">Calories</div>
@@ -185,153 +653,451 @@ display:flex;justify-content:space-between;gap:12px;align-items:center
 <div id="dashBMI" class="stat-value">--</div>
 <div class="stat-label" data-i18n="bmi">BMI</div>
 </div>
+
 </div>
 </div>
 
+
 <div class="card">
+
 <h2 data-i18n="yourGoals">Your Goals</h2>
+
 <p id="goalSummary" style="color:var(--muted);margin-top:-8px"></p>
 
 <div class="goals-grid">
 
 <div class="goal-card">
-<div class="goal-top"><div class="goal-icon">🔥</div><div class="goal-title" data-i18n="calorieGoal">Daily Calories</div></div>
-<div class="progress"><div id="goalCaloriesBar" class="progress-bar"></div></div>
-<div id="goalCaloriesText" class="goal-progress-text">0 / -- kcal</div>
+<div class="goal-top">
+<div class="goal-icon">🔥</div>
+<div class="goal-title" data-i18n="calorieGoal">Daily Calories</div>
+</div>
+<div class="progress">
+<div id="goalCaloriesBar" class="progress-bar"></div>
+</div>
+<div id="goalCaloriesText" class="goal-progress-text">
+0 / -- kcal
+</div>
 </div>
 
 <div class="goal-card">
-<div class="goal-top"><div class="goal-icon">💪</div><div class="goal-title" data-i18n="proteinGoal">Daily Protein</div></div>
-<div class="progress"><div id="goalProteinBar" class="progress-bar"></div></div>
-<div id="goalProteinText" class="goal-progress-text">0 / -- g</div>
+<div class="goal-top">
+<div class="goal-icon">💪</div>
+<div class="goal-title" data-i18n="proteinGoal">Daily Protein</div>
+</div>
+<div class="progress">
+<div id="goalProteinBar" class="progress-bar"></div>
+</div>
+<div id="goalProteinText" class="goal-progress-text">
+0 / -- g
+</div>
 </div>
 
 <div class="goal-card">
-<div class="goal-top"><div class="goal-icon">💧</div><div class="goal-title" data-i18n="waterGoal">Daily Water</div></div>
-<div class="progress"><div id="goalWaterBar" class="progress-bar"></div></div>
-<div id="goalWaterText" class="goal-progress-text">0 / -- L</div>
+<div class="goal-top">
+<div class="goal-icon">💧</div>
+<div class="goal-title" data-i18n="waterGoal">Daily Water</div>
+</div>
+<div class="progress">
+<div id="goalWaterBar" class="progress-bar"></div>
+</div>
+<div id="goalWaterText" class="goal-progress-text">
+0 / -- L
+</div>
 </div>
 
 <div class="goal-card">
-<div class="goal-top"><div class="goal-icon">⚖️</div><div class="goal-title" data-i18n="weightGoal">Weight Goal</div></div>
+<div class="goal-top">
+<div class="goal-icon">⚖️</div>
+<div class="goal-title" data-i18n="weightGoal">Weight Goal</div>
+</div>
 <div id="goalWeightText" class="goal-progress-text">--</div>
 <div id="goalWeightProgress" class="goal-progress-text"></div>
 </div>
 
 <div class="goal-card">
-<div class="goal-top"><div class="goal-icon">🎯</div><div class="goal-title" data-i18n="goalType">Goal Type</div></div>
+<div class="goal-top">
+<div class="goal-icon">🎯</div>
+<div class="goal-title" data-i18n="goalType">Goal Type</div>
+</div>
 <div id="goalTypeText" class="goal-progress-text">--</div>
 </div>
 
 <div class="goal-card">
-<div class="goal-top"><div class="goal-icon">📊</div><div class="goal-title" data-i18n="todayProgress">Today's Progress</div></div>
+<div class="goal-top">
+<div class="goal-icon">📊</div>
+<div class="goal-title" data-i18n="todayProgress">Today's Progress</div>
+</div>
 <div id="goalTodayText" class="goal-progress-text">0%</div>
 </div>
 
 </div>
 </div>
 
+
 <div class="card">
+
 <h2 data-i18n="quickActions">Quick Actions</h2>
+
 <div class="actions">
-<button class="btn btn-primary" onclick="showPage('scanner')" data-i18n="scanFood">📷 Scan Food</button>
-<button class="btn btn-secondary" onclick="showPage('scanner');setTimeout(()=>document.getElementById('foodSearch')?.focus(),50)" data-i18n="searchFood">🔎 Search Food</button>
-<button class="btn btn-secondary" onclick="showPage('profile')" data-i18n="editProfile">👤 Edit Profile</button>
+
+<button
+class="btn btn-primary"
+onclick="showPage('scanner')"
+data-i18n="scanFood">
+📷 Scan Food
+</button>
+
+<button
+class="btn btn-secondary"
+onclick="showPage('scanner');setTimeout(()=>document.getElementById('foodSearch')?.focus(),50)"
+data-i18n="searchFood">
+🔎 Search Food
+</button>
+
+<button
+class="btn btn-secondary"
+onclick="showPage('profile')"
+data-i18n="editProfile">
+👤 Edit Profile
+</button>
+
 </div>
 </div>
 
 </section>
 
-<!-- SCANNER -->
+
+<!-- =====================================================
+SCANNER
+===================================================== -->
 
 <section id="scanner" class="page">
 
 <div class="card">
-<h2 data-i18n="foodScanner">Food Scanner</h2>
+
+<h2 data-i18n="foodScanner">
+Food Scanner
+</h2>
 
 <p style="color:var(--muted)" data-i18n="scannerHelp">
 Take or upload a food photo. FoodAI identifies the food and shows macro and micronutrient estimates.
 </p>
 
 <div class="upload">
+
 <div class="upload-icon">📷</div>
-<div data-i18n="uploadFood">Upload or take a food photo</div>
 
-<label for="foodImage" class="upload-label" data-i18n="choosePhoto">Choose Photo</label>
+<div data-i18n="uploadFood">
+Upload or take a food photo
+</div>
 
-<input id="foodImage" type="file" accept="image/*" capture="environment">
+<label
+for="foodImage"
+class="upload-label"
+data-i18n="choosePhoto">
+Choose Photo
+</label>
 
-<img id="preview" class="preview" alt="Food preview">
+<input
+id="foodImage"
+type="file"
+accept="image/*"
+capture="environment">
+
+<img
+id="preview"
+class="preview"
+alt="Food preview">
+
 </div>
 
 <div class="actions">
-<button id="analyzeFood" class="btn btn-primary" data-i18n="analyzeFood">✨ Analyze Food</button>
-<button id="clearScanner" class="btn btn-secondary" data-i18n="clear">Clear</button>
+
+<button
+id="analyzeFood"
+class="btn btn-primary"
+data-i18n="analyzeFood">
+✨ Analyze Food
+</button>
+
+<button
+id="clearScanner"
+class="btn btn-secondary"
+data-i18n="clear">
+Clear
+</button>
+
 </div>
 
 <div id="scannerStatus" class="status"></div>
+
 </div>
+
+
+<!-- FOOD RESULT -->
 
 <div id="foodResult" class="card result">
 
 <div id="resultName" class="food-title"></div>
+
 <div id="resultDescription"></div>
-<div id="resultServing" style="color:var(--muted);margin-top:5px"></div>
+
+<div id="resultServing"
+style="color:var(--muted);margin-top:5px">
+</div>
+
 <div id="resultConfidence" class="confidence"></div>
 
-<div class="nutrition">
-<div class="stat"><div class="stat-value" id="rCalories">0</div><div class="stat-label" data-i18n="calories">Calories</div></div>
-<div class="stat"><div class="stat-value" id="rProtein">0 g</div><div class="stat-label" data-i18n="protein">Protein</div></div>
-<div class="stat"><div class="stat-value" id="rCarbs">0 g</div><div class="stat-label" data-i18n="carbs">Carbs</div></div>
-<div class="stat"><div class="stat-value" id="rFat">0 g</div><div class="stat-label" data-i18n="fat">Fat</div></div>
-<div class="stat"><div class="stat-value" id="rFiber">0 g</div><div class="stat-label" data-i18n="fiber">Fiber</div></div>
-<div class="stat"><div class="stat-value" id="rSugar">0 g</div><div class="stat-label" data-i18n="sugar">Sugar</div></div>
+
+<!-- NEW SERVING CONTROL -->
+
+<div class="serving-box">
+
+<h3 data-i18n="adjustServing">
+Adjust Serving Size
+</h3>
+
+<div class="serving-row">
+
+<div class="field">
+
+<label data-i18n="amount">
+Amount
+</label>
+
+<input
+id="scannerServingAmount"
+type="number"
+min="0.1"
+step="1"
+value="100">
+
 </div>
 
-<h3 style="margin:22px 0 10px" data-i18n="micronutrients">Micronutrients</h3>
+<div class="field">
+
+<label data-i18n="unit">
+Unit
+</label>
+
+<select id="scannerServingUnit">
+<option value="g">g</option>
+<option value="ml">ml</option>
+<option value="piece" data-i18n="piece">piece</option>
+<option value="serving" data-i18n="serving">serving</option>
+</select>
+
+</div>
+
+</div>
+
+<div class="serving-buttons">
+
+<button type="button" onclick="setScannerServing(50)">50 g</button>
+<button type="button" onclick="setScannerServing(100)">100 g</button>
+<button type="button" onclick="setScannerServing(150)">150 g</button>
+<button type="button" onclick="setScannerServing(200)">200 g</button>
+<button type="button" onclick="setScannerServing(250)">250 g</button>
+
+</div>
+
+<div class="small-note" style="margin-top:10px" data-i18n="servingNote">
+Nutrition values are recalculated from the food's nutrition reference as you change the amount.
+</div>
+
+</div>
+
+
+<!-- NUTRITION -->
 
 <div class="nutrition">
-<div class="stat"><div class="stat-value" id="rSodium">0 mg</div><div class="stat-label" data-i18n="sodium">Sodium</div></div>
-<div class="stat"><div class="stat-value" id="rPotassium">0 mg</div><div class="stat-label" data-i18n="potassium">Potassium</div></div>
-<div class="stat"><div class="stat-value" id="rCalcium">0 mg</div><div class="stat-label" data-i18n="calcium">Calcium</div></div>
-<div class="stat"><div class="stat-value" id="rIron">0 mg</div><div class="stat-label" data-i18n="iron">Iron</div></div>
-<div class="stat"><div class="stat-value" id="rMagnesium">0 mg</div><div class="stat-label" data-i18n="magnesium">Magnesium</div></div>
-<div class="stat"><div class="stat-value" id="rVitaminC">0 mg</div><div class="stat-label" data-i18n="vitaminC">Vitamin C</div></div>
-<div class="stat"><div class="stat-value" id="rVitaminA">0 µg</div><div class="stat-label" data-i18n="vitaminA">Vitamin A</div></div>
-<div class="stat"><div class="stat-value" id="rVitaminD">0 µg</div><div class="stat-label" data-i18n="vitaminD">Vitamin D</div></div>
-<div class="stat"><div class="stat-value" id="rVitaminB12">0 µg</div><div class="stat-label" data-i18n="vitaminB12">Vitamin B12</div></div>
-<div class="stat"><div class="stat-value" id="rFolate">0 µg</div><div class="stat-label" data-i18n="folate">Folate</div></div>
+
+<div class="stat">
+<div class="stat-value" id="rCalories">0</div>
+<div class="stat-label" data-i18n="calories">Calories</div>
 </div>
+
+<div class="stat">
+<div class="stat-value" id="rProtein">0 g</div>
+<div class="stat-label" data-i18n="protein">Protein</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rCarbs">0 g</div>
+<div class="stat-label" data-i18n="carbs">Carbs</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rFat">0 g</div>
+<div class="stat-label" data-i18n="fat">Fat</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rFiber">0 g</div>
+<div class="stat-label" data-i18n="fiber">Fiber</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rSugar">0 g</div>
+<div class="stat-label" data-i18n="sugar">Sugar</div>
+</div>
+
+</div>
+
+
+<h3 style="margin:22px 0 10px" data-i18n="micronutrients">
+Micronutrients
+</h3>
+
+<div class="nutrition">
+
+<div class="stat">
+<div class="stat-value" id="rSodium">0 mg</div>
+<div class="stat-label" data-i18n="sodium">Sodium</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rPotassium">0 mg</div>
+<div class="stat-label" data-i18n="potassium">Potassium</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rCalcium">0 mg</div>
+<div class="stat-label" data-i18n="calcium">Calcium</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rIron">0 mg</div>
+<div class="stat-label" data-i18n="iron">Iron</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rMagnesium">0 mg</div>
+<div class="stat-label" data-i18n="magnesium">Magnesium</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rVitaminC">0 mg</div>
+<div class="stat-label" data-i18n="vitaminC">Vitamin C</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rVitaminA">0 µg</div>
+<div class="stat-label" data-i18n="vitaminA">Vitamin A</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rVitaminD">0 µg</div>
+<div class="stat-label" data-i18n="vitaminD">Vitamin D</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rVitaminB12">0 µg</div>
+<div class="stat-label" data-i18n="vitaminB12">Vitamin B12</div>
+</div>
+
+<div class="stat">
+<div class="stat-value" id="rFolate">0 µg</div>
+<div class="stat-label" data-i18n="folate">Folate</div>
+</div>
+
+</div>
+
+
+<!-- NEW INGREDIENTS -->
+
+<div class="ingredients-box">
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+
+<h3 style="margin:0" data-i18n="ingredients">
+Ingredients
+</h3>
+
+<span class="badge" data-i18n="editable">
+Editable
+</span>
+
+</div>
+
+<p class="small-note" data-i18n="ingredientsHelp">
+Review or edit the ingredients and quantities before saving the meal.
+</p>
+
+<div id="scannerIngredients"></div>
+
+<button
+type="button"
+class="btn btn-secondary ingredient-add"
+onclick="addScannerIngredient()"
+data-i18n="addIngredient">
++ Add Ingredient
+</button>
+
+</div>
+
 
 <div id="healthNotes" style="margin-top:18px"></div>
 
+
 <div class="actions">
-<button id="saveMeal" class="btn btn-green" data-i18n="saveMeal">+ Save Meal</button>
+
+<button
+id="saveMeal"
+class="btn btn-green"
+data-i18n="saveMeal">
++ Save Meal
+</button>
+
 </div>
 
 </div>
+
+
+<!-- DATABASE -->
 
 <div class="card">
-<h2 data-i18n="foodDatabase">Food Search</h2>
+
+<h2 data-i18n="foodDatabase">
+Food Database
+</h2>
 
 <div class="search-row">
-<input id="foodSearch" placeholder="Search food..." data-i18n-placeholder="searchPlaceholder">
-<button id="searchFoodBtn" class="btn btn-primary" data-i18n="search">Search</button>
+
+<input
+id="foodSearch"
+placeholder="Search food..."
+data-i18n-placeholder="searchPlaceholder">
+
+<button
+id="searchFoodBtn"
+class="btn btn-primary"
+data-i18n="search">
+Search
+</button>
+
 </div>
 
 <div id="databaseStatus" class="status"></div>
+
 <div id="foodList"></div>
+
 </div>
 
 </section>
 
-<!-- PROFILE -->
+
+<!-- =====================================================
+PROFILE
+===================================================== -->
 
 <section id="profile" class="page">
 
 <div class="card">
 
-<h2 data-i18n="yourProfile">Your Profile</h2>
+<h2 data-i18n="yourProfile">
+Your Profile
+</h2>
 
 <div class="form-grid">
 
@@ -390,55 +1156,83 @@ Take or upload a food photo. FoodAI identifies the food and shows macro and micr
 
 <div class="field">
 <label data-i18n="calorieGoal">Daily Calorie Goal (kcal)</label>
-<input id="calorieGoal" type="number" min="500" max="10000" step="10" placeholder="e.g. 1800">
+<input id="calorieGoal" type="number" min="500" max="10000" step="10">
 </div>
 
 <div class="field">
 <label data-i18n="proteinGoal">Daily Protein Goal (g)</label>
-<input id="proteinGoal" type="number" min="10" max="500" step="1" placeholder="e.g. 100">
+<input id="proteinGoal" type="number" min="10" max="500" step="1">
 </div>
 
 <div class="field">
 <label data-i18n="waterGoal">Daily Water Goal (L)</label>
-<input id="waterGoal" type="number" min="0.5" max="10" step="0.1" placeholder="e.g. 2.5">
+<input id="waterGoal" type="number" min="0.5" max="10" step="0.1">
 </div>
 
 <div class="field">
 <label data-i18n="goalSource">Goal Source</label>
+
 <select id="goalMode">
-<option value="analysis" data-i18n="goalFromAnalysis">Use Profile Analysis Goals</option>
-<option value="manual" data-i18n="goalManual">Use Manual Goals</option>
+
+<option value="analysis" data-i18n="goalFromAnalysis">
+Use Profile Analysis Goals
+</option>
+
+<option value="manual" data-i18n="goalManual">
+Use Manual Goals
+</option>
+
 </select>
-</div>
 
 </div>
 
-<p style="color:var(--muted);font-size:13px" data-i18n="goalHelp">
+</div>
+
+<p
+style="color:var(--muted);font-size:13px"
+data-i18n="goalHelp">
 Choose Profile Analysis Goals or set your own Manual Goals.
 </p>
 
 <div class="actions">
 
-<button id="saveProfile" class="btn btn-primary" data-i18n="saveProfile">
+<button
+id="saveProfile"
+class="btn btn-primary"
+data-i18n="saveProfile">
 Save Profile
 </button>
 
-<button id="analyzeProfile" class="btn btn-green" data-i18n="analyzeProfile">
+<button
+id="analyzeProfile"
+class="btn btn-green"
+data-i18n="analyzeProfile">
 ✨ AI Profile Analysis
 </button>
 
 </div>
 
 <div id="profileStatus" class="status"></div>
+
 </div>
 
+
 <div id="bmiCard" class="card">
+
 <div class="bmi">
+
 <div data-i18n="bmi">BMI</div>
-<div id="bmiValue" class="bmi-number">--</div>
+
+<div id="bmiValue" class="bmi-number">
+--
+</div>
+
 <div id="bmiText"></div>
+
 </div>
+
 </div>
+
 
 <div id="profileAI" class="card" style="display:none">
 
@@ -448,8 +1242,17 @@ Save Profile
 ✨ AI Profile Analysis
 </h2>
 
-<button id="saveProfileAnalysis" class="btn btn-primary" type="button" disabled>
-💾 <span data-i18n="saveProfileAnalysis">Save Profile Analysis</span>
+<button
+id="saveProfileAnalysis"
+class="btn btn-primary"
+type="button"
+disabled>
+
+💾
+<span data-i18n="saveProfileAnalysis">
+Save Profile Analysis
+</span>
+
 </button>
 
 </div>
@@ -460,7 +1263,10 @@ Save Profile
 
 </section>
 
-<!-- HISTORY -->
+
+<!-- =====================================================
+HISTORY
+===================================================== -->
 
 <section id="history" class="page">
 
@@ -468,9 +1274,14 @@ Save Profile
 
 <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
 
-<h2 data-i18n="mealHistory">Meal History</h2>
+<h2 data-i18n="mealHistory">
+Meal History
+</h2>
 
-<button id="clearHistory" class="btn btn-secondary" data-i18n="clear">
+<button
+id="clearHistory"
+class="btn btn-secondary"
+data-i18n="clear">
 Clear
 </button>
 
@@ -484,16 +1295,18 @@ Clear
 
 </div>
 
+
 <script>
 
 /* =========================================================
-   STATE
+STATE
 ========================================================= */
 
 const STORAGE={
 profile:"foodai_profile",
 meals:"foodai_meals",
-profileAnalysis:"foodai_profile_analysis"
+profileAnalysis:"foodai_profile_analysis",
+language:"foodai_language"
 };
 
 let currentProfileAnalysis=null;
@@ -501,29 +1314,34 @@ let currentFood=null;
 let imageData=null;
 
 let currentLanguage=
-localStorage.getItem("foodai_language")||"en";
+localStorage.getItem(STORAGE.language)||"en";
 
 
 /* =========================================================
-   TRANSLATIONS
+TRANSLATIONS
 ========================================================= */
 
 const translations={
 
 en:{
+
 tagline:"AI Food & Nutrition Tracker",
 dashboard:"Dashboard",
 scanner:"Food Scanner",
 profile:"Profile",
 history:"Meal History",
+
 dashboardTitle:"Today's Nutrition",
+
 calories:"Calories",
 protein:"Protein",
 carbs:"Carbs",
 fat:"Fat",
 fiber:"Fiber",
 sugar:"Sugar",
+
 micronutrients:"Micronutrients",
+
 sodium:"Sodium",
 potassium:"Potassium",
 calcium:"Calcium",
@@ -534,34 +1352,48 @@ vitaminA:"Vitamin A",
 vitaminD:"Vitamin D",
 vitaminB12:"Vitamin B12",
 folate:"Folate",
+
 water:"Water",
 bmi:"BMI",
+
 yourGoals:"Your Goals",
+
 calorieGoal:"Daily Calories",
 proteinGoal:"Daily Protein",
 waterGoal:"Daily Water",
 weightGoal:"Weight Goal",
 goalType:"Goal Type",
 todayProgress:"Today's Progress",
+
 goalHelp:"Choose Profile Analysis Goals or set your own Manual Goals.",
+
 goalSource:"Goal Source",
 goalFromAnalysis:"Use Profile Analysis Goals",
 goalManual:"Use Manual Goals",
+
 quickActions:"Quick Actions",
+
 scanFood:"📷 Scan Food",
 searchFood:"🔎 Search Food",
 editProfile:"👤 Edit Profile",
+
 foodScanner:"Food Scanner",
-scannerHelp:"Take or upload a food photo. FoodAI identifies the food and shows macro and micronutrient estimates.",
+
+scannerHelp:
+"Take or upload a food photo. FoodAI identifies the food and shows macro and micronutrient estimates.",
+
 uploadFood:"Upload or take a food photo",
 choosePhoto:"Choose Photo",
 analyzeFood:"✨ Analyze Food",
 clear:"Clear",
 saveMeal:"+ Save Meal",
+
 foodDatabase:"Food Database",
 search:"Search",
 searchPlaceholder:"Search food...",
+
 yourProfile:"Your Profile",
+
 age:"Age",
 sex:"Sex",
 height:"Height (cm)",
@@ -569,16 +1401,25 @@ weight:"Weight (kg)",
 goal:"Goal",
 activity:"Activity",
 targetWeight:"Target Weight (kg)",
+
 saveProfile:"Save Profile",
 analyzeProfile:"✨ AI Profile Analysis",
+
 profileAnalysisTitle:"✨ AI Profile Analysis",
+
 saveProfileAnalysis:"Save Profile Analysis",
+
 analysisSaved:"Profile analysis saved.",
 profileSaved:"Profile saved.",
 analysisRestored:"Saved profile analysis restored.",
-analysisUnavailable:"AI Profile Analysis is unavailable. Please check /api/analyze-profile.js and try again.",
+
+analysisUnavailable:
+"AI Profile Analysis is unavailable. Please check /api/analyze-profile.js and try again.",
+
 analysisSuccess:"Profile analysis completed successfully.",
+
 profileLoading:"FoodAI is analyzing your profile...",
+
 summary:"Summary",
 bmiAssessment:"BMI Assessment",
 priorityActions:"Priority Actions",
@@ -587,40 +1428,84 @@ foodsToPrioritize:"Foods to Prioritize",
 foodsToLimit:"Foods to Limit",
 weeklyFocus:"Weekly Focus",
 note:"Note",
+
 dailyCalories:"kcal/day",
 dailyProtein:"protein/day",
 dailyWater:"water/day",
+
 mealSaved:"Meal saved successfully.",
 noMeals:"No meals saved yet.",
 deleteHistory:"Delete meal history?",
+
 foodAdded:"Food added.",
+
 goalTypeLose:"Lose weight",
 goalTypeMaintain:"Maintain weight",
 goalTypeGain:"Gain weight",
+
 analysisGoals:"Profile analysis goals",
 manualGoals:"Manual goals",
+
 setCalorieGoal:"Set a calorie goal in Profile",
 setProteinGoal:"Set a protein goal in Profile",
 setWaterGoal:"Set a water goal in Profile",
-goalSummary:"Track your daily calorie, protein and water goals, plus your weight goal.",
+
+goalSummary:
+"Track your daily calorie, protein and water goals, plus your weight goal.",
+
 healthNotes:"Health Notes",
-suggestion:"Suggestion"
+suggestion:"Suggestion",
+
+adjustServing:"Adjust Serving Size",
+amount:"Amount",
+unit:"Unit",
+piece:"piece",
+serving:"serving",
+
+servingNote:
+"Nutrition values are recalculated from the food's nutrition reference as you change the amount.",
+
+ingredients:"Ingredients",
+ingredientsHelp:
+"Review or edit the ingredients and quantities before saving the meal.",
+
+editable:"Editable",
+addIngredient:"+ Add Ingredient",
+removeIngredient:"Remove",
+
+databaseServing:"Serving",
+viewFood:"View",
+addFood:"+ Add",
+
+ingredientsUnavailable:"Ingredients are not available for this food.",
+brand:"Brand",
+per100g:"per 100 g",
+
+foodDetails:"Food Details",
+estimated:"Estimated",
+
+custom:"Custom"
 },
 
 ar:{
+
 tagline:"متتبع الطعام والتغذية بالذكاء الاصطناعي",
 dashboard:"لوحة التحكم",
 scanner:"ماسح الطعام",
 profile:"الملف الشخصي",
 history:"سجل الوجبات",
+
 dashboardTitle:"تغذية اليوم",
+
 calories:"السعرات",
 protein:"البروتين",
 carbs:"الكربوهيدرات",
 fat:"الدهون",
 fiber:"الألياف",
 sugar:"السكر",
+
 micronutrients:"العناصر الغذائية الدقيقة",
+
 sodium:"الصوديوم",
 potassium:"البوتاسيوم",
 calcium:"الكالسيوم",
@@ -631,34 +1516,48 @@ vitaminA:"فيتامين A",
 vitaminD:"فيتامين D",
 vitaminB12:"فيتامين B12",
 folate:"الفولات",
+
 water:"الماء",
 bmi:"مؤشر كتلة الجسم",
+
 yourGoals:"أهدافك",
+
 calorieGoal:"السعرات اليومية",
 proteinGoal:"البروتين اليومي",
 waterGoal:"الماء اليومي",
 weightGoal:"هدف الوزن",
 goalType:"نوع الهدف",
 todayProgress:"تقدم اليوم",
+
 goalHelp:"اختر أهداف تحليل الملف الشخصي أو حدد أهدافك يدوياً.",
+
 goalSource:"مصدر الأهداف",
 goalFromAnalysis:"استخدام أهداف تحليل الملف الشخصي",
 goalManual:"استخدام الأهداف اليدوية",
+
 quickActions:"إجراءات سريعة",
+
 scanFood:"📷 فحص الطعام",
 searchFood:"🔎 بحث عن الطعام",
 editProfile:"👤 تعديل الملف",
+
 foodScanner:"ماسح الطعام",
-scannerHelp:"التقط أو ارفع صورة للطعام وسيقوم FoodAI بالتعرف على الطعام وعرض تقديرات العناصر الغذائية.",
+
+scannerHelp:
+"التقط أو ارفع صورة للطعام وسيقوم FoodAI بالتعرف على الطعام وعرض تقديرات العناصر الغذائية.",
+
 uploadFood:"ارفع أو التقط صورة للطعام",
 choosePhoto:"اختيار صورة",
 analyzeFood:"✨ تحليل الطعام",
 clear:"مسح",
 saveMeal:"+ حفظ الوجبة",
+
 foodDatabase:"قاعدة بيانات الطعام",
 search:"بحث",
 searchPlaceholder:"ابحث عن الطعام...",
+
 yourProfile:"ملفك الشخصي",
+
 age:"العمر",
 sex:"الجنس",
 height:"الطول (سم)",
@@ -666,16 +1565,25 @@ weight:"الوزن (كغ)",
 goal:"الهدف",
 activity:"النشاط",
 targetWeight:"الوزن المستهدف (كغ)",
+
 saveProfile:"حفظ الملف",
 analyzeProfile:"✨ تحليل الملف بالذكاء الاصطناعي",
+
 profileAnalysisTitle:"✨ تحليل الملف بالذكاء الاصطناعي",
+
 saveProfileAnalysis:"حفظ تحليل الملف الشخصي",
+
 analysisSaved:"تم حفظ تحليل الملف الشخصي.",
 profileSaved:"تم حفظ الملف الشخصي.",
 analysisRestored:"تم استعادة تحليل الملف المحفوظ.",
-analysisUnavailable:"تعذر الوصول إلى تحليل الملف. تأكدي من إعداد /api/analyze-profile.js ثم حاولي مرة أخرى.",
+
+analysisUnavailable:
+"تعذر الوصول إلى تحليل الملف. تأكدي من إعداد /api/analyze-profile.js ثم حاولي مرة أخرى.",
+
 analysisSuccess:"تم تحليل ملفك بنجاح.",
+
 profileLoading:"جاري تحليل ملفك...",
+
 summary:"الملخص",
 bmiAssessment:"تقييم مؤشر كتلة الجسم",
 priorityActions:"الإجراءات ذات الأولوية",
@@ -684,119 +1592,210 @@ foodsToPrioritize:"الأطعمة التي يُنصح بها",
 foodsToLimit:"الأطعمة التي يُنصح بتقليلها",
 weeklyFocus:"تركيز هذا الأسبوع",
 note:"ملاحظة",
+
 dailyCalories:"كيلوكالوري/اليوم",
 dailyProtein:"بروتين/اليوم",
 dailyWater:"ماء/اليوم",
+
 mealSaved:"تم حفظ الوجبة بنجاح.",
 noMeals:"لا توجد وجبات محفوظة بعد.",
 deleteHistory:"هل تريد حذف سجل الوجبات؟",
+
 foodAdded:"تمت إضافة الطعام.",
+
 goalTypeLose:"خسارة الوزن",
 goalTypeMaintain:"الحفاظ على الوزن",
 goalTypeGain:"زيادة الوزن",
+
 analysisGoals:"أهداف تحليل الملف الشخصي",
 manualGoals:"الأهداف اليدوية",
+
 setCalorieGoal:"حدد هدف السعرات في الملف الشخصي",
 setProteinGoal:"حدد هدف البروتين في الملف الشخصي",
 setWaterGoal:"حدد هدف الماء في الملف الشخصي",
-goalSummary:"تابع أهدافك اليومية من السعرات والبروتين والماء، بالإضافة إلى هدف الوزن.",
+
+goalSummary:
+"تابع أهدافك اليومية من السعرات والبروتين والماء، بالإضافة إلى هدف الوزن.",
+
 healthNotes:"ملاحظات صحية",
-suggestion:"اقتراح"
+suggestion:"اقتراح",
+
+adjustServing:"تعديل حجم الحصة",
+amount:"الكمية",
+unit:"الوحدة",
+piece:"قطعة",
+serving:"حصة",
+
+servingNote:
+"تتم إعادة حساب القيم الغذائية عند تغيير الكمية.",
+
+ingredients:"المكونات",
+ingredientsHelp:
+"راجعي المكونات والكميات وعدليها قبل حفظ الوجبة.",
+
+editable:"قابل للتعديل",
+addIngredient:"+ إضافة مكون",
+removeIngredient:"حذف",
+
+databaseServing:"الحصة",
+viewFood:"عرض",
+addFood:"+ إضافة",
+
+ingredientsUnavailable:"المكونات غير متوفرة لهذا الطعام.",
+brand:"العلامة التجارية",
+per100g:"لكل 100 غ",
+
+foodDetails:"تفاصيل الطعام",
+estimated:"تقديري",
+
+custom:"مخصص"
 }
 
 };
 
+
 function t(key){
-return translations[currentLanguage][key]||translations.en[key]||key;
+return translations[currentLanguage][key]||
+translations.en[key]||
+key;
 }
 
 
 /* =========================================================
-   LANGUAGE
+LANGUAGE
 ========================================================= */
 
 function applyLanguage(){
 
 document.documentElement.lang=currentLanguage;
-document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
+
+document.documentElement.dir=
+currentLanguage==="ar"?"rtl":"ltr";
 
 document.querySelectorAll("[data-i18n]").forEach(el=>{
+
 const key=el.dataset.i18n;
+
 if(translations[currentLanguage][key]){
 el.textContent=translations[currentLanguage][key];
 }
+
 });
 
 document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+
 const key=el.dataset.i18nPlaceholder;
+
 if(translations[currentLanguage][key]){
 el.placeholder=translations[currentLanguage][key];
 }
+
 });
 
 const lang=document.getElementById("language");
-if(lang)lang.value=currentLanguage;
+
+if(lang){
+lang.value=currentLanguage;
+}
+
+if(currentFood){
+displayFoodResult(currentFood);
+}
 
 if(currentProfileAnalysis){
+
 if(currentProfileAnalysis.type==="text"){
 renderProfileAnalysisText(currentProfileAnalysis.content);
 }else{
 renderProfileAnalysis(currentProfileAnalysis.content);
 }
+
 }
 
 updateDashboard();
+
 }
 
+
 document.getElementById("language").addEventListener("change",e=>{
+
 currentLanguage=e.target.value;
-localStorage.setItem("foodai_language",currentLanguage);
+
+localStorage.setItem(
+STORAGE.language,
+currentLanguage
+);
+
 applyLanguage();
+
 });
 
 
 /* =========================================================
-   NAVIGATION
+NAVIGATION
 ========================================================= */
 
 document.querySelectorAll(".nav button").forEach(button=>{
+
 button.addEventListener("click",()=>{
+
 showPage(button.dataset.page);
+
 });
+
 });
+
 
 function showPage(page){
 
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
 
 const target=document.getElementById(page);
-if(target)target.classList.add("active");
 
-document.querySelectorAll(".nav button").forEach(button=>{
-button.classList.toggle("active",button.dataset.page===page);
+if(target){
+target.classList.add("active");
+}
+
+document.querySelectorAll(".nav button")
+.forEach(button=>{
+
+button.classList.toggle(
+"active",
+button.dataset.page===page
+);
+
 });
 
-if(page==="history")renderHistory();
-if(page==="dashboard")updateDashboard();
+if(page==="history"){
+renderHistory();
+}
+
+if(page==="dashboard"){
+updateDashboard();
+}
 
 }
 
 
 /* =========================================================
-   IMAGE
+IMAGE
 ========================================================= */
 
 const foodImage=document.getElementById("foodImage");
 const preview=document.getElementById("preview");
 
+
 foodImage.addEventListener("change",async event=>{
 
 const file=event.target.files?.[0];
+
 if(!file)return;
 
 imageData=await compressImage(file);
 
 preview.src=imageData;
+
 preview.style.display="block";
 
 setStatus(
@@ -808,6 +1807,7 @@ currentLanguage==="ar"
 );
 
 });
+
 
 function compressImage(file){
 
@@ -822,30 +1822,56 @@ const img=new Image();
 img.onload=()=>{
 
 const max=1400;
+
 let width=img.width;
 let height=img.height;
 
 if(width>max){
-height=Math.round(height*max/width);
+
+height=Math.round(
+height*max/width
+);
+
 width=max;
+
 }
 
 if(height>max){
-width=Math.round(width*max/height);
+
+width=Math.round(
+width*max/height
+);
+
 height=max;
+
 }
 
 const canvas=document.createElement("canvas");
+
 canvas.width=width;
 canvas.height=height;
 
 const ctx=canvas.getContext("2d");
-ctx.drawImage(img,0,0,width,height);
 
-resolve(canvas.toDataURL("image/jpeg",.82));
+ctx.drawImage(
+img,
+0,
+0,
+width,
+height
+);
+
+resolve(
+canvas.toDataURL(
+"image/jpeg",
+.82
+)
+);
+
 };
 
 img.src=reader.result;
+
 };
 
 reader.readAsDataURL(file);
@@ -856,14 +1882,18 @@ reader.readAsDataURL(file);
 
 
 /* =========================================================
-   FOOD AI
+FOOD AI
 ========================================================= */
 
-document.getElementById("analyzeFood").addEventListener("click",analyzeFood);
+document
+.getElementById("analyzeFood")
+.addEventListener("click",analyzeFood);
+
 
 async function analyzeFood(){
 
 if(!imageData){
+
 setStatus(
 "scannerStatus",
 currentLanguage==="ar"
@@ -871,10 +1901,13 @@ currentLanguage==="ar"
 :"Please choose a food photo first.",
 "error"
 );
+
 return;
+
 }
 
 const button=document.getElementById("analyzeFood");
+
 button.disabled=true;
 
 setStatus(
@@ -885,25 +1918,40 @@ currentLanguage==="ar"
 "loading"
 );
 
+
 try{
 
-const response=await fetch("/api/analyze",{
+const response=await fetch(
+"/api/analyze",
+{
 method:"POST",
-headers:{"Content-Type":"application/json"},
+headers:{
+"Content-Type":"application/json"
+},
 body:JSON.stringify({
 mode:"food",
 image:imageData,
 language:currentLanguage
 })
-});
+}
+);
 
 const result=await safeJSON(response);
 
-const apiFood=result?.data||result?.food||result?.result;
+const apiFood=
+result?.data||
+result?.food||
+result?.result;
 
-if(response.ok&&apiFood&&typeof apiFood==="object"){
+
+if(
+response.ok&&
+apiFood&&
+typeof apiFood==="object"
+){
 
 currentFood=normalizeFoodResult(apiFood);
+
 displayFoodResult(currentFood);
 
 setStatus(
@@ -915,17 +1963,28 @@ currentLanguage==="ar"
 );
 
 return;
+
 }
 
-throw new Error(result?.error||"Food AI returned no usable result.");
+throw new Error(
+result?.error||
+"Food AI returned no usable result."
+);
+
 
 }catch(apiError){
 
-console.warn("Food API failed; using local browser scanner.",apiError);
+console.warn(
+"Food API failed; using local browser scanner.",
+apiError
+);
+
 
 try{
 
-currentFood=await analyzeFoodLocally(imageData);
+currentFood=
+await analyzeFoodLocally(imageData);
+
 displayFoodResult(currentFood);
 
 setStatus(
@@ -951,21 +2010,34 @@ currentLanguage==="ar"
 }
 
 }finally{
+
 button.disabled=false;
+
 }
 
 }
+
 
 let localFoodClassifier=null;
 let localFoodImport=null;
-const LOCAL_FOOD_MODEL="onnx-community/swin-finetuned-food101-ONNX";
+
+const LOCAL_FOOD_MODEL=
+"onnx-community/swin-finetuned-food101-ONNX";
+
 
 async function getLocalFoodClassifier(){
 
-if(localFoodClassifier)return localFoodClassifier;
+if(localFoodClassifier){
+return localFoodClassifier;
+}
 
 if(!localFoodImport){
-localFoodImport=import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+
+localFoodImport=
+import(
+"https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1"
+);
+
 }
 
 const {pipeline,env}=await localFoodImport;
@@ -975,28 +2047,47 @@ env.useWasmCache=true;
 env.allowRemoteModels=true;
 env.allowLocalModels=false;
 
+
 if(navigator.gpu){
 
 try{
-localFoodClassifier=await pipeline(
+
+localFoodClassifier=
+await pipeline(
 "image-classification",
 LOCAL_FOOD_MODEL,
-{device:"webgpu"}
+{
+device:"webgpu"
+}
 );
+
 return localFoodClassifier;
+
 }catch(e){
-console.warn("WebGPU failed; using WASM.",e);
-}
+
+console.warn(
+"WebGPU failed; using WASM.",
+e
+);
 
 }
 
-localFoodClassifier=await pipeline(
+}
+
+localFoodClassifier=
+await pipeline(
 "image-classification",
 LOCAL_FOOD_MODEL
 );
 
 return localFoodClassifier;
+
 }
+
+
+/* =========================================================
+LOCAL NUTRITION
+========================================================= */
 
 function localFoodNutrition(label){
 
@@ -1006,57 +2097,188 @@ const key=String(label||"")
 .replace(/\s+/g," ")
 .trim();
 
+
 const map={
 
-"pizza":{calories:285,protein:12,carbs:36,fat:10,fiber:2.5,sugar:3.8,sodium:640,potassium:220,calcium:210,iron:2.2,magnesium:25,vitaminC:2,vitaminA:90,vitaminD:.4,vitaminB12:.8,folate:45},
+"pizza":{
+calories:285,protein:12,carbs:36,fat:10,
+fiber:2.5,sugar:3.8,sodium:640,potassium:220,
+calcium:210,iron:2.2,magnesium:25,
+vitaminC:2,vitaminA:90,vitaminD:.4,
+vitaminB12:.8,folate:45
+},
 
-"hamburger":{calories:354,protein:17,carbs:29,fat:19,fiber:1.5,sugar:5,sodium:520,potassium:250,calcium:70,iron:2.5,magnesium:25,vitaminC:1,vitaminA:35,vitaminD:.1,vitaminB12:1.5,folate:45},
+"hamburger":{
+calories:354,protein:17,carbs:29,fat:19,
+fiber:1.5,sugar:5,sodium:520,potassium:250,
+calcium:70,iron:2.5,magnesium:25,
+vitaminC:1,vitaminA:35,vitaminD:.1,
+vitaminB12:1.5,folate:45
+},
 
-"cheeseburger":{calories:410,protein:21,carbs:31,fat:24,fiber:1.5,sugar:6,sodium:720,potassium:280,calcium:180,iron:2.7,magnesium:25,vitaminC:1,vitaminA:100,vitaminD:.3,vitaminB12:1.7,folate:50},
+"cheeseburger":{
+calories:410,protein:21,carbs:31,fat:24,
+fiber:1.5,sugar:6,sodium:720,potassium:280,
+calcium:180,iron:2.7,magnesium:25,
+vitaminC:1,vitaminA:100,vitaminD:.3,
+vitaminB12:1.7,folate:50
+},
 
-"french fries":{calories:365,protein:4,carbs:48,fat:17,fiber:4,sugar:1,sodium:700,potassium:500,calcium:25,iron:1.5,magnesium:35,vitaminC:7,vitaminA:0,vitaminD:0,vitaminB12:0,folate:35},
+"french fries":{
+calories:365,protein:4,carbs:48,fat:17,
+fiber:4,sugar:1,sodium:700,potassium:500,
+calcium:25,iron:1.5,magnesium:35,
+vitaminC:7,vitaminA:0,vitaminD:0,
+vitaminB12:0,folate:35
+},
 
-"fried chicken":{calories:320,protein:25,carbs:10,fat:20,fiber:1,sugar:0,sodium:700,potassium:250,calcium:30,iron:1.5,magnesium:25,vitaminC:0,vitaminA:30,vitaminD:.1,vitaminB12:.4,folate:10},
+"fried chicken":{
+calories:320,protein:25,carbs:10,fat:20,
+fiber:1,sugar:0,sodium:700,potassium:250,
+calcium:30,iron:1.5,magnesium:25,
+vitaminC:0,vitaminA:30,vitaminD:.1,
+vitaminB12:.4,folate:10
+},
 
-"chicken curry":{calories:330,protein:25,carbs:12,fat:20,fiber:3,sugar:3,sodium:700,potassium:400,calcium:55,iron:2,magnesium:35,vitaminC:12,vitaminA:180,vitaminD:.2,vitaminB12:.7,folate:35},
+"chicken curry":{
+calories:330,protein:25,carbs:12,fat:20,
+fiber:3,sugar:3,sodium:700,potassium:400,
+calcium:55,iron:2,magnesium:35,
+vitaminC:12,vitaminA:180,vitaminD:.2,
+vitaminB12:.7,folate:35
+},
 
-"sushi":{calories:350,protein:15,carbs:55,fat:8,fiber:3,sugar:7,sodium:600,potassium:250,calcium:30,iron:1.5,magnesium:40,vitaminC:3,vitaminA:25,vitaminD:3,vitaminB12:2,folate:40},
+"sushi":{
+calories:350,protein:15,carbs:55,fat:8,
+fiber:3,sugar:7,sodium:600,potassium:250,
+calcium:30,iron:1.5,magnesium:40,
+vitaminC:3,vitaminA:25,vitaminD:3,
+vitaminB12:2,folate:40
+},
 
-"fried rice":{calories:330,protein:9,carbs:48,fat:11,fiber:2,sugar:3,sodium:650,potassium:180,calcium:45,iron:1.5,magnesium:25,vitaminC:3,vitaminA:50,vitaminD:.3,vitaminB12:.5,folate:60},
+"fried rice":{
+calories:330,protein:9,carbs:48,fat:11,
+fiber:2,sugar:3,sodium:650,potassium:180,
+calcium:45,iron:1.5,magnesium:25,
+vitaminC:3,vitaminA:50,vitaminD:.3,
+vitaminB12:.5,folate:60
+},
 
-"omelette":{calories:220,protein:14,carbs:3,fat:17,fiber:1,sugar:1,sodium:350,potassium:170,calcium:65,iron:1.5,magnesium:15,vitaminC:2,vitaminA:150,vitaminD:2,vitaminB12:.9,folate:35},
+"omelette":{
+calories:220,protein:14,carbs:3,fat:17,
+fiber:1,sugar:1,sodium:350,potassium:170,
+calcium:65,iron:1.5,magnesium:15,
+vitaminC:2,vitaminA:150,vitaminD:2,
+vitaminB12:.9,folate:35
+},
 
-"pancakes":{calories:350,protein:8,carbs:52,fat:12,fiber:2,sugar:12,sodium:500,potassium:180,calcium:180,iron:2.5,magnesium:20,vitaminC:0,vitaminA:100,vitaminD:1,vitaminB12:.5,folate:90},
+"pancakes":{
+calories:350,protein:8,carbs:52,fat:12,
+fiber:2,sugar:12,sodium:500,potassium:180,
+calcium:180,iron:2.5,magnesium:20,
+vitaminC:0,vitaminA:100,vitaminD:1,
+vitaminB12:.5,folate:90
+},
 
-"ice cream":{calories:210,protein:4,carbs:24,fat:11,fiber:0,sugar:21,sodium:90,potassium:160,calcium:130,iron:.1,magnesium:12,vitaminC:0,vitaminA:95,vitaminD:.2,vitaminB12:.4,folate:5},
+"ice cream":{
+calories:210,protein:4,carbs:24,fat:11,
+fiber:0,sugar:21,sodium:90,potassium:160,
+calcium:130,iron:.1,magnesium:12,
+vitaminC:0,vitaminA:95,vitaminD:.2,
+vitaminB12:.4,folate:5
+},
 
-"hummus":{calories:170,protein:7,carbs:14,fat:9,fiber:4,sugar:0,sodium:350,potassium:190,calcium:35,iron:2,magnesium:35,vitaminC:4,vitaminA:0,vitaminD:0,vitaminB12:0,folate:80},
+"hummus":{
+calories:170,protein:7,carbs:14,fat:9,
+fiber:4,sugar:0,sodium:350,potassium:190,
+calcium:35,iron:2,magnesium:35,
+vitaminC:4,vitaminA:0,vitaminD:0,
+vitaminB12:0,folate:80
+},
 
-"falafel":{calories:330,protein:13,carbs:32,fat:18,fiber:7,sugar:2,sodium:500,potassium:330,calcium:80,iron:3,magnesium:50,vitaminC:2,vitaminA:5,vitaminD:0,vitaminB12:0,folate:180},
+"falafel":{
+calories:330,protein:13,carbs:32,fat:18,
+fiber:7,sugar:2,sodium:500,potassium:330,
+calcium:80,iron:3,magnesium:50,
+vitaminC:2,vitaminA:5,vitaminD:0,
+vitaminB12:0,folate:180
+},
 
-"samosa":{calories:260,protein:6,carbs:32,fat:12,fiber:4,sugar:3,sodium:450,potassium:220,calcium:35,iron:1.5,magnesium:25,vitaminC:5,vitaminA:80,vitaminD:0,vitaminB12:0,folate:45},
+"samosa":{
+calories:260,protein:6,carbs:32,fat:12,
+fiber:4,sugar:3,sodium:450,potassium:220,
+calcium:35,iron:1.5,magnesium:25,
+vitaminC:5,vitaminA:80,vitaminD:0,
+vitaminB12:0,folate:45
+},
 
-"broccoli":{calories:55,protein:4,carbs:11,fat:1,fiber:5,sugar:2,sodium:40,potassium:460,calcium:60,iron:1,magnesium:25,vitaminC:90,vitaminA:70,vitaminD:0,vitaminB12:0,folate:110},
+"broccoli":{
+calories:55,protein:4,carbs:11,fat:1,
+fiber:5,sugar:2,sodium:40,potassium:460,
+calcium:60,iron:1,magnesium:25,
+vitaminC:90,vitaminA:70,vitaminD:0,
+vitaminB12:0,folate:110
+},
 
-"banana":{calories:105,protein:1,carbs:27,fat:.4,fiber:3.1,sugar:14,sodium:1,potassium:422,calcium:6,iron:.3,magnesium:32,vitaminC:10,vitaminA:3,vitaminD:0,vitaminB12:0,folate:24},
+"banana":{
+calories:105,protein:1,carbs:27,fat:.4,
+fiber:3.1,sugar:14,sodium:1,potassium:422,
+calcium:6,iron:.3,magnesium:32,
+vitaminC:10,vitaminA:3,vitaminD:0,
+vitaminB12:0,folate:24
+},
 
-"apple":{calories:95,protein:.5,carbs:25,fat:.3,fiber:4.4,sugar:19,sodium:2,potassium:195,calcium:11,iron:.2,magnesium:9,vitaminC:8,vitaminA:5,vitaminD:0,vitaminB12:0,folate:5},
+"apple":{
+calories:95,protein:.5,carbs:25,fat:.3,
+fiber:4.4,sugar:19,sodium:2,potassium:195,
+calcium:11,iron:.2,magnesium:9,
+vitaminC:8,vitaminA:5,vitaminD:0,
+vitaminB12:0,folate:5
+},
 
-"orange":{calories:62,protein:1.2,carbs:15,fat:.2,fiber:3.1,sugar:12,sodium:0,potassium:237,calcium:52,iron:.1,magnesium:13,vitaminC:70,vitaminA:14,vitaminD:0,vitaminB12:0,folate:39}
+"orange":{
+calories:62,protein:1.2,carbs:15,fat:.2,
+fiber:3.1,sugar:12,sodium:0,potassium:237,
+calcium:52,iron:.1,magnesium:13,
+vitaminC:70,vitaminA:14,vitaminD:0,
+vitaminB12:0,folate:39
+}
 
 };
 
 const found=
 map[key]||
-map[Object.keys(map).find(k=>key.includes(k)||k.includes(key))];
+map[
+Object.keys(map).find(
+k=>key.includes(k)||k.includes(key)
+)
+];
 
 return found||{
-calories:250,protein:10,carbs:30,fat:10,fiber:3,sugar:5,
-sodium:450,potassium:250,calcium:50,iron:1.5,magnesium:25,
-vitaminC:5,vitaminA:50,vitaminD:.2,vitaminB12:.3,folate:40
+calories:250,
+protein:10,
+carbs:30,
+fat:10,
+fiber:3,
+sugar:5,
+sodium:450,
+potassium:250,
+calcium:50,
+iron:1.5,
+magnesium:25,
+vitaminC:5,
+vitaminA:50,
+vitaminD:.2,
+vitaminB12:.3,
+folate:40
 };
 
 }
+
+
+/* =========================================================
+LOCAL SCANNER
+========================================================= */
 
 async function analyzeFoodLocally(dataUrl){
 
@@ -1068,262 +2290,1185 @@ currentLanguage==="ar"
 "loading"
 );
 
-const classifier=await getLocalFoodClassifier();
-const predictions=await classifier(dataUrl,{topk:5});
-const best=Array.isArray(predictions)?predictions[0]:null;
+const classifier=
+await getLocalFoodClassifier();
 
-if(!best?.label)throw new Error("No food prediction returned.");
+const predictions=
+await classifier(
+dataUrl,
+{topk:5}
+);
 
-const label=String(best.label)
+const best=
+Array.isArray(predictions)
+?predictions[0]
+:null;
+
+if(!best?.label){
+throw new Error(
+"No food prediction returned."
+);
+}
+
+const label=
+String(best.label)
 .replace(/_/g," ")
 .replace(/\s+/g," ")
 .trim()
-.replace(/\b\w/g,c=>c.toUpperCase());
+.replace(
+/\b\w/g,
+c=>c.toUpperCase()
+);
 
-const nutrition=localFoodNutrition(label);
+const nutrition=
+localFoodNutrition(label);
 
 return{
+
 foodName:label,
+
 foodNameArabic:label,
-description:currentLanguage==="ar"
+
+description:
+currentLanguage==="ar"
 ?"تم التعرف على الطعام محلياً. القيم الغذائية تقديرية."
 :"Food was recognized locally. Nutrition values are estimates.",
-servingSize:"1 serving (estimated)",
-confidence:Math.round((Number(best.score)||0)*100),
+
+servingSize:"100 g",
+
+servingGrams:100,
+
+confidence:
+Math.round(
+(Number(best.score)||0)*100
+),
+
 ...nutrition,
+
+nutritionPer100g:true,
+
+ingredients:[],
+
 healthNotes:[
 currentLanguage==="ar"
 ?"القيم الغذائية تقديرية وقد تختلف حسب الكمية والوصفة."
 :"Nutrition values are estimated and may vary by portion and recipe."
 ],
-suggestion:currentLanguage==="ar"
+
+suggestion:
+currentLanguage==="ar"
 ?"تحققي من حجم الحصة قبل حفظ الوجبة."
 :"Check the serving size before saving."
-};
 
-}
-
-function normalizeFoodResult(food){
-
-const n=food?.nutrients||food?.nutrition||food?.nutritionInfo||{};
-const name=food?.foodName||food?.name||food?.title||food?.food||"Food";
-const local=localFoodNutrition(name);
-
-const pick=(...values)=>{
-for(const v of values){
-const num=Number(v);
-if(Number.isFinite(num)&&num>0)return num;
-}
-return 0;
-};
-
-return{
-...food,
-foodName:name,
-foodNameArabic:food.foodNameArabic||food.nameArabic||name,
-servingSize:food.servingSize||food.serving||"1 serving",
-confidence:food.confidence??food.confidenceScore??0,
-
-calories:pick(food.calories,n.calories,n.energy_kcal,n.kcal,local.calories),
-protein:pick(food.protein,food.protein_g,n.protein_g,n.protein,local.protein),
-carbs:pick(food.carbs,food.carbs_g,food.carbohydrates,n.carbs_g,n.carbs,n.carbohydrates_g,n.carbohydrates,local.carbs),
-fat:pick(food.fat,food.fat_g,n.fat_g,n.fat,local.fat),
-fiber:pick(food.fiber,food.fiber_g,n.fiber_g,n.fiber,local.fiber),
-sugar:pick(food.sugar,food.sugar_g,n.sugar_g,n.sugar,local.sugar),
-sodium:pick(food.sodium,food.sodium_mg,n.sodium_mg,n.sodium,local.sodium),
-potassium:pick(food.potassium,food.potassium_mg,n.potassium_mg,n.potassium,local.potassium),
-calcium:pick(food.calcium,food.calcium_mg,n.calcium_mg,n.calcium,local.calcium),
-iron:pick(food.iron,food.iron_mg,n.iron_mg,n.iron,local.iron),
-magnesium:pick(food.magnesium,food.magnesium_mg,n.magnesium_mg,n.magnesium,local.magnesium),
-vitaminC:pick(food.vitaminC,food.vitamin_c,food.vitamin_c_mg,n.vitaminC,n.vitamin_c,n.vitamin_c_mg,local.vitaminC),
-vitaminA:pick(food.vitaminA,food.vitamin_a,food.vitamin_a_ug,n.vitaminA,n.vitamin_a,n.vitamin_a_ug,local.vitaminA),
-vitaminD:pick(food.vitaminD,food.vitamin_d,food.vitamin_d_ug,n.vitaminD,n.vitamin_d,n.vitamin_d_ug,local.vitaminD),
-vitaminB12:pick(food.vitaminB12,food.vitamin_b12,food.vitamin_b12_ug,n.vitaminB12,n.vitamin_b12,n.vitamin_b12_ug,local.vitaminB12),
-folate:pick(food.folate,food.folate_ug,n.folate,n.folate_ug,local.folate),
-
-healthNotes:Array.isArray(food.healthNotes)?food.healthNotes:[],
-suggestion:food.suggestion||""
 };
 
 }
 
 
 /* =========================================================
-   DISPLAY FOOD
+NORMALIZE FOOD RESULT
+========================================================= */
+
+function normalizeFoodResult(food){
+
+const n=
+food?.nutrients||
+food?.nutrition||
+food?.nutritionInfo||
+{};
+
+const name=
+food?.foodName||
+food?.name||
+food?.title||
+food?.food||
+"Food";
+
+const local=
+localFoodNutrition(name);
+
+
+function pick(...values){
+
+for(const v of values){
+
+const num=Number(v);
+
+if(Number.isFinite(num)&&num>0){
+return num;
+}
+
+}
+
+return 0;
+
+}
+
+
+let ingredients=
+normalizeIngredients(
+food?.ingredients||
+food?.ingredientList||
+food?.ingredientsList||
+[]
+);
+
+
+const servingGrams=
+Number(
+food?.servingGrams||
+food?.serving_grams||
+food?.portionGrams||
+100
+)||100;
+
+
+return{
+
+...food,
+
+foodName:name,
+
+foodNameArabic:
+food.foodNameArabic||
+food.nameArabic||
+name,
+
+servingSize:
+food.servingSize||
+food.serving||
+"100 g",
+
+servingGrams,
+
+confidence:
+food.confidence??
+food.confidenceScore??
+0,
+
+calories:pick(
+food.calories,
+n.calories,
+n.energy_kcal,
+n.kcal,
+local.calories
+),
+
+protein:pick(
+food.protein,
+food.protein_g,
+n.protein_g,
+n.protein,
+local.protein
+),
+
+carbs:pick(
+food.carbs,
+food.carbs_g,
+food.carbohydrates,
+n.carbs_g,
+n.carbs,
+n.carbohydrates_g,
+n.carbohydrates,
+local.carbs
+),
+
+fat:pick(
+food.fat,
+food.fat_g,
+n.fat_g,
+n.fat,
+local.fat
+),
+
+fiber:pick(
+food.fiber,
+food.fiber_g,
+n.fiber_g,
+n.fiber,
+local.fiber
+),
+
+sugar:pick(
+food.sugar,
+food.sugar_g,
+n.sugar_g,
+n.sugar,
+local.sugar
+),
+
+sodium:pick(
+food.sodium,
+food.sodium_mg,
+n.sodium_mg,
+n.sodium,
+local.sodium
+),
+
+potassium:pick(
+food.potassium,
+food.potassium_mg,
+n.potassium_mg,
+n.potassium,
+local.potassium
+),
+
+calcium:pick(
+food.calcium,
+food.calcium_mg,
+n.calcium_mg,
+n.calcium,
+local.calcium
+),
+
+iron:pick(
+food.iron,
+food.iron_mg,
+n.iron_mg,
+n.iron,
+local.iron
+),
+
+magnesium:pick(
+food.magnesium,
+food.magnesium_mg,
+n.magnesium_mg,
+n.magnesium,
+local.magnesium
+),
+
+vitaminC:pick(
+food.vitaminC,
+food.vitamin_c,
+food.vitamin_c_mg,
+n.vitaminC,
+n.vitamin_c,
+n.vitamin_c_mg,
+local.vitaminC
+),
+
+vitaminA:pick(
+food.vitaminA,
+food.vitamin_a,
+food.vitamin_a_ug,
+n.vitaminA,
+n.vitamin_a,
+n.vitamin_a_ug,
+local.vitaminA
+),
+
+vitaminD:pick(
+food.vitaminD,
+food.vitamin_d,
+food.vitamin_d_ug,
+n.vitaminD,
+n.vitamin_d,
+n.vitamin_d_ug,
+local.vitaminD
+),
+
+vitaminB12:pick(
+food.vitaminB12,
+food.vitamin_b12,
+food.vitamin_b12_ug,
+n.vitaminB12,
+n.vitamin_b12,
+n.vitamin_b12_ug,
+local.vitaminB12
+),
+
+folate:pick(
+food.folate,
+food.folate_ug,
+n.folate,
+n.folate_ug,
+local.folate
+),
+
+ingredients,
+
+nutritionPer100g:
+food.nutritionPer100g!==false
+
+};
+
+}
+
+
+/* =========================================================
+INGREDIENT NORMALIZATION
+========================================================= */
+
+function normalizeIngredients(list){
+
+if(!Array.isArray(list)){
+return[];
+}
+
+return list.map((item,index)=>{
+
+if(typeof item==="string"){
+
+return{
+id:Date.now()+index,
+name:item,
+amount:"",
+unit:"g"
+};
+
+}
+
+return{
+
+id:Date.now()+index,
+
+name:
+item.name||
+item.ingredient||
+item.text||
+"",
+
+amount:
+item.amount||
+item.quantity||
+item.grams||
+"",
+
+unit:
+item.unit||
+"g"
+
+};
+
+}).filter(
+item=>item.name
+);
+
+}
+
+
+/* =========================================================
+DISPLAY FOOD
 ========================================================= */
 
 function displayFoodResult(food){
 
-document.getElementById("foodResult").style.display="block";
+document.getElementById("foodResult")
+.style.display="block";
 
-document.getElementById("resultName").textContent=
+
+document.getElementById("resultName")
+.textContent=
 currentLanguage==="ar"
-?(food.foodNameArabic||food.foodName||"Food")
-:(food.foodName||food.foodNameArabic||"Food");
+?(food.foodNameArabic||
+food.foodName||
+"Food")
+:(food.foodName||
+food.foodNameArabic||
+"Food");
 
-document.getElementById("resultDescription").textContent=food.description||"";
 
-document.getElementById("resultServing").textContent=
-(currentLanguage==="ar"?"الحصة: ":"Serving: ")+
-(food.servingSize||"Estimated serving");
+document.getElementById("resultDescription")
+.textContent=
+food.description||"";
 
-document.getElementById("resultConfidence").textContent=
-(currentLanguage==="ar"?"دقة التعرف: ":"AI confidence: ")+
-(food.confidence||0)+"%";
 
-setText("rCalories",number(food.calories));
-setText("rProtein",number(food.protein)+" g");
-setText("rCarbs",number(food.carbs)+" g");
-setText("rFat",number(food.fat)+" g");
-setText("rFiber",number(food.fiber)+" g");
-setText("rSugar",number(food.sugar)+" g");
+document.getElementById("resultServing")
+.textContent=
+(
+currentLanguage==="ar"
+?"الحصة الأصلية: "
+:"Original serving: "
+)+
+(food.servingSize||"100 g");
 
-setText("rSodium",number(food.sodium)+" mg");
-setText("rPotassium",number(food.potassium)+" mg");
-setText("rCalcium",number(food.calcium)+" mg");
-setText("rIron",number(food.iron)+" mg");
-setText("rMagnesium",number(food.magnesium)+" mg");
-setText("rVitaminC",number(food.vitaminC)+" mg");
-setText("rVitaminA",number(food.vitaminA)+" µg");
-setText("rVitaminD",number(food.vitaminD)+" µg");
-setText("rVitaminB12",number(food.vitaminB12)+" µg");
-setText("rFolate",number(food.folate)+" µg");
 
-const notes=Array.isArray(food.healthNotes)?food.healthNotes:[];
+document.getElementById("resultConfidence")
+.textContent=
+(
+currentLanguage==="ar"
+?"دقة التعرف: "
+:"AI confidence: "
+)+
+(food.confidence||0)+
+"%";
 
-const notesHTML=notes.length
-?`
+
+const servingInput=
+document.getElementById(
+"scannerServingAmount"
+);
+
+const servingUnit=
+document.getElementById(
+"scannerServingUnit"
+);
+
+
+if(servingInput){
+
+if(
+!servingInput.value||
+servingInput.dataset.foodId!==String(food.foodName)
+){
+
+servingInput.value=
+food.servingGrams||100;
+
+servingInput.dataset.foodId=
+String(food.foodName);
+
+}
+
+}
+
+
+if(servingUnit){
+
+servingUnit.value=
+food.servingUnit||
+"g";
+
+}
+
+
+updateScannerNutrition();
+
+
+renderScannerIngredients();
+
+
+const notes=
+Array.isArray(food.healthNotes)
+?food.healthNotes
+:[];
+
+
+const notesHTML=
+notes.length
+?
+`
 <h3>${escapeHTML(t("healthNotes"))}</h3>
+
 <ul class="ai-list">
-${notes.map(n=>`<li>${escapeHTML(n)}</li>`).join("")}
-</ul>`
+
+${notes.map(
+n=>`<li>${escapeHTML(n)}</li>`
+).join("")}
+
+</ul>
+`
 :"";
 
-document.getElementById("healthNotes").innerHTML=
+
+document.getElementById("healthNotes")
+.innerHTML=
 notesHTML+
-(food.suggestion
-?`<p><strong>${escapeHTML(t("suggestion"))}:</strong> ${escapeHTML(food.suggestion)}</p>`
-:"");
+(
+food.suggestion
+?
+`
+<p>
+<strong>
+${escapeHTML(t("suggestion"))}:
+</strong>
+${escapeHTML(food.suggestion)}
+</p>
+`
+:""
+);
 
 }
 
 
 /* =========================================================
-   SAVE MEAL
+SCANNER SERVING
 ========================================================= */
 
-document.getElementById("saveMeal").addEventListener("click",saveCurrentMeal);
+function setScannerServing(amount){
+
+const input=
+document.getElementById(
+"scannerServingAmount"
+);
+
+if(!input)return;
+
+input.value=amount;
+
+updateScannerNutrition();
+
+}
+
+
+document
+.getElementById("scannerServingAmount")
+.addEventListener(
+"input",
+updateScannerNutrition
+);
+
+
+document
+.getElementById("scannerServingUnit")
+.addEventListener(
+"change",
+updateScannerNutrition
+);
+
+
+function updateScannerNutrition(){
+
+if(!currentFood)return;
+
+const input=
+document.getElementById(
+"scannerServingAmount"
+);
+
+const unit=
+document.getElementById(
+"scannerServingUnit"
+).value;
+
+
+let amount=
+Number(input.value)||100;
+
+if(amount<=0){
+amount=100;
+}
+
+
+let base=
+Number(
+currentFood.servingGrams||
+100
+)||100;
+
+
+/*
+ The nutrition values returned by the AI
+ are treated as the nutrition reference
+ for the original serving.
+
+ For a standard 100 g database result,
+ base = 100.
+
+ For an API that reports a 250 g serving,
+ base can be 250.
+*/
+
+const factor=
+amount/base;
+
+
+const fields={
+
+calories:"rCalories",
+
+protein:"rProtein",
+
+carbs:"rCarbs",
+
+fat:"rFat",
+
+fiber:"rFiber",
+
+sugar:"rSugar",
+
+sodium:"rSodium",
+
+potassium:"rPotassium",
+
+calcium:"rCalcium",
+
+iron:"rIron",
+
+magnesium:"rMagnesium",
+
+vitaminC:"rVitaminC",
+
+vitaminA:"rVitaminA",
+
+vitaminD:"rVitaminD",
+
+vitaminB12:"rVitaminB12",
+
+folate:"rFolate"
+
+};
+
+
+Object.entries(fields)
+.forEach(([key,id])=>{
+
+const value=
+(Number(currentFood[key])||0)*
+factor;
+
+let suffix="";
+
+if(
+[
+"calories"
+].includes(key)
+){
+suffix="";
+}
+else if(
+[
+"protein",
+"carbs",
+"fat",
+"fiber",
+"sugar"
+].includes(key)
+){
+suffix=" g";
+}
+else if(
+[
+"vitaminA",
+"vitaminD",
+"vitaminB12",
+"folate"
+].includes(key)
+){
+suffix=" µg";
+}
+else{
+suffix=" mg";
+}
+
+setText(
+id,
+number(value)+suffix
+);
+
+});
+
+
+currentFood._selectedAmount=amount;
+currentFood._selectedUnit=unit;
+currentFood._nutritionFactor=factor;
+
+}
+
+
+/* =========================================================
+INGREDIENT UI
+========================================================= */
+
+function renderScannerIngredients(){
+
+const container=
+document.getElementById(
+"scannerIngredients"
+);
+
+if(!container)return;
+
+const ingredients=
+Array.isArray(currentFood?.ingredients)
+?currentFood.ingredients
+:[];
+
+
+if(!ingredients.length){
+
+container.innerHTML=
+`
+<p class="small-note">
+${escapeHTML(t("ingredientsUnavailable"))}
+</p>
+`;
+
+return;
+
+}
+
+
+container.innerHTML=
+ingredients.map(
+(ingredient,index)=>`
+
+<div class="ingredient-row">
+
+<input
+value="${escapeHTML(ingredient.name)}"
+placeholder="${escapeHTML(t("ingredients"))}"
+oninput="updateScannerIngredient(${index},'name',this.value)"
+>
+
+<input
+type="number"
+min="0"
+step="0.1"
+value="${escapeHTML(ingredient.amount)}"
+placeholder="${escapeHTML(t("amount"))}"
+oninput="updateScannerIngredient(${index},'amount',this.value)"
+>
+
+<select
+onchange="updateScannerIngredient(${index},'unit',this.value)"
+>
+
+<option value="g" ${ingredient.unit==="g"?"selected":""}>
+g
+</option>
+
+<option value="ml" ${ingredient.unit==="ml"?"selected":""}>
+ml
+</option>
+
+<option value="piece" ${ingredient.unit==="piece"?"selected":""}>
+${escapeHTML(t("piece"))}
+</option>
+
+<option value="tbsp" ${ingredient.unit==="tbsp"?"selected":""}>
+tbsp
+</option>
+
+<option value="tsp" ${ingredient.unit==="tsp"?"selected":""}>
+tsp
+</option>
+
+<option value="cup" ${ingredient.unit==="cup"?"selected":""}>
+cup
+</option>
+
+</select>
+
+<button
+class="ingredient-remove"
+type="button"
+title="${escapeHTML(t("removeIngredient"))}"
+onclick="removeScannerIngredient(${index})">
+×
+</button>
+
+</div>
+
+`
+).join("");
+
+}
+
+
+function updateScannerIngredient(index,key,value){
+
+if(!currentFood)return;
+
+if(!Array.isArray(currentFood.ingredients)){
+currentFood.ingredients=[];
+}
+
+if(!currentFood.ingredients[index]){
+return;
+}
+
+currentFood.ingredients[index][key]=value;
+
+}
+
+
+function addScannerIngredient(){
+
+if(!currentFood)return;
+
+if(!Array.isArray(currentFood.ingredients)){
+currentFood.ingredients=[];
+}
+
+currentFood.ingredients.push({
+
+id:Date.now(),
+
+name:"",
+
+amount:"",
+
+unit:"g"
+
+});
+
+renderScannerIngredients();
+
+}
+
+
+function removeScannerIngredient(index){
+
+if(!currentFood?.ingredients)return;
+
+currentFood.ingredients.splice(index,1);
+
+renderScannerIngredients();
+
+}
+
+
+/* =========================================================
+SAVE MEAL
+========================================================= */
+
+document
+.getElementById("saveMeal")
+.addEventListener(
+"click",
+saveCurrentMeal
+);
+
 
 function saveCurrentMeal(){
 
 if(!currentFood)return;
 
+
+updateScannerNutrition();
+
+
+const factor=
+Number(
+currentFood._nutritionFactor
+)||1;
+
+
+const meal={
+
+id:Date.now(),
+
+date:new Date().toISOString(),
+
+foodName:
+currentFood.foodName||"Food",
+
+foodNameArabic:
+currentFood.foodNameArabic||
+currentFood.foodName||
+"Food",
+
+description:
+currentFood.description||"",
+
+servingSize:
+`${currentFood._selectedAmount||100} ${currentFood._selectedUnit||"g"}`,
+
+servingAmount:
+Number(
+currentFood._selectedAmount
+)||100,
+
+servingUnit:
+currentFood._selectedUnit||
+"g",
+
+ingredients:
+JSON.parse(
+JSON.stringify(
+currentFood.ingredients||[]
+)
+),
+
+calories:
+(Number(currentFood.calories)||0)*factor,
+
+protein:
+(Number(currentFood.protein)||0)*factor,
+
+carbs:
+(Number(currentFood.carbs)||0)*factor,
+
+fat:
+(Number(currentFood.fat)||0)*factor,
+
+fiber:
+(Number(currentFood.fiber)||0)*factor,
+
+sugar:
+(Number(currentFood.sugar)||0)*factor,
+
+sodium:
+(Number(currentFood.sodium)||0)*factor,
+
+potassium:
+(Number(currentFood.potassium)||0)*factor,
+
+calcium:
+(Number(currentFood.calcium)||0)*factor,
+
+iron:
+(Number(currentFood.iron)||0)*factor,
+
+magnesium:
+(Number(currentFood.magnesium)||0)*factor,
+
+vitaminC:
+(Number(currentFood.vitaminC)||0)*factor,
+
+vitaminA:
+(Number(currentFood.vitaminA)||0)*factor,
+
+vitaminD:
+(Number(currentFood.vitaminD)||0)*factor,
+
+vitaminB12:
+(Number(currentFood.vitaminB12)||0)*factor,
+
+folate:
+(Number(currentFood.folate)||0)*factor
+
+};
+
+
 const meals=getMeals();
 
-meals.unshift({
-id:Date.now(),
-date:new Date().toISOString(),
-...currentFood
-});
+meals.unshift(meal);
 
-localStorage.setItem(STORAGE.meals,JSON.stringify(meals));
+localStorage.setItem(
+STORAGE.meals,
+JSON.stringify(meals)
+);
+
 
 updateDashboard();
 
-setStatus("scannerStatus",t("mealSaved"),"success");
+showToast(t("mealSaved"));
 
 }
 
 
 /* =========================================================
-   FOOD DATABASE
+FOOD DATABASE
 ========================================================= */
 
-document.getElementById("searchFoodBtn").addEventListener("click",searchFood);
+document
+.getElementById("searchFoodBtn")
+.addEventListener(
+"click",
+searchFood
+);
 
-document.getElementById("foodSearch").addEventListener("keydown",e=>{
-if(e.key==="Enter")searchFood();
-});
+
+document
+.getElementById("foodSearch")
+.addEventListener(
+"keydown",
+e=>{
+if(e.key==="Enter"){
+searchFood();
+}
+}
+);
+
 
 async function searchFood(){
 
-const query=document.getElementById("foodSearch").value.trim();
+const query=
+document
+.getElementById("foodSearch")
+.value
+.trim();
+
 if(!query)return;
+
 
 setStatus(
 "databaseStatus",
-currentLanguage==="ar"?"جاري البحث في قاعدة الطعام...":"Searching food database...",
+currentLanguage==="ar"
+?"جاري البحث في قاعدة الطعام..."
+:"Searching food database...",
 "loading"
 );
 
-const list=document.getElementById("foodList");
+
+const list=
+document.getElementById("foodList");
+
 list.innerHTML="";
+
 
 try{
 
 const url=
 "https://world.openfoodfacts.org/cgi/search.pl"+
-"?search_terms="+encodeURIComponent(query)+
-"&search_simple=1&action=process&json=1&page_size=20";
+"?search_terms="+
+encodeURIComponent(query)+
+"&search_simple=1"+
+"&action=process"+
+"&json=1"+
+"&page_size=20";
 
-const response=await fetch(url);
 
-if(!response.ok)throw new Error("Food database request failed.");
+const response=
+await fetch(url);
 
-const data=await response.json();
-const products=data.products||[];
+
+if(!response.ok){
+throw new Error(
+"Food database request failed."
+);
+}
+
+
+const data=
+await response.json();
+
+const products=
+data.products||[];
+
 
 if(!products.length){
 
 list.innerHTML=
-`<p>${currentLanguage==="ar"?"لم يتم العثور على أطعمة.":"No foods found."}</p>`;
-
-return;
+`
+<p>
+${
+currentLanguage==="ar"
+?"لم يتم العثور على أطعمة."
+:"No foods found."
 }
-
-products.forEach(product=>{
-
-const item=document.createElement("div");
-item.className="food-item";
-
-const name=product.product_name||"Unknown food";
-const brand=product.brands||"";
-const calories=product.nutriments?.["energy-kcal_100g"];
-const protein=product.nutriments?.proteins_100g;
-
-item.innerHTML=`
-<div>
-<div class="food-item-name">${escapeHTML(name)}</div>
-<div class="food-item-small">${escapeHTML(brand)}</div>
-<div class="food-item-small">100 g</div>
-</div>
-
-<button class="btn btn-secondary">+</button>
+</p>
 `;
 
-item.querySelector("button").addEventListener("click",()=>{
-addDatabaseFood({
+setStatus(
+"databaseStatus",
+"",
+""
+);
+
+return;
+
+}
+
+
+products.forEach(
+(product,index)=>{
+
+const item=
+document.createElement("div");
+
+item.className="food-item";
+
+
+const name=
+product.product_name||
+"Unknown food";
+
+const brand=
+product.brands||"";
+
+
+const nutrients=
+extractOFFNutrition(
+product
+);
+
+
+const ingredients=
+parseOFFIngredients(product);
+
+
+const ingredientCount=
+ingredients.length;
+
+
+item.innerHTML=
+`
+
+<div style="flex:1">
+
+<div class="food-item-name">
+${escapeHTML(name)}
+</div>
+
+${
+brand
+?
+`
+<div class="food-item-small">
+${escapeHTML(t("brand"))}:
+${escapeHTML(brand)}
+</div>
+`
+:""
+}
+
+<div class="food-item-small">
+${number(nutrients.calories)}
+ kcal / 100 g
+•
+${number(nutrients.protein)} g
+protein
+</div>
+
+<div class="food-item-small">
+${ingredientCount}
+${currentLanguage==="ar"?" مكونات":" ingredients"}
+</div>
+
+<div
+id="db-detail-${index}"
+class="database-detail"
+style="display:none">
+</div>
+
+</div>
+
+<div class="actions" style="margin-top:0">
+
+<button
+class="btn btn-secondary"
+type="button"
+onclick="showDatabaseFood(${index})">
+${escapeHTML(t("viewFood"))}
+</button>
+
+<button
+class="btn btn-primary"
+type="button"
+onclick="addDatabaseFoodByIndex(${index})">
+${escapeHTML(t("addFood"))}
+</button>
+
+</div>
+`;
+
+
+item._foodData={
 name,
-calories:calories||0,
-protein:protein||0
-});
-});
+brand,
+ingredients,
+nutrition:nutrients,
+servingGrams:100,
+product
+};
+
 
 list.appendChild(item);
 
-});
+}
+);
+
 
 setStatus(
 "databaseStatus",
-currentLanguage==="ar"?"تم تحميل قاعدة الطعام.":"Food database loaded.",
+currentLanguage==="ar"
+?"تم تحميل قاعدة الطعام."
+:"Food database loaded.",
 "success"
 );
 
+
 }catch(error){
+
+console.error(error);
 
 setStatus(
 "databaseStatus",
-error.message||"Food database search failed.",
+error.message||
+"Food database search failed.",
 "error"
 );
 
@@ -1331,50 +3476,558 @@ error.message||"Food database search failed.",
 
 }
 
-function addDatabaseFood(food){
 
-const meals=getMeals();
+/* =========================================================
+OPEN FOOD FACTS NUTRITION
+========================================================= */
 
-meals.unshift({
-id:Date.now(),
-date:new Date().toISOString(),
-foodName:food.name,
-calories:Number(food.calories)||0,
-protein:Number(food.protein)||0,
-carbs:0,
-fat:0,
-fiber:0,
-sugar:0,
-sodium:0,
-potassium:0,
-calcium:0,
-iron:0,
-magnesium:0,
-vitaminC:0,
-vitaminA:0,
-vitaminD:0,
-vitaminB12:0,
-folate:0,
-servingSize:"100 g"
-});
+function extractOFFNutrition(product){
 
-localStorage.setItem(STORAGE.meals,JSON.stringify(meals));
+const n=
+product?.nutriments||{};
 
-updateDashboard();
 
-alert(t("foodAdded"));
+function first(...values){
+
+for(const value of values){
+
+const num=Number(value);
+
+if(Number.isFinite(num)){
+return num;
+}
+
+}
+
+return 0;
+
+}
+
+
+return{
+
+calories:first(
+n["energy-kcal_100g"],
+n["energy-kcal_value"],
+n["energy-kcal"]
+),
+
+protein:first(
+n["proteins_100g"]
+),
+
+carbs:first(
+n["carbohydrates_100g"]
+),
+
+fat:first(
+n["fat_100g"]
+),
+
+fiber:first(
+n["fiber_100g"]
+),
+
+sugar:first(
+n["sugars_100g"]
+),
+
+sodium:first(
+n["sodium_100g"]
+)*1000,
+
+potassium:first(
+n["potassium_100g"]
+)*1000,
+
+calcium:first(
+n["calcium_100g"]
+)*1000,
+
+iron:first(
+n["iron_100g"]
+)*1000,
+
+magnesium:first(
+n["magnesium_100g"]
+)*1000,
+
+vitaminC:first(
+n["vitamin-c_100g"]
+)*1000,
+
+vitaminA:first(
+n["vitamin-a_100g"]
+)*1000000,
+
+vitaminD:first(
+n["vitamin-d_100g"]
+)*1000000,
+
+vitaminB12:first(
+n["vitamin-b12_100g"]
+)*1000000,
+
+folate:first(
+n["folates_100g"],
+n["folate_100g"]
+)*1000000
+
+};
 
 }
 
 
 /* =========================================================
-   PROFILE
+OPEN FOOD FACTS INGREDIENTS
+========================================================= */
+
+function parseOFFIngredients(product){
+
+const raw=
+product?.ingredients_text||
+product?.ingredients_text_en||
+"";
+
+
+if(!raw){
+return[];
+}
+
+
+/*
+ Open Food Facts normally returns a
+ comma-separated ingredient string.
+*/
+
+return raw
+.split(/[,;]/)
+.map(
+(name,index)=>({
+
+id:Date.now()+index,
+
+name:name.trim(),
+
+amount:"",
+
+unit:"g"
+
+})
+)
+.filter(
+item=>item.name
+);
+
+}
+
+
+/* =========================================================
+DATABASE DETAILS
+========================================================= */
+
+let databaseResults=[];
+
+
+function getDatabaseItems(){
+
+const list=
+document.getElementById("foodList");
+
+return Array.from(
+list.children
+).map(
+item=>item._foodData
+);
+
+}
+
+
+function showDatabaseFood(index){
+
+const items=
+getDatabaseItems();
+
+const food=items[index];
+
+if(!food)return;
+
+
+const detail=
+document.getElementById(
+`db-detail-${index}`
+);
+
+if(!detail)return;
+
+
+if(
+detail.style.display==="block"
+){
+
+detail.style.display="none";
+return;
+
+}
+
+
+const n=food.nutrition;
+
+
+detail.innerHTML=
+`
+
+<div class="small-note">
+
+<strong>
+${escapeHTML(t("foodDetails"))}
+</strong>
+
+<br><br>
+
+${escapeHTML(t("per100g"))}
+
+<br><br>
+
+${escapeHTML(t("calories"))}:
+${number(n.calories)} kcal
+
+<br>
+
+${escapeHTML(t("protein"))}:
+${number(n.protein)} g
+
+<br>
+
+${escapeHTML(t("carbs"))}:
+${number(n.carbs)} g
+
+<br>
+
+${escapeHTML(t("fat"))}:
+${number(n.fat)} g
+
+<br>
+
+${escapeHTML(t("fiber"))}:
+${number(n.fiber)} g
+
+<br>
+
+${escapeHTML(t("sugar"))}:
+${number(n.sugar)} g
+
+<br>
+
+${escapeHTML(t("sodium"))}:
+${number(n.sodium)} mg
+
+<br>
+
+${escapeHTML(t("potassium"))}:
+${number(n.potassium)} mg
+
+<br>
+
+${escapeHTML(t("calcium"))}:
+${number(n.calcium)} mg
+
+<br>
+
+${escapeHTML(t("iron"))}:
+${number(n.iron)} mg
+
+</div>
+
+
+<div class="serving-box">
+
+<h3>
+${escapeHTML(t("adjustServing"))}
+</h3>
+
+<div class="serving-row">
+
+<div class="field">
+
+<label>
+${escapeHTML(t("amount"))}
+</label>
+
+<input
+id="dbAmount-${index}"
+type="number"
+min="1"
+step="1"
+value="100">
+
+</div>
+
+<div class="field">
+
+<label>
+${escapeHTML(t("unit"))}
+</label>
+
+<select id="dbUnit-${index}">
+<option value="g">g</option>
+<option value="ml">ml</option>
+<option value="piece">
+${escapeHTML(t("piece"))}
+</option>
+</select>
+
+</div>
+
+</div>
+
+<div
+id="dbCalc-${index}"
+class="small-note"
+style="margin-top:12px">
+</div>
+
+</div>
+
+
+<div class="ingredients-box">
+
+<h3>
+${escapeHTML(t("ingredients"))}
+</h3>
+
+${
+food.ingredients.length
+?
+food.ingredients.map(
+ingredient=>
+`
+<div class="food-item">
+
+<div>
+<strong>
+${escapeHTML(ingredient.name)}
+</strong>
+</div>
+
+<div class="food-item-small">
+${escapeHTML(ingredient.amount||"")}
+${escapeHTML(ingredient.unit||"")}
+</div>
+
+</div>
+`
+).join("")
+:
+`
+<p class="small-note">
+${escapeHTML(t("ingredientsUnavailable"))}
+</p>
+`
+}
+
+</div>
+`;
+
+
+detail.style.display="block";
+
+
+const amountInput=
+document.getElementById(
+`dbAmount-${index}`
+);
+
+
+const unitInput=
+document.getElementById(
+`dbUnit-${index}`
+);
+
+
+const recalc=()=>{
+
+const amount=
+Number(amountInput.value)||100;
+
+const factor=
+amount/100;
+
+const calories=n.calories*factor;
+const protein=n.protein*factor;
+const carbs=n.carbs*factor;
+const fat=n.fat*factor;
+const fiber=n.fiber*factor;
+
+document.getElementById(
+`dbCalc-${index}`
+).innerHTML=
+`
+
+<strong>
+${number(calories)} kcal
+</strong>
+
+<br>
+
+${number(protein)} g protein
+•
+${number(carbs)} g carbs
+•
+${number(fat)} g fat
+•
+${number(fiber)} g fiber
+
+`;
+
+};
+
+
+amountInput.addEventListener(
+"input",
+recalc
+);
+
+unitInput.addEventListener(
+"change",
+recalc
+);
+
+recalc();
+
+}
+
+
+/* =========================================================
+ADD DATABASE FOOD
+========================================================= */
+
+function addDatabaseFoodByIndex(index){
+
+const items=
+getDatabaseItems();
+
+const food=items[index];
+
+if(!food)return;
+
+
+const amountInput=
+document.getElementById(
+`dbAmount-${index}`
+);
+
+const unitInput=
+document.getElementById(
+`dbUnit-${index}`
+);
+
+
+const amount=
+Number(amountInput?.value)||100;
+
+const unit=
+unitInput?.value||"g";
+
+
+const factor=
+amount/100;
+
+const n=food.nutrition;
+
+
+const meal={
+
+id:Date.now(),
+
+date:new Date().toISOString(),
+
+foodName:food.name,
+
+foodNameArabic:food.name,
+
+brand:food.brand,
+
+description:
+food.brand||
+"Food database item",
+
+servingSize:
+`${amount} ${unit}`,
+
+servingAmount:amount,
+
+servingUnit:unit,
+
+ingredients:
+JSON.parse(
+JSON.stringify(
+food.ingredients||[]
+)
+),
+
+calories:n.calories*factor,
+
+protein:n.protein*factor,
+
+carbs:n.carbs*factor,
+
+fat:n.fat*factor,
+
+fiber:n.fiber*factor,
+
+sugar:n.sugar*factor,
+
+sodium:n.sodium*factor,
+
+potassium:n.potassium*factor,
+
+calcium:n.calcium*factor,
+
+iron:n.iron*factor,
+
+magnesium:n.magnesium*factor,
+
+vitaminC:n.vitaminC*factor,
+
+vitaminA:n.vitaminA*factor,
+
+vitaminD:n.vitaminD*factor,
+
+vitaminB12:n.vitaminB12*factor,
+
+folate:n.folate*factor
+
+};
+
+
+const meals=getMeals();
+
+meals.unshift(meal);
+
+localStorage.setItem(
+STORAGE.meals,
+JSON.stringify(meals)
+);
+
+
+updateDashboard();
+
+showToast(t("foodAdded"));
+
+}
+
+
+/* =========================================================
+PROFILE
 ========================================================= */
 
 function loadProfile(){
 
 const profile=getProfile();
+
 if(!profile)return;
+
 
 setValue("age",profile.age);
 setValue("sex",profile.sex);
@@ -1393,23 +4046,43 @@ updateBMI();
 
 }
 
-document.getElementById("saveProfile").addEventListener("click",saveProfile);
+
+document
+.getElementById("saveProfile")
+.addEventListener(
+"click",
+saveProfile
+);
+
 
 function saveProfile(){
 
-const existing=getProfile()||{};
+const existing=
+getProfile()||{};
 
-const weight=Number(document.getElementById("weight").value);
+
+const weight=
+Number(
+document.getElementById("weight").value
+);
+
 
 const profile={
 
 ...existing,
 
-age:Number(document.getElementById("age").value),
+age:
+Number(
+document.getElementById("age").value
+),
 
-sex:document.getElementById("sex").value,
+sex:
+document.getElementById("sex").value,
 
-height:Number(document.getElementById("height").value),
+height:
+Number(
+document.getElementById("height").value
+),
 
 weight,
 
@@ -1417,100 +4090,176 @@ startingWeight:
 Number(existing.startingWeight)||
 weight,
 
-goal:document.getElementById("goal").value,
+goal:
+document.getElementById("goal").value,
 
-activity:document.getElementById("activity").value,
+activity:
+document.getElementById("activity").value,
 
 targetWeight:
-Number(document.getElementById("targetWeight").value),
+Number(
+document.getElementById("targetWeight").value
+),
 
 water:
-Number(document.getElementById("water").value),
+Number(
+document.getElementById("water").value
+),
 
 calorieGoal:
-Number(document.getElementById("calorieGoal").value),
+Number(
+document.getElementById("calorieGoal").value
+),
 
 proteinGoal:
-Number(document.getElementById("proteinGoal").value),
+Number(
+document.getElementById("proteinGoal").value
+),
 
 waterGoal:
-Number(document.getElementById("waterGoal").value),
+Number(
+document.getElementById("waterGoal").value
+),
 
 goalMode:
 document.getElementById("goalMode").value
 
 };
 
-localStorage.setItem(STORAGE.profile,JSON.stringify(profile));
+
+localStorage.setItem(
+STORAGE.profile,
+JSON.stringify(profile)
+);
+
 
 updateBMI();
 updateDashboard();
 
-setStatus("profileStatus",t("profileSaved"),"success");
+
+setStatus(
+"profileStatus",
+t("profileSaved"),
+"success"
+);
 
 }
 
 
 /* =========================================================
-   BMI
+BMI
 ========================================================= */
 
 function updateBMI(){
 
-const height=Number(document.getElementById("height").value);
-const weight=Number(document.getElementById("weight").value);
+const height=
+Number(
+document.getElementById("height").value
+);
+
+const weight=
+Number(
+document.getElementById("weight").value
+);
+
 
 if(!height||!weight){
 
 setText("bmiValue","--");
 setText("bmiText","");
+
 return;
 
 }
 
-const bmi=weight/Math.pow(height/100,2);
 
-setText("bmiValue",bmi.toFixed(1));
+const bmi=
+weight/
+Math.pow(
+height/100,
+2
+);
+
+
+setText(
+"bmiValue",
+bmi.toFixed(1)
+);
+
 
 let text="";
 
-if(bmi<18.5)
-text=currentLanguage==="ar"?"أقل من النطاق المعتاد للبالغين":"Below healthy BMI range";
-else if(bmi<25)
-text=currentLanguage==="ar"?"ضمن النطاق المعتاد للبالغين":"Healthy BMI range";
-else if(bmi<30)
-text=currentLanguage==="ar"?"أعلى من النطاق المعتاد للبالغين":"Above healthy BMI range";
-else
-text=currentLanguage==="ar"?"ضمن نطاق السمنة وفق تصنيف BMI":"BMI is in obesity range";
 
-setText("bmiText",text);
+if(bmi<18.5){
+
+text=
+currentLanguage==="ar"
+?"أقل من النطاق المعتاد للبالغين"
+:"Below healthy BMI range";
+
+}else if(bmi<25){
+
+text=
+currentLanguage==="ar"
+?"ضمن النطاق المعتاد للبالغين"
+:"Healthy BMI range";
+
+}else if(bmi<30){
+
+text=
+currentLanguage==="ar"
+?"أعلى من النطاق المعتاد للبالغين"
+:"Above healthy BMI range";
+
+}else{
+
+text=
+currentLanguage==="ar"
+?"ضمن نطاق السمنة وفق تصنيف BMI"
+:"BMI is in obesity range";
 
 }
 
+
+setText(
+"bmiText",
+text
+);
+
+}
+
+
 ["height","weight"].forEach(id=>{
-document.getElementById(id).addEventListener("input",updateBMI);
+
+document
+.getElementById(id)
+.addEventListener(
+"input",
+updateBMI
+);
+
 });
 
 
 /* =========================================================
-   PROFILE AI
+PROFILE AI
 ========================================================= */
 
-document.getElementById("analyzeProfile").addEventListener("click",analyzeProfile);
-document.getElementById("saveProfileAnalysis").addEventListener("click",saveProfileAnalysis);
+document
+.getElementById("analyzeProfile")
+.addEventListener(
+"click",
+analyzeProfile
+);
 
 
-/*
- IMPORTANT FIX:
+document
+.getElementById("saveProfileAnalysis")
+.addEventListener(
+"click",
+saveProfileAnalysis
+);
 
- We first try:
-   /api/analyze-profile
-
- Then, if that endpoint does not exist, we try:
-   /api/analyze-profile.js
-
- This means the frontend works with either Vercel routing style.
-*/
 
 async function requestProfileAnalysis(profile){
 
@@ -1519,13 +4268,18 @@ const endpoints=[
 "/api/analyze-profile.js"
 ];
 
+
 let lastError=null;
+
 
 for(const endpoint of endpoints){
 
 try{
 
-const response=await fetch(endpoint,{
+const response=
+await fetch(
+endpoint,
+{
 method:"POST",
 headers:{
 "Content-Type":"application/json",
@@ -1535,58 +4289,86 @@ body:JSON.stringify({
 ...profile,
 language:currentLanguage
 })
-});
+}
+);
 
-const result=await safeJSON(response);
+
+const result=
+await safeJSON(response);
+
 
 if(response.ok){
+
 return{
 response,
 result,
 endpoint
 };
+
 }
 
-lastError=new Error(
+
+lastError=
+new Error(
 result?.error||
 result?.message||
 `Profile API failed: ${response.status}`
 );
 
-/*
- Try the second endpoint when the first one is not available.
-*/
-if(response.status===404||response.status===405){
+
+if(
+response.status===404||
+response.status===405
+){
+
 continue;
+
 }
 
+
 throw lastError;
+
 
 }catch(error){
 
 lastError=error;
 
+
 if(
-endpoint===endpoints[0] &&
-(error.message||"").toLowerCase().includes("404")
+endpoint===endpoints[0]&&
+(error.message||"")
+.toLowerCase()
+.includes("404")
 ){
+
 continue;
-}
 
 }
 
 }
 
-throw lastError||new Error("Profile API unavailable.");
+}
+
+
+throw lastError||
+new Error(
+"Profile API unavailable."
+);
 
 }
 
 
 async function analyzeProfile(){
 
-const profile=getProfileFromForm();
+const profile=
+getProfileFromForm();
 
-if(!profile.age||!profile.height||!profile.weight){
+
+if(
+!profile.age||
+!profile.height||
+!profile.weight
+){
 
 setStatus(
 "profileStatus",
@@ -1597,18 +4379,28 @@ currentLanguage==="ar"
 );
 
 return;
+
 }
 
-const button=document.getElementById("analyzeProfile");
+
+const button=
+document.getElementById(
+"analyzeProfile"
+);
+
 
 button.disabled=true;
 
-const originalText=button.textContent;
+
+const originalText=
+button.textContent;
+
 
 button.textContent=
 currentLanguage==="ar"
 ?"جاري التحليل..."
 :"Analyzing...";
+
 
 setStatus(
 "profileStatus",
@@ -1616,25 +4408,14 @@ t("profileLoading"),
 "loading"
 );
 
+
 try{
 
-const {result}=await requestProfileAnalysis(profile);
+const {result}=
+await requestProfileAnalysis(
+profile
+);
 
-console.log("Profile AI response:",result);
-
-/*
- Accept:
-
- { analysis: "..." }
-
- { result: "..." }
-
- { data: {...} }
-
- { data: { analysis: {...} } }
-
- { analysis: {...} }
-*/
 
 let data=
 result?.data||
@@ -1642,10 +4423,6 @@ result?.analysis||
 result?.result||
 null;
 
-/*
- Some APIs return:
- {data:{analysis:{...}}}
-*/
 
 if(
 data&&
@@ -1653,12 +4430,11 @@ typeof data==="object"&&
 data.analysis&&
 typeof data.analysis==="object"
 ){
+
 data=data.analysis;
+
 }
 
-/*
- TEXT ANALYSIS
-*/
 
 if(typeof data==="string"){
 
@@ -1670,13 +4446,10 @@ savedAt:new Date().toISOString()
 
 renderProfileAnalysisText(data);
 
-}
-
-/*
- OBJECT ANALYSIS
-*/
-
-else if(data&&typeof data==="object"){
+}else if(
+data&&
+typeof data==="object"
+){
 
 currentProfileAnalysis={
 type:"data",
@@ -1686,12 +4459,14 @@ savedAt:new Date().toISOString()
 
 renderProfileAnalysis(data);
 
+
 const calories=
 data.calorieTarget??
 data.calorie_target??
 data.dailyCalories??
 data.daily_calories??
 data.recommendedGoals?.calories;
+
 
 const protein=
 data.proteinTarget??
@@ -1700,6 +4475,7 @@ data.dailyProtein??
 data.daily_protein??
 data.recommendedGoals?.protein;
 
+
 const water=
 data.waterTarget??
 data.water_target??
@@ -1707,27 +4483,24 @@ data.dailyWater??
 data.daily_water??
 data.recommendedGoals?.water;
 
+
 saveAnalyzedGoals({
 calories,
 protein,
 water
 });
 
+
 updateDashboard();
 
-}
 
-/*
- If API response is not usable,
- create a local analysis so the feature does not
- become completely unusable.
-*/
+}else{
 
-else{
+const localAnalysis=
+buildLocalProfileAnalysis(
+profile
+);
 
-console.warn("API returned no usable analysis. Creating local profile analysis.");
-
-const localAnalysis=buildLocalProfileAnalysis(profile);
 
 currentProfileAnalysis={
 type:"data",
@@ -1736,17 +4509,30 @@ savedAt:new Date().toISOString(),
 source:"local"
 };
 
-renderProfileAnalysis(localAnalysis);
+
+renderProfileAnalysis(
+localAnalysis
+);
+
 
 saveAnalyzedGoals({
-calories:localAnalysis.calorieTarget,
-protein:localAnalysis.proteinTarget,
-water:localAnalysis.waterTarget
+
+calories:
+localAnalysis.calorieTarget,
+
+protein:
+localAnalysis.proteinTarget,
+
+water:
+localAnalysis.waterTarget
+
 });
+
 
 updateDashboard();
 
 }
+
 
 setStatus(
 "profileStatus",
@@ -1754,18 +4540,22 @@ t("analysisSuccess"),
 "success"
 );
 
+
 }catch(error){
 
-console.error("Profile AI request failed:",error);
+console.error(
+"Profile AI request failed:",
+error
+);
 
-/*
- Even if the API is temporarily unavailable,
- keep the profile-analysis feature usable.
-*/
 
 try{
 
-const localAnalysis=buildLocalProfileAnalysis(profile);
+const localAnalysis=
+buildLocalProfileAnalysis(
+profile
+);
+
 
 currentProfileAnalysis={
 type:"data",
@@ -1774,15 +4564,28 @@ savedAt:new Date().toISOString(),
 source:"local-fallback"
 };
 
-renderProfileAnalysis(localAnalysis);
+
+renderProfileAnalysis(
+localAnalysis
+);
+
 
 saveAnalyzedGoals({
-calories:localAnalysis.calorieTarget,
-protein:localAnalysis.proteinTarget,
-water:localAnalysis.waterTarget
+
+calories:
+localAnalysis.calorieTarget,
+
+protein:
+localAnalysis.proteinTarget,
+
+water:
+localAnalysis.waterTarget
+
 });
 
+
 updateDashboard();
+
 
 setStatus(
 "profileStatus",
@@ -1792,9 +4595,14 @@ currentLanguage==="ar"
 "success"
 );
 
+
 }catch(localError){
 
-console.error("Local profile analysis failed:",localError);
+console.error(
+"Local profile analysis failed.",
+localError
+);
+
 
 setStatus(
 "profileStatus",
@@ -1807,7 +4615,9 @@ t("analysisUnavailable"),
 }finally{
 
 button.disabled=false;
-button.textContent=originalText;
+
+button.textContent=
+originalText;
 
 }
 
@@ -1815,20 +4625,41 @@ button.textContent=originalText;
 
 
 /* =========================================================
-   PROFILE FORM DATA
+PROFILE FORM DATA
 ========================================================= */
 
 function getProfileFromForm(){
 
-const height=Number(document.getElementById("height").value);
-const weight=Number(document.getElementById("weight").value);
-const age=Number(document.getElementById("age").value);
+const height=
+Number(
+document.getElementById("height").value
+);
+
+const weight=
+Number(
+document.getElementById("weight").value
+);
+
+const age=
+Number(
+document.getElementById("age").value
+);
+
 
 let bmi=null;
 
+
 if(height>0&&weight>0){
-bmi=weight/Math.pow(height/100,2);
+
+bmi=
+weight/
+Math.pow(
+height/100,
+2
+);
+
 }
+
 
 return{
 
@@ -1842,7 +4673,9 @@ height,
 weight,
 
 targetWeight:
-Number(document.getElementById("targetWeight").value)||null,
+Number(
+document.getElementById("targetWeight").value
+)||null,
 
 goal:
 document.getElementById("goal").value,
@@ -1851,22 +4684,33 @@ activity:
 document.getElementById("activity").value,
 
 water:
-Number(document.getElementById("water").value)||0,
+Number(
+document.getElementById("water").value
+)||0,
 
 calorieGoal:
-Number(document.getElementById("calorieGoal").value)||null,
+Number(
+document.getElementById("calorieGoal").value
+)||null,
 
 proteinGoal:
-Number(document.getElementById("proteinGoal").value)||null,
+Number(
+document.getElementById("proteinGoal").value
+)||null,
 
 waterGoal:
-Number(document.getElementById("waterGoal").value)||null,
+Number(
+document.getElementById("waterGoal").value
+)||null,
 
 goalMode:
-document.getElementById("goalMode").value||"analysis",
+document.getElementById("goalMode").value||
+"analysis",
 
 bmi:
-bmi?Number(bmi.toFixed(1)):null
+bmi
+?Number(bmi.toFixed(1))
+:null
 
 };
 
@@ -1874,15 +4718,23 @@ bmi?Number(bmi.toFixed(1)):null
 
 
 /* =========================================================
-   LOCAL PROFILE ANALYSIS FALLBACK
+LOCAL PROFILE ANALYSIS
 ========================================================= */
 
 function buildLocalProfileAnalysis(profile){
 
-const weight=Number(profile.weight)||0;
-const height=Number(profile.height)||0;
-const age=Number(profile.age)||0;
-const bmi=Number(profile.bmi)||0;
+const weight=
+Number(profile.weight)||0;
+
+const height=
+Number(profile.height)||0;
+
+const age=
+Number(profile.age)||0;
+
+const bmi=
+Number(profile.bmi)||0;
+
 
 const factors={
 sedentary:1.2,
@@ -1892,9 +4744,17 @@ active:1.725,
 very:1.9
 };
 
-const factor=factors[profile.activity]||1.375;
 
-const sexAdjustment=profile.sex==="male"?5:-161;
+const factor=
+factors[profile.activity]||
+1.375;
+
+
+const sexAdjustment=
+profile.sex==="male"
+?5
+:-161;
+
 
 const bmr=Math.round(
 10*weight+
@@ -1903,19 +4763,38 @@ const bmr=Math.round(
 sexAdjustment
 );
 
-const maintenance=Math.round(bmr*factor);
 
-let calorieTarget=maintenance;
+const maintenance=
+Math.round(
+bmr*factor
+);
 
-if(profile.goal==="lose")
-calorieTarget=Math.max(1200,maintenance-300);
 
-if(profile.goal==="gain")
-calorieTarget=maintenance+250;
+let calorieTarget=
+maintenance;
 
-const recommendedCalories=calorieTarget;
 
-const recommendedProtein=Math.round(
+if(profile.goal==="lose"){
+calorieTarget=
+Math.max(
+1200,
+maintenance-300
+);
+}
+
+
+if(profile.goal==="gain"){
+calorieTarget=
+maintenance+250;
+}
+
+
+const recommendedCalories=
+calorieTarget;
+
+
+const recommendedProtein=
+Math.round(
 weight*
 (
 profile.goal==="gain"
@@ -1926,66 +4805,113 @@ profile.goal==="gain"
 )
 );
 
+
 const recommendedWater=
-Math.max(1,Math.round(weight*.03*10)/10);
+Math.max(
+1,
+Math.round(weight*.03*10)/10
+);
+
 
 if(
 profile.goalMode==="manual"&&
 profile.calorieGoal
 ){
-calorieTarget=profile.calorieGoal;
+
+calorieTarget=
+profile.calorieGoal;
+
 }
 
+
 const proteinTarget=
-profile.goalMode==="manual"&&profile.proteinGoal
-?profile.proteinGoal
-:recommendedProtein;
+profile.goalMode==="manual"&&
+profile.proteinGoal
+?
+profile.proteinGoal
+:
+recommendedProtein;
+
 
 const waterTarget=
-profile.goalMode==="manual"&&profile.waterGoal
-?profile.waterGoal
-:recommendedWater;
+profile.goalMode==="manual"&&
+profile.waterGoal
+?
+profile.waterGoal
+:
+recommendedWater;
+
 
 let bmiAssessment;
 
-if(bmi<18.5)
-bmiAssessment=currentLanguage==="ar"
-?`مؤشر كتلة الجسم ${bmi.toFixed(1)} أقل من النطاق المعتاد للبالغين.`
-:`Your BMI of ${bmi.toFixed(1)} is below the usual adult range.`;
 
-else if(bmi<25)
-bmiAssessment=currentLanguage==="ar"
-?`مؤشر كتلة الجسم ${bmi.toFixed(1)} ضمن النطاق المعتاد للبالغين.`
-:`Your BMI of ${bmi.toFixed(1)} is within the usual adult range.`;
+if(bmi<18.5){
 
-else if(bmi<30)
-bmiAssessment=currentLanguage==="ar"
-?`مؤشر كتلة الجسم ${bmi.toFixed(1)} أعلى من النطاق المعتاد للبالغين.`
-:`Your BMI of ${bmi.toFixed(1)} is above the usual adult range.`;
+bmiAssessment=
+currentLanguage==="ar"
+?
+`مؤشر كتلة الجسم ${bmi.toFixed(1)} أقل من النطاق المعتاد للبالغين.`
+:
+`Your BMI of ${bmi.toFixed(1)} is below the usual adult range.`;
 
-else
-bmiAssessment=currentLanguage==="ar"
-?`مؤشر كتلة الجسم ${bmi.toFixed(1)} يقع ضمن نطاق السمنة وفق تصنيف BMI.`
-:`Your BMI of ${bmi.toFixed(1)} falls in the obesity range by BMI classification.`;
+}else if(bmi<25){
 
-const isArabic=currentLanguage==="ar";
+bmiAssessment=
+currentLanguage==="ar"
+?
+`مؤشر كتلة الجسم ${bmi.toFixed(1)} ضمن النطاق المعتاد للبالغين.`
+:
+`Your BMI of ${bmi.toFixed(1)} is within the usual adult range.`;
+
+}else if(bmi<30){
+
+bmiAssessment=
+currentLanguage==="ar"
+?
+`مؤشر كتلة الجسم ${bmi.toFixed(1)} أعلى من النطاق المعتاد للبالغين.`
+:
+`Your BMI of ${bmi.toFixed(1)} is above the usual adult range.`;
+
+}else{
+
+bmiAssessment=
+currentLanguage==="ar"
+?
+`مؤشر كتلة الجسم ${bmi.toFixed(1)} يقع ضمن نطاق السمنة وفق تصنيف BMI.`
+:
+`Your BMI of ${bmi.toFixed(1)} falls in the obesity range by BMI classification.`;
+
+}
+
+
+const isArabic=
+currentLanguage==="ar";
+
 
 const goalText=
 profile.goal==="lose"
-?(isArabic?"خسارة الوزن":"weight loss"):
+?
+(isArabic?"خسارة الوزن":"weight loss")
+:
 profile.goal==="gain"
-?(isArabic?"زيادة الوزن":"weight gain"):
+?
+(isArabic?"زيادة الوزن":"weight gain")
+:
 (isArabic?"الحفاظ على الوزن":"weight maintenance");
 
-const priorityActions=isArabic
-?[
+
+const priorityActions=
+isArabic
+?
+[
 "سجّلي وجباتك بانتظام حتى تتمكني من متابعة تقدمك.",
 "وزّعي البروتين على الوجبات الرئيسية.",
 "أضيفي الخضار والفواكه ومصادر الألياف إلى وجباتك.",
 "راقبي الماء والسعرات خلال اليوم.",
 "راجعي تقدم الوزن على مدى عدة أسابيع بدلاً من الحكم على يوم واحد."
 ]
-:[
+:
+[
 "Log your meals consistently so you can track your progress.",
 "Spread protein across your main meals.",
 "Include vegetables, fruit and high-fiber foods.",
@@ -1993,25 +4919,33 @@ const priorityActions=isArabic
 "Review weight progress over several weeks rather than judging one day."
 ];
 
-const recommendations=isArabic
-?[
+
+const recommendations=
+isArabic
+?
+[
 `الهدف الحالي: ${goalText}.`,
 `السعرات اليومية المستهدفة: ${Math.round(calorieTarget)} kcal.`,
 `البروتين اليومي المستهدف: ${Math.round(proteinTarget)} g.`,
 `الماء اليومي المستهدف: ${Number(waterTarget).toFixed(1)} L.`
 ]
-:[
+:
+[
 `Current goal: ${goalText}.`,
 `Daily calorie target: ${Math.round(calorieTarget)} kcal.`,
 `Daily protein target: ${Math.round(proteinTarget)} g.`,
 `Daily water target: ${Number(waterTarget).toFixed(1)} L.`
 ];
 
+
 return{
 
-summary:isArabic
-?`بناءً على بيانات ملفك الحالية، هدفك هو ${goalText}. هذه إرشادات عامة لمساعدتك على متابعة التغذية اليومية.`
-:`Based on your current profile, your goal is ${goalText}. These are general guidelines to help you track daily nutrition.`,
+summary:
+isArabic
+?
+`بناءً على بيانات ملفك الحالية، هدفك هو ${goalText}. هذه إرشادات عامة لمساعدتك على متابعة التغذية اليومية.`
+:
+`Based on your current profile, your goal is ${goalText}. These are general guidelines to help you track daily nutrition.`,
 
 bmiAssessment,
 
@@ -2022,30 +4956,63 @@ proteinTarget,
 waterTarget,
 
 recommendedGoals:{
-calories:Math.round(recommendedCalories),
-protein:Math.round(recommendedProtein),
-water:Number(recommendedWater.toFixed(1))
+calories:
+Math.round(recommendedCalories),
+protein:
+Math.round(recommendedProtein),
+water:
+Number(recommendedWater.toFixed(1))
 },
 
 priorityActions,
 
 recommendations,
 
-foodsToPrioritize:isArabic
-?["الخضار والفواكه","مصادر البروتين قليلة الدهون","الحبوب الكاملة والبقوليات","الماء"]
-:["Vegetables and fruit","Lean protein sources","Whole grains and legumes","Water"],
+foodsToPrioritize:
+isArabic
+?
+[
+"الخضار والفواكه",
+"مصادر البروتين قليلة الدهون",
+"الحبوب الكاملة والبقوليات",
+"الماء"
+]
+:
+[
+"Vegetables and fruit",
+"Lean protein sources",
+"Whole grains and legumes",
+"Water"
+],
 
-foodsToLimit:isArabic
-?["المشروبات السكرية","الأطعمة شديدة التصنيع","الأطعمة عالية السعرات منخفضة القيمة الغذائية"]
-:["Sugary drinks","Highly processed foods","High-calorie foods with low nutritional value"],
+foodsToLimit:
+isArabic
+?
+[
+"المشروبات السكرية",
+"الأطعمة شديدة التصنيع",
+"الأطعمة عالية السعرات منخفضة القيمة الغذائية"
+]
+:
+[
+"Sugary drinks",
+"Highly processed foods",
+"High-calorie foods with low nutritional value"
+],
 
-weeklyFocus:isArabic
-?"ركزي هذا الأسبوع على تسجيل الوجبات وتحقيق أهداف السعرات والبروتين والماء في معظم الأيام."
-:"This week, focus on consistent meal logging and meeting your calorie, protein and water targets on most days.",
+weeklyFocus:
+isArabic
+?
+"ركزي هذا الأسبوع على تسجيل الوجبات وتحقيق أهداف السعرات والبروتين والماء في معظم الأيام."
+:
+"This week, focus on consistent meal logging and meeting your calorie, protein and water targets on most days.",
 
-warning:isArabic
-?"هذه الحسابات إرشادات عامة وليست تشخيصاً أو نصيحة طبية."
-:"These calculations and recommendations are general information, not medical advice."
+warning:
+isArabic
+?
+"هذه الحسابات إرشادات عامة وليست تشخيصاً أو نصيحة طبية."
+:
+"These calculations and recommendations are general information, not medical advice."
 
 };
 
@@ -2053,26 +5020,43 @@ warning:isArabic
 
 
 /* =========================================================
-   SAVE AI GOALS
+SAVE ANALYZED GOALS
 ========================================================= */
 
 function saveAnalyzedGoals(goals){
 
-const stored=getProfile()||{};
+const stored=
+getProfile()||{};
+
 
 const normalized={
-calories:Number(goals?.calories)||0,
-protein:Number(goals?.protein)||0,
-water:Number(goals?.water)||0
+
+calories:
+Number(goals?.calories)||0,
+
+protein:
+Number(goals?.protein)||0,
+
+water:
+Number(goals?.water)||0
+
 };
+
 
 if(
 !normalized.calories&&
 !normalized.protein&&
 !normalized.water
-)return;
+){
 
-stored.analysisGoals=normalized;
+return;
+
+}
+
+
+stored.analysisGoals=
+normalized;
+
 
 localStorage.setItem(
 STORAGE.profile,
@@ -2083,35 +5067,75 @@ JSON.stringify(stored)
 
 
 /* =========================================================
-   RENDER PROFILE ANALYSIS
+RENDER PROFILE ANALYSIS
 ========================================================= */
 
 function renderProfileAnalysisText(text){
 
-const box=document.getElementById("profileAI");
-const content=document.getElementById("profileAnalysis");
-const saveButton=document.getElementById("saveProfileAnalysis");
+const box=
+document.getElementById(
+"profileAI"
+);
+
+const content=
+document.getElementById(
+"profileAnalysis"
+);
+
+const saveButton=
+document.getElementById(
+"saveProfileAnalysis"
+);
+
 
 box.style.display="block";
+
 saveButton.disabled=false;
 
-content.innerHTML=`
+
+content.innerHTML=
+`
+
 <div class="ai-box">
-<h3>${escapeHTML(t("summary"))}</h3>
-<div style="white-space:pre-wrap;line-height:1.7">${escapeHTML(text)}</div>
+
+<h3>
+${escapeHTML(t("summary"))}
+</h3>
+
+<div
+style="white-space:pre-wrap;line-height:1.7">
+${escapeHTML(text)}
 </div>
+
+</div>
+
 `;
 
 }
 
+
 function renderProfileAnalysis(data){
 
-const box=document.getElementById("profileAI");
-const content=document.getElementById("profileAnalysis");
-const saveButton=document.getElementById("saveProfileAnalysis");
+const box=
+document.getElementById(
+"profileAI"
+);
+
+const content=
+document.getElementById(
+"profileAnalysis"
+);
+
+const saveButton=
+document.getElementById(
+"saveProfileAnalysis"
+);
+
 
 box.style.display="block";
+
 saveButton.disabled=false;
+
 
 const calories=
 data.calorieTarget??
@@ -2121,6 +5145,7 @@ data.daily_calories??
 data.recommendedGoals?.calories??
 0;
 
+
 const protein=
 data.proteinTarget??
 data.protein_target??
@@ -2128,6 +5153,7 @@ data.dailyProtein??
 data.daily_protein??
 data.recommendedGoals?.protein??
 0;
+
 
 const water=
 data.waterTarget??
@@ -2137,55 +5163,103 @@ data.daily_water??
 data.recommendedGoals?.water??
 0;
 
-content.innerHTML=`
+
+content.innerHTML=
+`
 
 <div class="ai-box">
 
-<h3>${escapeHTML(t("summary"))}</h3>
+<h3>
+${escapeHTML(t("summary"))}
+</h3>
 
-<p>${escapeHTML(data.summary||"")}</p>
+<p>
+${escapeHTML(data.summary||"")}
+</p>
 
-<h3>${escapeHTML(t("bmiAssessment"))}</h3>
 
-<p>${escapeHTML(data.bmiAssessment||"")}</p>
+<h3>
+${escapeHTML(t("bmiAssessment"))}
+</h3>
+
+<p>
+${escapeHTML(data.bmiAssessment||"")}
+</p>
+
 
 <div class="grid">
 
 <div class="stat">
-<div class="stat-value">${number(calories)}</div>
-<div class="stat-label">${escapeHTML(t("dailyCalories"))}</div>
+<div class="stat-value">
+${number(calories)}
+</div>
+<div class="stat-label">
+${escapeHTML(t("dailyCalories"))}
+</div>
 </div>
 
 <div class="stat">
-<div class="stat-value">${number(protein)} g</div>
-<div class="stat-label">${escapeHTML(t("dailyProtein"))}</div>
+<div class="stat-value">
+${number(protein)} g
+</div>
+<div class="stat-label">
+${escapeHTML(t("dailyProtein"))}
+</div>
 </div>
 
 <div class="stat">
-<div class="stat-value">${number(water)} L</div>
-<div class="stat-label">${escapeHTML(t("dailyWater"))}</div>
+<div class="stat-value">
+${number(water)} L
+</div>
+<div class="stat-label">
+${escapeHTML(t("dailyWater"))}
+</div>
 </div>
 
 </div>
 
-${makeList(t("priorityActions"),data.priorityActions)}
 
-${makeList(t("recommendations"),data.recommendations)}
+${makeList(
+t("priorityActions"),
+data.priorityActions
+)}
 
-${makeList(t("foodsToPrioritize"),data.foodsToPrioritize)}
+${makeList(
+t("recommendations"),
+data.recommendations
+)}
 
-${makeList(t("foodsToLimit"),data.foodsToLimit)}
+${makeList(
+t("foodsToPrioritize"),
+data.foodsToPrioritize
+)}
 
-<h3>${escapeHTML(t("weeklyFocus"))}</h3>
+${makeList(
+t("foodsToLimit"),
+data.foodsToLimit
+)}
 
-<p>${escapeHTML(data.weeklyFocus||"")}</p>
+
+<h3>
+${escapeHTML(t("weeklyFocus"))}
+</h3>
+
+<p>
+${escapeHTML(data.weeklyFocus||"")}
+</p>
+
 
 ${
 data.warning
-?`
+?
+`
 <p>
-<strong>${escapeHTML(t("note"))}:</strong>
+<strong>
+${escapeHTML(t("note"))}:
+</strong>
+
 ${escapeHTML(data.warning)}
+
 </p>
 `
 :""
@@ -2199,7 +5273,7 @@ ${escapeHTML(data.warning)}
 
 
 /* =========================================================
-   SAVE PROFILE ANALYSIS
+SAVE PROFILE ANALYSIS
 ========================================================= */
 
 function saveProfileAnalysis(){
@@ -2213,36 +5287,55 @@ currentLanguage==="ar"
 );
 
 return;
+
 }
 
+
 const saved={
+
 ...currentProfileAnalysis,
-savedAt:new Date().toISOString(),
-language:currentLanguage,
-profile:getProfileFromForm()
+
+savedAt:
+new Date().toISOString(),
+
+language:
+currentLanguage,
+
+profile:
+getProfileFromForm()
+
 };
+
 
 localStorage.setItem(
 STORAGE.profileAnalysis,
 JSON.stringify(saved)
 );
 
-const storedProfile=getProfile()||{};
 
-storedProfile.savedProfileAnalysis=saved;
+const storedProfile=
+getProfile()||{};
+
+
+storedProfile.savedProfileAnalysis=
+saved;
+
 
 localStorage.setItem(
 STORAGE.profile,
 JSON.stringify(storedProfile)
 );
 
-showToast(t("analysisSaved"));
+
+showToast(
+t("analysisSaved")
+);
 
 }
 
 
 /* =========================================================
-   RESTORE SAVED ANALYSIS
+RESTORE PROFILE ANALYSIS
 ========================================================= */
 
 function restoreSavedProfileAnalysis(){
@@ -2250,27 +5343,48 @@ function restoreSavedProfileAnalysis(){
 try{
 
 const raw=
-localStorage.getItem(STORAGE.profileAnalysis);
+localStorage.getItem(
+STORAGE.profileAnalysis
+);
 
 if(!raw)return;
 
-const saved=JSON.parse(raw);
 
-if(!saved||!saved.content)return;
+const saved=
+JSON.parse(raw);
 
-currentProfileAnalysis=saved;
+
+if(
+!saved||
+!saved.content
+)return;
+
+
+currentProfileAnalysis=
+saved;
+
 
 if(saved.type==="text"){
-renderProfileAnalysisText(saved.content);
+
+renderProfileAnalysisText(
+saved.content
+);
+
 }else if(saved.type==="data"){
-renderProfileAnalysis(saved.content);
+
+renderProfileAnalysis(
+saved.content
+);
+
 }
+
 
 setStatus(
 "profileStatus",
 t("analysisRestored"),
 "success"
 );
+
 
 }catch(error){
 
@@ -2285,20 +5399,31 @@ error
 
 
 /* =========================================================
-   LIST RENDERER
+LIST RENDERER
 ========================================================= */
 
 function makeList(title,values){
 
-if(!Array.isArray(values)||!values.length)return"";
+if(
+!Array.isArray(values)||
+!values.length
+){
+
+return"";
+
+}
+
 
 return`
 
-<h3>${escapeHTML(title)}</h3>
+<h3>
+${escapeHTML(title)}
+</h3>
 
 <ul class="ai-list">
 
-${values.map(value=>
+${values.map(
+value=>
 `<li>${escapeHTML(value)}</li>`
 ).join("")}
 
@@ -2310,145 +5435,301 @@ ${values.map(value=>
 
 
 /* =========================================================
-   DASHBOARD
+DASHBOARD
 ========================================================= */
 
 function updateDashboard(){
 
-const meals=getMeals();
+const meals=
+getMeals();
 
-const today=new Date().toISOString().slice(0,10);
 
-const todayMeals=meals.filter(
-meal=>String(meal.date).slice(0,10)===today
+const today=
+new Date()
+.toISOString()
+.slice(0,10);
+
+
+const todayMeals=
+meals.filter(
+meal=>
+String(meal.date)
+.slice(0,10)===today
 );
 
-const calories=sum(todayMeals,"calories");
-const protein=sum(todayMeals,"protein");
 
-const profile=getProfile();
+const calories=
+sum(
+todayMeals,
+"calories"
+);
 
-setText("dashCalories",Math.round(calories));
-setText("dashProtein",Math.round(protein)+" g");
+
+const protein=
+sum(
+todayMeals,
+"protein"
+);
+
+
+const profile=
+getProfile();
+
+
+setText(
+"dashCalories",
+Math.round(calories)
+);
+
+
+setText(
+"dashProtein",
+Math.round(protein)+" g"
+);
+
 
 setText(
 "dashWater",
 Number(profile?.water||0).toFixed(1)+" L"
 );
 
-if(profile?.height&&profile?.weight){
+
+if(
+profile?.height&&
+profile?.weight
+){
 
 const bmi=
 profile.weight/
-Math.pow(profile.height/100,2);
+Math.pow(
+profile.height/100,
+2
+);
 
-setText("dashBMI",bmi.toFixed(1));
+setText(
+"dashBMI",
+bmi.toFixed(1)
+);
 
 }else{
 
-setText("dashBMI","--");
+setText(
+"dashBMI",
+"--"
+);
 
 }
 
-updateGoalsDashboard(profile,calories,protein);
+
+updateGoalsDashboard(
+profile,
+calories,
+protein
+);
 
 }
 
 
-function updateGoalsDashboard(profile,calories,protein){
+/* =========================================================
+GOALS DASHBOARD
+========================================================= */
 
-const mode=profile?.goalMode||"analysis";
+function updateGoalsDashboard(
+profile,
+calories,
+protein
+){
 
-const analysisGoals=profile?.analysisGoals||{};
+const mode=
+profile?.goalMode||"analysis";
+
+
+const analysisGoals=
+profile?.analysisGoals||{};
+
 
 const calorieGoal=
 mode==="manual"
-?Number(profile?.calorieGoal)||0
-:Number(analysisGoals.calories)||
+?
+Number(profile?.calorieGoal)||0
+:
+Number(analysisGoals.calories)||
 Number(profile?.calorieGoal)||0;
+
 
 const proteinGoal=
 mode==="manual"
-?Number(profile?.proteinGoal)||0
-:Number(analysisGoals.protein)||
+?
+Number(profile?.proteinGoal)||0
+:
+Number(analysisGoals.protein)||
 Number(profile?.proteinGoal)||0;
+
 
 const waterGoal=
 mode==="manual"
-?Number(profile?.waterGoal)||0
-:Number(analysisGoals.water)||
+?
+Number(profile?.waterGoal)||0
+:
+Number(analysisGoals.water)||
 Number(profile?.waterGoal)||0;
 
-const waterToday=Number(profile?.water)||0;
 
-setProgress("goalCaloriesBar",calories,calorieGoal);
-setProgress("goalProteinBar",protein,proteinGoal);
-setProgress("goalWaterBar",waterToday,waterGoal);
+const waterToday=
+Number(profile?.water)||0;
+
+
+setProgress(
+"goalCaloriesBar",
+calories,
+calorieGoal
+);
+
+
+setProgress(
+"goalProteinBar",
+protein,
+proteinGoal
+);
+
+
+setProgress(
+"goalWaterBar",
+waterToday,
+waterGoal
+);
+
 
 setText(
 "goalCaloriesText",
 calorieGoal
-?Math.round(calories)+" / "+Math.round(calorieGoal)+" kcal"
-:t("setCalorieGoal")
+?
+Math.round(calories)+
+" / "+
+Math.round(calorieGoal)+
+" kcal"
+:
+t("setCalorieGoal")
 );
+
 
 setText(
 "goalProteinText",
 proteinGoal
-?Math.round(protein)+" / "+Math.round(proteinGoal)+" g"
-:t("setProteinGoal")
+?
+Math.round(protein)+
+" / "+
+Math.round(proteinGoal)+
+" g"
+:
+t("setProteinGoal")
 );
+
 
 setText(
 "goalWaterText",
 waterGoal
-?waterToday.toFixed(1)+" / "+waterGoal.toFixed(1)+" L"
-:t("setWaterGoal")
+?
+waterToday.toFixed(1)+
+" / "+
+waterGoal.toFixed(1)+
+" L"
+:
+t("setWaterGoal")
 );
 
-const weight=Number(profile?.weight)||0;
-const targetWeight=Number(profile?.targetWeight)||0;
+
+const weight=
+Number(profile?.weight)||0;
+
+
+const targetWeight=
+Number(profile?.targetWeight)||0;
+
 
 if(weight&&targetWeight){
 
-const goal=profile?.goal||"lose";
+const goal=
+profile?.goal||"lose";
+
 
 setText(
 "goalWeightText",
+
 currentLanguage==="ar"
-?"الحالي: "+weight.toFixed(1)+" كغ • المستهدف: "+targetWeight.toFixed(1)+" كغ"
-:"Current: "+weight.toFixed(1)+" kg • Target: "+targetWeight.toFixed(1)+" kg"
+?
+"الحالي: "+
+weight.toFixed(1)+
+" كغ • المستهدف: "+
+targetWeight.toFixed(1)+
+" كغ"
+:
+"Current: "+
+weight.toFixed(1)+
+" kg • Target: "+
+targetWeight.toFixed(1)+
+" kg"
 );
+
 
 let progress=0;
 
-if(goal==="lose"&&weight>targetWeight){
+
+if(
+goal==="lose"&&
+weight>targetWeight
+){
 
 const startWeight=
-Number(profile?.startingWeight)||weight;
+Number(profile?.startingWeight)||
+weight;
+
 
 progress=
 startWeight>targetWeight
-?((startWeight-weight)/(startWeight-targetWeight))*100
-:0;
+?
+(
+(startWeight-weight)/
+(startWeight-targetWeight)
+)*100
+:
+0;
 
-}else if(goal==="gain"&&weight<targetWeight){
+
+}else if(
+goal==="gain"&&
+weight<targetWeight
+){
 
 const startWeight=
-Number(profile?.startingWeight)||weight;
+Number(profile?.startingWeight)||
+weight;
+
 
 progress=
 targetWeight>startWeight
-?((weight-startWeight)/(targetWeight-startWeight))*100
-:0;
+?
+(
+(weight-startWeight)/
+(targetWeight-startWeight)
+)*100
+:
+0;
 
-}else if(goal==="maintain"){
+
+}else if(
+goal==="maintain"
+){
 
 progress=
 Math.max(
 0,
-100-Math.abs(weight-targetWeight)*10
+100-
+Math.abs(
+weight-targetWeight
+)*10
 );
+
 
 }else if(
 (goal==="lose"&&weight<=targetWeight)||
@@ -2459,115 +5740,208 @@ progress=100;
 
 }
 
-progress=Math.max(0,Math.min(100,progress));
+
+progress=
+Math.max(
+0,
+Math.min(
+100,
+progress
+)
+);
+
 
 setText(
 "goalWeightProgress",
+
 currentLanguage==="ar"
-?"التقدم: "+Math.round(progress)+"%"
-:"Progress: "+Math.round(progress)+"%"
+?
+"التقدم: "+
+Math.round(progress)+
+"%"
+:
+"Progress: "+
+Math.round(progress)+
+"%"
 );
+
 
 }else{
 
 setText(
 "goalWeightText",
+
 currentLanguage==="ar"
-?"أدخل الوزن والوزن المستهدف في الملف الشخصي"
-:"Add your weight and target weight in Profile"
+?
+"أدخل الوزن والوزن المستهدف في الملف الشخصي"
+:
+"Add your weight and target weight in Profile"
 );
 
-setText("goalWeightProgress","");
+setText(
+"goalWeightProgress",
+""
+);
 
 }
+
 
 const goalLabels={
-en:{
+
 lose:t("goalTypeLose"),
 maintain:t("goalTypeMaintain"),
 gain:t("goalTypeGain")
-},
-ar:{
-lose:t("goalTypeLose"),
-maintain:t("goalTypeMaintain"),
-gain:t("goalTypeGain")
-}
+
 };
+
 
 setText(
 "goalTypeText",
-goalLabels[currentLanguage][profile?.goal||"lose"]
+goalLabels[
+profile?.goal||"lose"
+]
 );
+
 
 const caloriePct=
 calorieGoal
-?Math.min(100,(calories/calorieGoal)*100)
-:0;
+?
+Math.min(
+100,
+(calories/calorieGoal)*100
+)
+:
+0;
+
 
 const proteinPct=
 proteinGoal
-?Math.min(100,(protein/proteinGoal)*100)
-:0;
+?
+Math.min(
+100,
+(protein/proteinGoal)*100
+)
+:
+0;
+
 
 const waterPct=
 waterGoal
-?Math.min(100,(waterToday/waterGoal)*100)
-:0;
+?
+Math.min(
+100,
+(waterToday/waterGoal)*100
+)
+:
+0;
+
 
 const values=
-[caloriePct,proteinPct,waterPct].filter(v=>v>0);
+[
+caloriePct,
+proteinPct,
+waterPct
+].filter(
+v=>v>0
+);
+
 
 const overall=
 values.length
-?Math.round(values.reduce((a,b)=>a+b,0)/values.length)
-:0;
+?
+Math.round(
+values.reduce(
+(a,b)=>a+b,
+0
+)/values.length
+)
+:
+0;
 
-setText("goalTodayText",overall+"%");
 
-setText("goalSummary",t("goalSummary"));
+setText(
+"goalTodayText",
+overall+"%"
+);
+
+
+setText(
+"goalSummary",
+t("goalSummary")
+);
 
 }
 
 
 /* =========================================================
-   PROGRESS
+PROGRESS
 ========================================================= */
 
-function setProgress(id,current,target){
+function setProgress(
+id,
+current,
+target
+){
 
-const el=document.getElementById(id);
+const el=
+document.getElementById(id);
 
 if(!el)return;
 
+
 const percentage=
 target>0
-?Math.max(0,Math.min(100,(Number(current)/Number(target))*100))
-:0;
+?
+Math.max(
+0,
+Math.min(
+100,
+(Number(current)/Number(target))*100
+)
+)
+:
+0;
 
-el.style.width=percentage+"%";
+
+el.style.width=
+percentage+"%";
 
 }
 
 
 /* =========================================================
-   HISTORY
+HISTORY
 ========================================================= */
 
 function renderHistory(){
 
-const container=document.getElementById("mealHistory");
-const meals=getMeals();
+const container=
+document.getElementById(
+"mealHistory"
+);
+
+
+const meals=
+getMeals();
+
 
 if(!meals.length){
 
 container.innerHTML=
-`<p>${escapeHTML(t("noMeals"))}</p>`;
+`
+<p>
+${escapeHTML(t("noMeals"))}
+</p>
+`;
 
 return;
+
 }
 
+
 container.innerHTML=
-meals.map(meal=>`
+meals.map(
+meal=>`
 
 <div class="meal">
 
@@ -2576,33 +5950,109 @@ meals.map(meal=>`
 <div>
 
 <div class="meal-name">
-${escapeHTML(meal.foodName||"Food")}
+
+${escapeHTML(
+meal.foodName||"Food"
+)}
+
 </div>
 
 <div class="food-item-small">
-${new Date(meal.date).toLocaleString()}
-</div>
+
+${new Date(
+meal.date
+).toLocaleString()}
 
 </div>
 
-<button class="delete" onclick="deleteMeal(${meal.id})">
+</div>
+
+
+<button
+class="delete"
+onclick="deleteMeal(${meal.id})">
 ×
 </button>
 
 </div>
 
-<div style="margin-top:10px;color:var(--muted)">
 
-${number(meal.calories)} kcal
-• ${number(meal.protein)}g protein
-• ${number(meal.carbs)}g carbs
-• ${number(meal.fat)}g fat
+<div
+style="margin-top:10px;color:var(--muted)">
+
+${number(meal.calories)}
+kcal
+•
+${number(meal.protein)}g protein
+•
+${number(meal.carbs)}g carbs
+•
+${number(meal.fat)}g fat
 
 </div>
 
+
+${
+meal.servingSize
+?
+`
+<div class="food-item-small"
+style="margin-top:7px">
+${escapeHTML(meal.servingSize)}
+</div>
+`
+:""
+}
+
+
+${
+Array.isArray(meal.ingredients)&&
+meal.ingredients.length
+?
+`
+<details style="margin-top:10px">
+
+<summary style="cursor:pointer;font-weight:700">
+${escapeHTML(t("ingredients"))}
+</summary>
+
+<ul class="ai-list">
+
+${meal.ingredients.map(
+ingredient=>
+`
+<li>
+${escapeHTML(ingredient.name)}
+${
+ingredient.amount
+?
+" — "+
+escapeHTML(
+ingredient.amount
+)
++
+" "+
+escapeHTML(
+ingredient.unit||"g"
+)
+:
+""
+}
+</li>
+`
+).join("")}
+
+</ul>
+
+</details>
+`
+:""
+}
+
 </div>
 
-`).join("");
+`
+).join("");
 
 }
 
@@ -2610,32 +6060,49 @@ ${number(meal.calories)} kcal
 function deleteMeal(id){
 
 const meals=
-getMeals().filter(meal=>meal.id!==id);
+getMeals()
+.filter(
+meal=>meal.id!==id
+);
+
 
 localStorage.setItem(
 STORAGE.meals,
 JSON.stringify(meals)
 );
 
+
 renderHistory();
+
 updateDashboard();
 
 }
 
-document.getElementById("clearHistory").addEventListener("click",()=>{
 
-if(!confirm(t("deleteHistory")))return;
+document
+.getElementById("clearHistory")
+.addEventListener(
+"click",
+()=>{
 
-localStorage.removeItem(STORAGE.meals);
+if(!confirm(t("deleteHistory"))){
+return;
+}
+
+localStorage.removeItem(
+STORAGE.meals
+);
 
 renderHistory();
+
 updateDashboard();
 
-});
+}
+);
 
 
 /* =========================================================
-   UTILITIES
+UTILITIES
 ========================================================= */
 
 function getMeals(){
@@ -2643,7 +6110,9 @@ function getMeals(){
 try{
 
 return JSON.parse(
-localStorage.getItem(STORAGE.meals)||"[]"
+localStorage.getItem(
+STORAGE.meals
+)||"[]"
 );
 
 }catch{
@@ -2654,12 +6123,15 @@ return[];
 
 }
 
+
 function getProfile(){
 
 try{
 
 return JSON.parse(
-localStorage.getItem(STORAGE.profile)||"null"
+localStorage.getItem(
+STORAGE.profile
+)||"null"
 );
 
 }catch{
@@ -2670,27 +6142,38 @@ return null;
 
 }
 
+
 function setValue(id,value){
 
-const el=document.getElementById(id);
+const el=
+document.getElementById(id);
 
-if(el)el.value=value??"";
+if(el){
+el.value=value??"";
+}
 
 }
+
 
 function setText(id,value){
 
-const el=document.getElementById(id);
+const el=
+document.getElementById(id);
 
-if(el)el.textContent=value;
+if(el){
+el.textContent=value;
+}
 
 }
+
 
 function number(value){
 
 const n=Number(value);
 
-if(!Number.isFinite(n))return 0;
+if(!Number.isFinite(n)){
+return 0;
+}
 
 return Number.isInteger(n)
 ?n
@@ -2698,38 +6181,58 @@ return Number.isInteger(n)
 
 }
 
-function sum(array,property){
+
+function sum(
+array,
+property
+){
 
 return array.reduce(
 (total,item)=>
-total+(Number(item[property])||0),
+total+
+(Number(item[property])||0),
 0
 );
 
 }
 
-function setStatus(id,message,type){
 
-const el=document.getElementById(id);
+function setStatus(
+id,
+message,
+type
+){
+
+const el=
+document.getElementById(id);
 
 if(!el)return;
 
+
 el.textContent=message;
+
 
 if(!message){
 
 el.className="status";
 
 return;
-}
-
-el.className="status show "+type;
 
 }
+
+
+el.className=
+"status show "+
+type;
+
+}
+
 
 async function safeJSON(response){
 
-const text=await response.text();
+const text=
+await response.text();
+
 
 try{
 
@@ -2746,66 +6249,109 @@ text.slice(0,250)
 
 }
 
+
 function escapeHTML(value){
 
 return String(value??"")
-.replaceAll("&","&amp;")
-.replaceAll("<","&lt;")
-.replaceAll(">","&gt;")
-.replaceAll('"',"&quot;")
-.replaceAll("'","&#039;");
+.replaceAll(
+"&",
+"&amp;"
+)
+.replaceAll(
+"<",
+"&lt;"
+)
+.replaceAll(
+">",
+"&gt;"
+)
+.replaceAll(
+'"',
+"&quot;"
+)
+.replaceAll(
+"'",
+"&#039;"
+);
 
 }
 
+
 function showToast(message){
 
-const toast=document.createElement("div");
+const toast=
+document.createElement("div");
 
-toast.textContent=message;
+
+toast.textContent=
+message;
+
 
 toast.style.position="fixed";
 toast.style.bottom="25px";
 toast.style.left="50%";
-toast.style.transform="translateX(-50%)";
+toast.style.transform=
+"translateX(-50%)";
 toast.style.zIndex="9999";
 toast.style.padding="14px 20px";
 toast.style.borderRadius="14px";
 toast.style.background="#18181b";
 toast.style.color="#fff";
 toast.style.fontWeight="700";
-toast.style.boxShadow="0 10px 30px rgba(0,0,0,.2)";
+toast.style.boxShadow=
+"0 10px 30px rgba(0,0,0,.2)";
 
-document.body.appendChild(toast);
 
-setTimeout(()=>{
+document.body.appendChild(
+toast
+);
+
+
+setTimeout(
+()=>{
 toast.remove();
-},2500);
+},
+2500
+);
 
 }
 
 
 /* =========================================================
-   CLEAR SCANNER
+CLEAR SCANNER
 ========================================================= */
 
-document.getElementById("clearScanner").addEventListener("click",()=>{
+document
+.getElementById("clearScanner")
+.addEventListener(
+"click",
+()=>{
 
 imageData=null;
 currentFood=null;
 
 foodImage.value="";
+
 preview.src="";
+
 preview.style.display="none";
 
-document.getElementById("foodResult").style.display="none";
+document
+.getElementById("foodResult")
+.style.display="none";
 
-setStatus("scannerStatus","","");
+setStatus(
+"scannerStatus",
+"",
+""
+);
 
-});
+}
+);
 
 
 /* =========================================================
-   INITIALIZE
+INITIALIZE
 ========================================================= */
 
 applyLanguage();
