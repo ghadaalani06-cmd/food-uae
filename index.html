@@ -2075,20 +2075,29 @@ async function getLocalFoodClassifier() {
 
 function localFoodNutrition(label) {
   const key = String(label||"").toLowerCase().replace(/_/g," ").replace(/\s+/g," ").trim();
+  // Approximate nutrition per typical serving. Used only when the AI API does not return nutrition.
   const map = {
-    "pizza":[285,12,36,10,2.5,3.8,4.5,640], "hamburger":[354,17,29,19,1.5,5,7,520],
-    "cheeseburger":[410,21,31,24,1.5,6,9,720], "french fries":[365,4,48,17,4,1,2.5,700],
-    "fried chicken":[320,25,10,20,1,0,4.5,700], "chicken curry":[330,25,12,20,3,3,8,700],
-    "sushi":[350,15,55,8,3,7,2,600], "fried rice":[330,9,48,11,2,3,2.5,650],
-    "omelette":[220,14,3,17,1,1,5,350], "pancakes":[350,8,52,12,2,12,4,500],
-    "ice cream":[210,4,24,11,0,21,7,90], "hummus":[170,7,14,9,4,0,1.5,350],
-    "falafel":[330,13,32,18,7,2,3,500], "samosa":[260,6,32,12,4,3,2,450],
-    "broccoli":[55,4,11,1,5,2,0.1,40], "banana":[105,1,27,0.4,3.1,14,0.1,1],
-    "apple":[95,0.5,25,0.3,4.4,19,0,2], "orange":[62,1.2,15,0.2,3.1,12,0,0]
+    "pizza": {calories:285,protein:12,carbs:36,fat:10,fiber:2.5,sugar:3.8,sodium:640,potassium:220,calcium:210,iron:2.2,magnesium:25,vitaminC:2,vitaminA:90,vitaminD:0.4,vitaminB12:0.8,folate:45},
+    "hamburger": {calories:354,protein:17,carbs:29,fat:19,fiber:1.5,sugar:5,sodium:520,potassium:250,calcium:70,iron:2.5,magnesium:25,vitaminC:1,vitaminA:35,vitaminD:0.1,vitaminB12:1.5,folate:45},
+    "cheeseburger": {calories:410,protein:21,carbs:31,fat:24,fiber:1.5,sugar:6,sodium:720,potassium:280,calcium:180,iron:2.7,magnesium:25,vitaminC:1,vitaminA:100,vitaminD:0.3,vitaminB12:1.7,folate:50},
+    "french fries": {calories:365,protein:4,carbs:48,fat:17,fiber:4,sugar:1,sodium:700,potassium:500,calcium:25,iron:1.5,magnesium:35,vitaminC:7,vitaminA:0,vitaminD:0,vitaminB12:0,folate:35},
+    "fried chicken": {calories:320,protein:25,carbs:10,fat:20,fiber:1,sugar:0,sodium:700,potassium:250,calcium:30,iron:1.5,magnesium:25,vitaminC:0,vitaminA:30,vitaminD:0.1,vitaminB12:0.4,folate:10},
+    "chicken curry": {calories:330,protein:25,carbs:12,fat:20,fiber:3,sugar:3,sodium:700,potassium:400,calcium:55,iron:2,magnesium:35,vitaminC:12,vitaminA:180,vitaminD:0.2,vitaminB12:0.7,folate:35},
+    "sushi": {calories:350,protein:15,carbs:55,fat:8,fiber:3,sugar:7,sodium:600,potassium:250,calcium:30,iron:1.5,magnesium:40,vitaminC:3,vitaminA:25,vitaminD:3,vitaminB12:2,folate:40},
+    "fried rice": {calories:330,protein:9,carbs:48,fat:11,fiber:2,sugar:3,sodium:650,potassium:180,calcium:45,iron:1.5,magnesium:25,vitaminC:3,vitaminA:50,vitaminD:0.3,vitaminB12:0.5,folate:60},
+    "omelette": {calories:220,protein:14,carbs:3,fat:17,fiber:1,sugar:1,sodium:350,potassium:170,calcium:65,iron:1.5,magnesium:15,vitaminC:2,vitaminA:150,vitaminD:2,vitaminB12:0.9,folate:35},
+    "pancakes": {calories:350,protein:8,carbs:52,fat:12,fiber:2,sugar:12,sodium:500,potassium:180,calcium:180,iron:2.5,magnesium:20,vitaminC:0,vitaminA:100,vitaminD:1,vitaminB12:0.5,folate:90},
+    "ice cream": {calories:210,protein:4,carbs:24,fat:11,fiber:0,sugar:21,sodium:90,potassium:160,calcium:130,iron:0.1,magnesium:12,vitaminC:0,vitaminA:95,vitaminD:0.2,vitaminB12:0.4,folate:5},
+    "hummus": {calories:170,protein:7,carbs:14,fat:9,fiber:4,sugar:0,sodium:350,potassium:190,calcium:35,iron:2,magnesium:35,vitaminC:4,vitaminA:0,vitaminD:0,vitaminB12:0,folate:80},
+    "falafel": {calories:330,protein:13,carbs:32,fat:18,fiber:7,sugar:2,sodium:500,potassium:330,calcium:80,iron:3,magnesium:50,vitaminC:2,vitaminA:5,vitaminD:0,vitaminB12:0,folate:180},
+    "samosa": {calories:260,protein:6,carbs:32,fat:12,fiber:4,sugar:3,sodium:450,potassium:220,calcium:35,iron:1.5,magnesium:25,vitaminC:5,vitaminA:80,vitaminD:0,vitaminB12:0,folate:45},
+    "broccoli": {calories:55,protein:4,carbs:11,fat:1,fiber:5,sugar:2,sodium:40,potassium:460,calcium:60,iron:1,magnesium:25,vitaminC:90,vitaminA:70,vitaminD:0,vitaminB12:0,folate:110},
+    "banana": {calories:105,protein:1,carbs:27,fat:0.4,fiber:3.1,sugar:14,sodium:1,potassium:422,calcium:6,iron:0.3,magnesium:32,vitaminC:10,vitaminA:3,vitaminD:0,vitaminB12:0,folate:24},
+    "apple": {calories:95,protein:0.5,carbs:25,fat:0.3,fiber:4.4,sugar:19,sodium:2,potassium:195,calcium:11,iron:0.2,magnesium:9,vitaminC:8,vitaminA:5,vitaminD:0,vitaminB12:0,folate:5},
+    "orange": {calories:62,protein:1.2,carbs:15,fat:0.2,fiber:3.1,sugar:12,sodium:0,potassium:237,calcium:52,iron:0.1,magnesium:13,vitaminC:70,vitaminA:14,vitaminD:0,vitaminB12:0,folate:39}
   };
-  if(map[key]) return map[key];
-  const found=Object.keys(map).find(k=>key.includes(k)||k.includes(key));
-  return map[found]||[250,10,30,10,3,5,3,450];
+  const found = map[key] || map[Object.keys(map).find(k=>key.includes(k)||k.includes(key))];
+  return found || {calories:250,protein:10,carbs:30,fat:10,fiber:3,sugar:5,sodium:450,potassium:250,calcium:50,iron:1.5,magnesium:25,vitaminC:5,vitaminA:50,vitaminD:0.2,vitaminB12:0.3,folate:40};
 }
 
 async function analyzeFoodLocally(dataUrl) {
@@ -2098,8 +2107,8 @@ async function analyzeFoodLocally(dataUrl) {
   const best=Array.isArray(predictions)?predictions[0]:null;
   if(!best?.label) throw new Error("No food prediction returned.");
   const label=String(best.label).replace(/_/g," ").replace(/\s+/g," ").trim().replace(/\b\w/g,c=>c.toUpperCase());
-  const [calories,protein,carbs,fat,fiber,sugar,saturated,sodium]=localFoodNutrition(label);
-  return {foodName:label,foodNameArabic:label,description:currentLanguage === "ar" ? "تم التعرف على الطعام محلياً. القيم الغذائية تقديرية." : "Food was recognized locally. Nutrition values are estimates.",servingSize:"1 serving (estimated)",confidence:Math.round((Number(best.score)||0)*100),calories,protein,carbs,fat,fiber,sugar,sodium,potassium:0,calcium:0,iron:0,magnesium:0,vitaminC:0,vitaminA:0,vitaminD:0,vitaminB12:0,folate:0,healthNotes:[currentLanguage === "ar" ? "القيم الغذائية تقديرية وقد تختلف حسب الكمية والوصفة." : "Nutrition values are estimated and may vary by portion and recipe."],suggestion:currentLanguage === "ar" ? "تحققي من حجم الحصة قبل حفظ الوجبة." : "Check the serving size before saving."};
+  const nutrition=localFoodNutrition(label);
+  return {foodName:label,foodNameArabic:label,description:currentLanguage === "ar" ? "تم التعرف على الطعام محلياً. القيم الغذائية تقديرية." : "Food was recognized locally. Nutrition values are estimates.",servingSize:"1 serving (estimated)",confidence:Math.round((Number(best.score)||0)*100),...nutrition,healthNotes:[currentLanguage === "ar" ? "القيم الغذائية تقديرية وقد تختلف حسب الكمية والوصفة." : "Nutrition values are estimated and may vary by portion and recipe."],suggestion:currentLanguage === "ar" ? "تحققي من حجم الحصة قبل حفظ الوجبة." : "Check the serving size before saving."};
 }
 
 function normalizeFoodResult(food) {
