@@ -943,9 +943,28 @@ button {
     class="confidence"
   ></div>
 
+  <div class="nutrition" style="margin-top:18px">
+    <div class="stat"><div class="stat-value" id="rCalories">0</div><div class="stat-label" data-i18n="calories">Calories</div></div>
+    <div class="stat"><div class="stat-value" id="rProtein">0 g</div><div class="stat-label" data-i18n="protein">Protein</div></div>
+    <div class="stat"><div class="stat-value" id="rCarbs">0 g</div><div class="stat-label" data-i18n="carbs">Carbs</div></div>
+    <div class="stat"><div class="stat-value" id="rFat">0 g</div><div class="stat-label" data-i18n="fat">Fat</div></div>
+    <div class="stat"><div class="stat-value" id="rFiber">0 g</div><div class="stat-label" data-i18n="fiber">Fiber</div></div>
+    <div class="stat"><div class="stat-value" id="rSugar">0 g</div><div class="stat-label" data-i18n="sugar">Sugar</div></div>
+  </div>
 
-  <!-- Nutrition details are intentionally hidden in the Food Scanner.
-       Nutrition values remain available internally for meal tracking. -->
+  <h3 style="margin:22px 0 10px" data-i18n="micronutrients">Micronutrients</h3>
+  <div class="nutrition">
+    <div class="stat"><div class="stat-value" id="rSodium">0 mg</div><div class="stat-label" data-i18n="sodium">Sodium</div></div>
+    <div class="stat"><div class="stat-value" id="rPotassium">0 mg</div><div class="stat-label" data-i18n="potassium">Potassium</div></div>
+    <div class="stat"><div class="stat-value" id="rCalcium">0 mg</div><div class="stat-label" data-i18n="calcium">Calcium</div></div>
+    <div class="stat"><div class="stat-value" id="rIron">0 mg</div><div class="stat-label" data-i18n="iron">Iron</div></div>
+    <div class="stat"><div class="stat-value" id="rMagnesium">0 mg</div><div class="stat-label" data-i18n="magnesium">Magnesium</div></div>
+    <div class="stat"><div class="stat-value" id="rVitaminC">0 mg</div><div class="stat-label" data-i18n="vitaminC">Vitamin C</div></div>
+    <div class="stat"><div class="stat-value" id="rVitaminA">0 µg</div><div class="stat-label" data-i18n="vitaminA">Vitamin A</div></div>
+    <div class="stat"><div class="stat-value" id="rVitaminD">0 µg</div><div class="stat-label" data-i18n="vitaminD">Vitamin D</div></div>
+    <div class="stat"><div class="stat-value" id="rVitaminB12">0 µg</div><div class="stat-label" data-i18n="vitaminB12">Vitamin B12</div></div>
+    <div class="stat"><div class="stat-value" id="rFolate">0 µg</div><div class="stat-label" data-i18n="folate">Folate</div></div>
+  </div>
 
 
 
@@ -1410,6 +1429,37 @@ const translations = {
     protein:
       "Protein",
 
+    carbs:
+      "Carbs",
+    fat:
+      "Fat",
+    fiber:
+      "Fiber",
+    sugar:
+      "Sugar",
+    micronutrients:
+      "Micronutrients",
+    sodium:
+      "Sodium",
+    potassium:
+      "Potassium",
+    calcium:
+      "Calcium",
+    iron:
+      "Iron",
+    magnesium:
+      "Magnesium",
+    vitaminC:
+      "Vitamin C",
+    vitaminA:
+      "Vitamin A",
+    vitaminD:
+      "Vitamin D",
+    vitaminB12:
+      "Vitamin B12",
+    folate:
+      "Folate",
+
     water:
       "Water",
 
@@ -1462,7 +1512,7 @@ const translations = {
       "Food Scanner",
 
     scannerHelp:
-      "Take or upload a food photo. FoodAI will estimate nutrition using AI.",
+      "Take or upload a food photo. FoodAI identifies the food and shows macro and micronutrient estimates.",
 
     uploadFood:
       "Upload or take a food photo",
@@ -1551,6 +1601,37 @@ const translations = {
 
     protein:
       "البروتين",
+
+    carbs:
+      "الكربوهيدرات",
+    fat:
+      "الدهون",
+    fiber:
+      "الألياف",
+    sugar:
+      "السكر",
+    micronutrients:
+      "العناصر الغذائية الدقيقة",
+    sodium:
+      "الصوديوم",
+    potassium:
+      "البوتاسيوم",
+    calcium:
+      "الكالسيوم",
+    iron:
+      "الحديد",
+    magnesium:
+      "المغنيسيوم",
+    vitaminC:
+      "فيتامين C",
+    vitaminA:
+      "فيتامين A",
+    vitaminD:
+      "فيتامين D",
+    vitaminB12:
+      "فيتامين B12",
+    folate:
+      "الفولات",
 
     water:
       "الماء",
@@ -2134,22 +2215,22 @@ function displayFoodResult(food) {
 
   setText(
     "rVitaminA",
-    number(food.vitaminA) + " mg"
+    number(food.vitaminA) + " µg"
   );
 
   setText(
     "rVitaminD",
-    number(food.vitaminD) + " mg"
+    number(food.vitaminD) + " µg"
   );
 
   setText(
     "rVitaminB12",
-    number(food.vitaminB12) + " mg"
+    number(food.vitaminB12) + " µg"
   );
 
   setText(
     "rFolate",
-    number(food.folate) + " mg"
+    number(food.folate) + " µg"
   );
 
 
