@@ -1395,6 +1395,25 @@ html[dir="rtl"] .history-top{
     gap:7px;
   }
 }
+
+/* Affordable Meal Planner */
+.planner-budget-row{display:grid;grid-template-columns:minmax(150px,.65fr) 1.35fr;gap:14px;align-items:center}
+.budget-note,.budget-status{padding:13px 15px;border-radius:13px;background:#f4f3ff;color:#55556a;font-size:13px;line-height:1.55}
+.budget-status{margin-top:14px;font-weight:800}.budget-status.over{background:#fee2e2;color:#991b1b}.budget-status.within{background:#dcfce7;color:#166534}
+.planner-filter{display:flex;align-items:center;gap:12px;margin-bottom:16px}.planner-filter label{font-weight:800;font-size:13px}
+.planner-filter select,.planner-serving{border:1px solid var(--border);border-radius:11px;padding:10px 12px;background:white;color:var(--text)}
+.meal-recipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.meal-recipe{border:1px solid var(--border);border-radius:17px;padding:16px;background:#fff;min-width:0}.meal-recipe.selected{border-color:#9b91ff;background:#fbfaff}
+.meal-recipe-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.meal-recipe h4{margin:0 0 5px;font-size:16px}.meal-meta{font-size:12px;color:var(--muted);line-height:1.5}
+.meal-price{font-weight:900;color:var(--primary);white-space:nowrap}.meal-recipe p{font-size:13px;line-height:1.55;color:#55556a}
+.recipe-details{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}.recipe-details summary{cursor:pointer;font-weight:800;font-size:13px}
+.recipe-details ul,.recipe-details ol{padding-inline-start:20px;font-size:13px;line-height:1.7}.recipe-select-row{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.recipe-select-row label{font-size:13px;font-weight:800}.recipe-select-row input[type=checkbox],.shopping-item input{accent-color:var(--primary)}.planner-serving{width:75px}
+.shopping-list{display:grid;gap:8px}.shopping-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:#fafafd;border:1px solid var(--border);border-radius:12px}
+.shopping-item label{display:flex;align-items:center;gap:9px;font-size:13px}.shopping-item small{color:var(--muted);white-space:nowrap}
+.shopping-total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-weight:800}.shopping-total strong{font-size:20px;color:var(--primary)}
+@media(max-width:800px){.planner-budget-row,.meal-recipe-grid{grid-template-columns:1fr}.planner-filter{align-items:stretch;flex-direction:column}.planner-filter select{width:100%}}
+
 </style>
 </head>
 
@@ -1470,6 +1489,15 @@ html[dir="rtl"] .history-top{
       data-i18n="history"
     >
       🍽️ Meal History
+    </button>
+
+    <button
+      class="nav-btn"
+      data-page="mealPlanner"
+      onclick="showPage('mealPlanner')"
+      data-i18n="mealPlanner"
+    >
+      🥗 Meal Planner
     </button>
 
   </nav>
@@ -2623,6 +2651,64 @@ html[dir="rtl"] .history-top{
 
   </main>
 
+  <!-- =========================
+       AFFORDABLE MEAL PLANNER
+  ========================== -->
+  <main id="mealPlanner" class="page">
+    <div class="page-title">
+      <h2 data-i18n="plannerTitle">Affordable Meal Planner</h2>
+      <p data-i18n="plannerSubtitle">Choose meals, follow simple recipes and build a shopping list within your budget.</p>
+    </div>
+
+    <section class="card">
+      <div class="card-title"><div>
+        <h3 data-i18n="budgetTitle">Your shopping budget</h3>
+        <p data-i18n="budgetHelp">Set the amount you want to spend on the selected recipes.</p>
+      </div></div>
+      <div class="planner-budget-row">
+        <div class="field">
+          <label for="mealBudget" data-i18n="weeklyBudget">Budget (AED)</label>
+          <input id="mealBudget" type="number" min="1" step="1" value="100" oninput="renderShoppingList()">
+        </div>
+        <div class="budget-note" data-i18n="budgetNote">Prices are estimates for UAE groceries and may vary by shop, brand and pack size.</div>
+      </div>
+      <div id="budgetStatus" class="budget-status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><div>
+        <h3 data-i18n="mealSuggestions">Meal suggestions</h3>
+        <p data-i18n="mealSuggestionsHelp">Open a recipe and select it to add ingredients to your list.</p>
+      </div></div>
+      <div class="planner-filter">
+        <label for="mealCategory" data-i18n="filterByMeal">Filter by meal</label>
+        <select id="mealCategory" onchange="renderMealRecipes()">
+          <option value="all" data-i18n="allMeals">All meals</option>
+          <option value="breakfast" data-i18n="breakfast">Breakfast</option>
+          <option value="lunch" data-i18n="lunch">Lunch</option>
+          <option value="dinner" data-i18n="dinner">Dinner</option>
+        </select>
+      </div>
+      <div id="mealRecipeList" class="meal-recipe-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <div>
+          <h3 data-i18n="shoppingList">Shopping list</h3>
+          <p data-i18n="shoppingListHelp">Ingredients are combined across the recipes you selected.</p>
+        </div>
+        <button class="btn btn-outline" onclick="clearMealPlan()" data-i18n="clearSelection">Clear selection</button>
+      </div>
+      <div id="shoppingListItems"></div>
+      <div class="shopping-total">
+        <span data-i18n="estimatedTotal">Estimated total</span>
+        <strong id="shoppingTotal">AED 0.00</strong>
+      </div>
+      <button class="btn btn-primary btn-full" style="margin-top:14px" onclick="copyShoppingList()" data-i18n="copyShoppingList">Copy shopping list</button>
+    </section>
+  </main>
+
 </div>
 
 
@@ -2672,6 +2758,59 @@ const T = {
     scanner:"📷 Food Scanner",
     profile:"👤 Profile",
     history:"🍽️ Meal History",
+    mealPlanner:"🥗 Meal Planner",
+    plannerTitle:"Affordable Meal Planner",
+    plannerSubtitle:"Choose meals, follow simple recipes and build a shopping list within your budget.",
+    budgetTitle:"Your shopping budget",
+    budgetHelp:"Set the amount you want to spend on the selected recipes.",
+    weeklyBudget:"Budget (AED)",
+    budgetNote:"Prices are estimates for UAE groceries and may vary by shop, brand and pack size.",
+    mealSuggestions:"Meal suggestions",
+    mealSuggestionsHelp:"Open a recipe and select it to add ingredients to your list.",
+    filterByMeal:"Filter by meal",
+    allMeals:"All meals",
+    breakfast:"Breakfast",
+    lunch:"Lunch",
+    dinner:"Dinner",
+    shoppingList:"Shopping list",
+    shoppingListHelp:"Ingredients are combined across the recipes you selected.",
+    clearSelection:"Clear selection",
+    estimatedTotal:"Estimated total",
+    copyShoppingList:"Copy shopping list",
+    ingredientsLabel:"Ingredients",
+    methodLabel:"Method",
+    servingsLabel:"Servings",
+    prepLabel:"Preparation",
+    selectRecipe:"Add to shopping list",
+    selected:"Added to list",
+    noSelection:"Choose one or more recipes to create your shopping list.",
+    withinBudget:"Your selected recipes are within budget.",
+    overBudget:"Your selection is over budget. Reduce servings or choose fewer recipes.",
+    copiedList:"Shopping list copied.",
+    recipeOats:"Banana and peanut butter oats",
+    recipeOatsDesc:"A filling breakfast with oats, banana and milk.",
+    recipeEggs:"Egg and tomato toast",
+    recipeEggsDesc:"A quick breakfast with eggs, tomato and whole-wheat bread.",
+    recipeLentils:"Lentil vegetable soup",
+    recipeLentilsDesc:"A budget-friendly meal made with lentils and vegetables.",
+    recipeChicken:"Chicken and rice bowl",
+    recipeChickenDesc:"Chicken, rice and mixed vegetables in one simple meal.",
+    recipeTuna:"Tuna tomato pasta",
+    recipeTunaDesc:"An easy pantry meal with tuna and tomato.",
+    recipeChickpeas:"Chickpea cucumber salad",
+    recipeChickpeasDesc:"A simple no-cook meal with chickpeas and yogurt.",
+    stepOats:"Add oats and milk to a small pot. Simmer for 5–7 minutes, stirring. Serve with sliced banana and peanut butter.",
+    stepEggs:"Scramble or fry the eggs. Serve on whole-wheat toast with chopped tomato.",
+    stepLentils:"Rinse the lentils. Add to a pot with chopped onion, carrot, tomato and water. Simmer for 25–30 minutes until soft. Season to taste.",
+    stepChicken:"Cook the rice. Dice the chicken and cook in a pan with a little oil and seasoning until fully cooked. Add vegetables and cook until tender. Serve over rice.",
+    stepTuna:"Cook the pasta. Warm chopped tomato and garlic in a pan, add drained tuna, then mix with the pasta.",
+    stepChickpeas:"Rinse and drain chickpeas. Mix with chopped cucumber and tomato, yogurt, lemon juice and pepper.",
+    ingredientOats:"Rolled oats",ingredientMilk:"Milk",ingredientBanana:"Banana",ingredientPeanutButter:"Peanut butter",
+    ingredientEggs:"Eggs",ingredientBread:"Whole-wheat bread",ingredientTomato:"Tomatoes",ingredientLentils:"Dry lentils",
+    ingredientOnion:"Onion",ingredientCarrot:"Carrot",ingredientRice:"Rice",ingredientChicken:"Chicken breast",
+    ingredientFrozenVeg:"Frozen mixed vegetables",ingredientOil:"Cooking oil",ingredientSeasoning:"Salt and spices",
+    ingredientPasta:"Pasta",ingredientTuna:"Canned tuna",ingredientGarlic:"Garlic",ingredientChickpeas:"Canned chickpeas",
+    ingredientCucumber:"Cucumber",ingredientYogurt:"Plain yogurt",ingredientLemon:"Lemon",
 
     welcome:"Your Nutrition Dashboard",
     welcomeText:"Track your meals, understand your nutrition and move toward your goals.",
@@ -2851,6 +2990,44 @@ const T = {
     scanner:"📷 فحص الطعام",
     profile:"👤 الملف الشخصي",
     history:"🍽️ سجل الوجبات",
+    mealPlanner:"🥗 مخطط الوجبات",
+    plannerTitle:"مخطط وجبات اقتصادية",
+    plannerSubtitle:"اختاري وجبات بسيطة، واتبعي وصفاتها، وجهّزي قائمة مشتريات تناسب ميزانيتك.",
+    budgetTitle:"ميزانية المشتريات",
+    budgetHelp:"حددي المبلغ الذي ترغبين في إنفاقه على الوصفات المختارة.",
+    weeklyBudget:"الميزانية (درهم)",
+    budgetNote:"الأسعار تقديرية لمشتريات البقالة في الإمارات وقد تختلف حسب المتجر والعلامة التجارية وحجم العبوة.",
+    mealSuggestions:"اقتراحات الوجبات",
+    mealSuggestionsHelp:"افتحي الوصفة واختاريها لإضافة مكوناتها إلى القائمة.",
+    filterByMeal:"تصنيف الوجبة",
+    allMeals:"كل الوجبات",breakfast:"الفطور",lunch:"الغداء",dinner:"العشاء",
+    shoppingList:"قائمة المشتريات",
+    shoppingListHelp:"يتم جمع المكونات المتكررة في الوصفات التي اخترتها.",
+    clearSelection:"مسح الاختيارات",estimatedTotal:"الإجمالي التقديري",copyShoppingList:"نسخ قائمة المشتريات",
+    ingredientsLabel:"المكونات",methodLabel:"طريقة التحضير",servingsLabel:"عدد الحصص",prepLabel:"مدة التحضير",
+    selectRecipe:"أضيفي إلى قائمة المشتريات",selected:"أُضيفت إلى القائمة",
+    noSelection:"اختاري وصفة واحدة أو أكثر لإنشاء قائمة المشتريات.",
+    withinBudget:"الوصفات المختارة ضمن الميزانية.",
+    overBudget:"التكلفة أعلى من الميزانية. قللي عدد الحصص أو اختاري وصفات أقل.",
+    copiedList:"تم نسخ قائمة المشتريات.",
+    recipeOats:"شوفان بالموز وزبدة الفول السوداني",recipeOatsDesc:"فطور مشبع بالشوفان والموز والحليب.",
+    recipeEggs:"توست بالبيض والطماطم",recipeEggsDesc:"فطور سريع بالبيض والطماطم وخبز القمح الكامل.",
+    recipeLentils:"شوربة العدس بالخضار",recipeLentilsDesc:"وجبة اقتصادية من العدس والخضار.",
+    recipeChicken:"طبق الدجاج والأرز",recipeChickenDesc:"وجبة بسيطة من الدجاج والأرز والخضار المشكلة.",
+    recipeTuna:"مكرونة بالتونة والطماطم",recipeTunaDesc:"وجبة سهلة بمكونات متوفرة في المطبخ.",
+    recipeChickpeas:"سلطة الحمص والخيار",recipeChickpeasDesc:"وجبة بسيطة لا تحتاج إلى طهي، بالحمص والزبادي.",
+    stepOats:"ضعي الشوفان والحليب في قدر صغير واطهيهما على نار هادئة 5–7 دقائق مع التحريك. قدميه مع شرائح الموز وزبدة الفول السوداني.",
+    stepEggs:"حضّري البيض بالطريقة التي تفضلينها، وقدميه مع خبز القمح الكامل والطماطم المقطعة.",
+    stepLentils:"اغسلي العدس وضعيه في قدر مع البصل والجزر والطماطم والماء. اتركيه على نار هادئة 25–30 دقيقة حتى ينضج، ثم أضيفي التوابل.",
+    stepChicken:"اطهي الأرز. قطّعي الدجاج واطهيه في مقلاة مع قليل من الزيت والتوابل حتى ينضج تماماً. أضيفي الخضار واطهيها حتى تلين، ثم قدميها مع الأرز.",
+    stepTuna:"اطهي المكرونة. سخّني الطماطم المقطعة والثوم في مقلاة، ثم أضيفي التونة المصفاة وامزجيها مع المكرونة.",
+    stepChickpeas:"اغسلي الحمص وصفيه. امزجيه مع الخيار والطماطم المقطعة والزبادي وعصير الليمون والفلفل.",
+    ingredientOats:"شوفان",ingredientMilk:"حليب",ingredientBanana:"موز",ingredientPeanutButter:"زبدة الفول السوداني",
+    ingredientEggs:"بيض",ingredientBread:"خبز قمح كامل",ingredientTomato:"طماطم",ingredientLentils:"عدس جاف",
+    ingredientOnion:"بصل",ingredientCarrot:"جزر",ingredientRice:"أرز",ingredientChicken:"صدر دجاج",
+    ingredientFrozenVeg:"خضار مشكلة مجمدة",ingredientOil:"زيت طبخ",ingredientSeasoning:"ملح وبهارات",
+    ingredientPasta:"مكرونة",ingredientTuna:"تونة معلبة",ingredientGarlic:"ثوم",ingredientChickpeas:"حمص معلب",
+    ingredientCucumber:"خيار",ingredientYogurt:"زبادي سادة",ingredientLemon:"ليمون",
 
     welcome:"لوحة التغذية الخاصة بك",
     welcomeText:"تابعي وجباتك وافهمي تغذيتك وتقدمي نحو أهدافك.",
@@ -3072,6 +3249,8 @@ function applyLanguage(){
   }
 
   renderHistory();
+  renderMealRecipes();
+  renderShoppingList();
 }
 
 
@@ -7375,6 +7554,59 @@ document
 
 
 /* =========================================================
+   AFFORDABLE MEAL PLANNER
+   Indicative ingredient costs in AED; actual shop prices vary.
+========================================================= */
+const MEAL_RECIPES = [
+ {id:"oats",category:"breakfast",name:"recipeOats",desc:"recipeOatsDesc",prep:7,cost:3.50,ingredients:[["oats",50,"g",1.00],["milk",150,"ml",0.90],["banana",1,"piece",0.90],["peanutButter",10,"g",0.70]],steps:"stepOats"},
+ {id:"eggs",category:"breakfast",name:"recipeEggs",desc:"recipeEggsDesc",prep:10,cost:4.50,ingredients:[["eggs",2,"pieces",2.00],["bread",2,"slices",1.30],["tomato",1,"piece",1.20]],steps:"stepEggs"},
+ {id:"lentils",category:"lunch",name:"recipeLentils",desc:"recipeLentilsDesc",prep:30,cost:4.00,ingredients:[["lentils",100,"g",1.50],["onion",0.5,"piece",0.35],["carrot",1,"piece",0.60],["tomato",1,"piece",1.20],["oil",10,"ml",0.20],["seasoning",1,"portion",0.15]],steps:"stepLentils"},
+ {id:"chicken",category:"dinner",name:"recipeChicken",desc:"recipeChickenDesc",prep:25,cost:9.50,ingredients:[["rice",75,"g",0.70],["chicken",150,"g",6.00],["frozenVeg",100,"g",2.20],["oil",10,"ml",0.20],["seasoning",1,"portion",0.40]],steps:"stepChicken"},
+ {id:"tuna",category:"lunch",name:"recipeTuna",desc:"recipeTunaDesc",prep:20,cost:7.00,ingredients:[["pasta",80,"g",1.00],["tuna",0.5,"can",3.50],["tomato",1,"piece",1.20],["garlic",1,"clove",0.30],["oil",10,"ml",0.20],["seasoning",1,"portion",0.80]],steps:"stepTuna"},
+ {id:"chickpeas",category:"dinner",name:"recipeChickpeas",desc:"recipeChickpeasDesc",prep:10,cost:5.50,ingredients:[["chickpeas",0.5,"can",2.00],["cucumber",0.5,"piece",0.90],["tomato",1,"piece",1.20],["yogurt",100,"g",0.90],["lemon",0.5,"piece",0.35],["seasoning",1,"portion",0.15]],steps:"stepChickpeas"}
+];
+const MEAL_PLAN_STORAGE_KEY="foodai_meal_plan_v1";
+let selectedMealRecipes=loadMealPlan();
+function loadMealPlan(){try{return JSON.parse(localStorage.getItem(MEAL_PLAN_STORAGE_KEY)||"{}")||{};}catch(error){return {};}}
+function saveMealPlan(){localStorage.setItem(MEAL_PLAN_STORAGE_KEY,JSON.stringify(selectedMealRecipes));}
+function mealIngredientName(key){return t("ingredient"+key.charAt(0).toUpperCase()+key.slice(1));}
+function mealMoney(amount){return "AED "+Number(amount||0).toFixed(2);}
+function renderMealRecipes(){
+ const host=document.getElementById("mealRecipeList");if(!host)return;
+ const filter=document.getElementById("mealCategory")?.value||"all";host.innerHTML="";
+ MEAL_RECIPES.filter(recipe=>filter==="all"||recipe.category===filter).forEach(recipe=>{
+  const selected=selectedMealRecipes[recipe.id]||null,card=document.createElement("article");
+  card.className="meal-recipe"+(selected?" selected":"");
+  const ingredients=recipe.ingredients.map(([key,qty,unit])=>`<li>${escapeHTML(mealIngredientName(key))}: ${qty} ${escapeHTML(unit)}</li>`).join("");
+  card.innerHTML=`<div class="meal-recipe-top"><div><h4>${escapeHTML(t(recipe.name))}</h4><div class="meal-meta">${escapeHTML(t(recipe.desc))}<br>⏱ ${recipe.prep} min · ${escapeHTML(t(recipe.category))}</div></div><div class="meal-price">${mealMoney(recipe.cost)}</div></div>
+   <details class="recipe-details"><summary>${escapeHTML(t("ingredientsLabel"))} & ${escapeHTML(t("methodLabel"))}</summary><ul>${ingredients}</ul><p>${escapeHTML(t(recipe.steps))}</p></details>
+   <div class="recipe-select-row"><label><input type="checkbox" ${selected?"checked":""} onchange="toggleMealRecipe('${recipe.id}',this.checked)"> ${escapeHTML(t(selected?"selected":"selectRecipe"))}</label>
+   <label>${escapeHTML(t("servingsLabel"))} <input class="planner-serving" type="number" min="1" max="20" value="${selected?.servings||1}" onchange="setMealServings('${recipe.id}',this.value)" ${selected?"":"disabled"}></label></div>`;
+  host.appendChild(card);
+ });
+}
+function toggleMealRecipe(id,checked){if(checked)selectedMealRecipes[id]={servings:1};else delete selectedMealRecipes[id];saveMealPlan();renderMealRecipes();renderShoppingList();}
+function setMealServings(id,value){if(!selectedMealRecipes[id])return;selectedMealRecipes[id].servings=Math.max(1,Math.min(20,Number(value)||1));saveMealPlan();renderShoppingList();}
+function renderShoppingList(){
+ const host=document.getElementById("shoppingListItems");if(!host)return;
+ const items={};let total=0;
+ Object.entries(selectedMealRecipes).forEach(([id,selection])=>{const recipe=MEAL_RECIPES.find(item=>item.id===id);if(!recipe)return;const servings=Math.max(1,Number(selection.servings)||1);recipe.ingredients.forEach(([key,qty,unit,cost])=>{if(!items[key])items[key]={qty:0,unit,cost:0};items[key].qty+=qty*servings;items[key].cost+=cost*servings;});total+=recipe.cost*servings;});
+ const keys=Object.keys(items);
+ host.innerHTML=keys.length?`<div class="shopping-list">${keys.map(key=>`<div class="shopping-item"><label><input type="checkbox"> ${escapeHTML(mealIngredientName(key))} <span>(${Number(items[key].qty.toFixed(2))} ${escapeHTML(items[key].unit)})</span></label><small>${mealMoney(items[key].cost)}</small></div>`).join("")}</div>`:`<div class="empty"><div class="empty-icon">🛒</div>${escapeHTML(t("noSelection"))}</div>`;
+ const totalNode=document.getElementById("shoppingTotal");if(totalNode)totalNode.textContent=mealMoney(total);
+ const budget=Number(document.getElementById("mealBudget")?.value)||0,status=document.getElementById("budgetStatus");
+ if(status){status.className="budget-status "+(budget&&total>budget?"over":"within");status.textContent=budget&&total>budget?t("overBudget"):t("withinBudget");}
+}
+function clearMealPlan(){selectedMealRecipes={};saveMealPlan();renderMealRecipes();renderShoppingList();}
+function copyShoppingList(){
+ const items={};Object.entries(selectedMealRecipes).forEach(([id,selection])=>{const recipe=MEAL_RECIPES.find(item=>item.id===id);if(!recipe)return;recipe.ingredients.forEach(([key,qty,unit])=>{if(!items[key])items[key]={qty:0,unit};items[key].qty+=qty*(Number(selection.servings)||1);});});
+ const lines=Object.entries(items).map(([key,value])=>`${mealIngredientName(key)}: ${Number(value.qty.toFixed(2))} ${value.unit}`);
+ lines.push(`${t("estimatedTotal")}: ${document.getElementById("shoppingTotal")?.textContent||mealMoney(0)}`);
+ const content=lines.join("\n");
+ if(navigator.clipboard?.writeText){navigator.clipboard.writeText(content).then(()=>showToast(t("copiedList"))).catch(()=>showToast(content));}else{showToast(content);}
+}
+
+/* =========================================================
    INITIALIZE
 ========================================================= */
 
@@ -7389,6 +7621,9 @@ updateDashboard();
 renderHistory();
 
 restoreSavedProfileAnalysis();
+
+renderMealRecipes();
+renderShoppingList();
 
 </script>
 
