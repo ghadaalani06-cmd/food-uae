@@ -2798,6 +2798,31 @@ html[dir="rtl"] .history-top{
       <div id="mealRecipeList" class="meal-recipe-grid"></div>
     </section>
 
+    <section class="card" id="recipeMakeoverCard">
+      <div class="card-title"><div>
+        <h3 data-i18n="recipeMakeoverTitle">Make any recipe healthier</h3>
+        <p data-i18n="recipeMakeoverHelp">Search or paste a recipe and FoodAI will create a healthier version.</p>
+      </div></div>
+      <div class="field">
+        <label for="recipeSearchInput" data-i18n="recipeSearchLabel">Recipe name or ingredients</label>
+        <textarea id="recipeSearchInput" rows="3" maxlength="5000" placeholder="e.g. creamy chicken Alfredo, or paste your recipe ingredients and method"></textarea>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="recipeDietGoal" data-i18n="recipeGoalLabel">What would you like to change?</label>
+        <select id="recipeDietGoal">
+          <option value="balanced" data-i18n="recipeGoalBalanced">Balanced / healthier</option>
+          <option value="lower_calorie" data-i18n="recipeGoalCalories">Lower calorie</option>
+          <option value="higher_protein" data-i18n="recipeGoalProtein">Higher protein</option>
+          <option value="lower_carb" data-i18n="recipeGoalCarbs">Lower carbohydrate</option>
+          <option value="vegetarian" data-i18n="recipeGoalVegetarian">Vegetarian</option>
+          <option value="lower_sodium" data-i18n="recipeGoalSodium">Lower sodium</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full" style="margin-top:14px" id="makeoverRecipeButton" onclick="makeRecipeHealthier()" data-i18n="recipeMakeoverButton">Create healthier version</button>
+      <div id="recipeMakeoverStatus" class="budget-status" aria-live="polite" style="display:none"></div>
+      <div id="recipeMakeoverResult" style="margin-top:14px"></div>
+    </section>
+
     <section class="card">
       <div class="card-title">
         <div>
@@ -2918,6 +2943,17 @@ const T = {
     budgetMidHint:"Balanced-budget picks: more variety while keeping meals affordable (up to AED 7.50 per serving).",
     budgetHighHint:"Flexible-budget picks: explore the full range of meals and ingredients.",
     budgetNoMatches:"No meals fit this amount yet. Increase your budget to see more options.",
+    recipeMakeoverTitle:"Make any recipe healthier",
+    recipeMakeoverHelp:"Search or paste a recipe and FoodAI will create a healthier version.",
+    recipeSearchLabel:"Recipe name or ingredients",
+    recipeSearchPlaceholder:"e.g. creamy chicken Alfredo, or paste your recipe ingredients and method",
+    recipeGoalLabel:"What would you like to change?",
+    recipeGoalBalanced:"Balanced / healthier",recipeGoalCalories:"Lower calorie",recipeGoalProtein:"Higher protein",
+    recipeGoalCarbs:"Lower carbohydrate",recipeGoalVegetarian:"Vegetarian",recipeGoalSodium:"Lower sodium",
+    recipeMakeoverButton:"Create healthier version",recipeMakeoverLoading:"Creating your healthier recipe...",
+    recipeMakeoverError:"Could not create the recipe. Please try again.",
+    recipeIngredients:"Ingredients",recipeMethod:"Method",recipeSwaps:"What changed and why",
+    recipeNutrition:"Estimated nutrition per serving",recipeServings:"Servings",recipeDisclaimer:"Nutrition is an AI estimate and will vary with brands, portions and preparation.",
     copiedList:"Shopping list copied.",
     recipeOats:"Banana and peanut butter oats",
     recipeOatsDesc:"A filling breakfast with oats, banana and milk.",
@@ -3166,6 +3202,17 @@ const T = {
     budgetMidHint:"اختيارات الميزانية المتوسطة: تنوع أكبر مع الحفاظ على تكلفة مناسبة (حتى 7.50 دراهم للحصة).",
     budgetHighHint:"اختيارات الميزانية المرنة: استكشفي جميع الوجبات والمكونات المتاحة.",
     budgetNoMatches:"لا توجد وجبات تناسب هذا المبلغ حالياً. زيدي الميزانية لعرض خيارات أكثر.",
+    recipeMakeoverTitle:"حوّلي أي وصفة إلى نسخة صحية",
+    recipeMakeoverHelp:"ابحثي عن وصفة أو الصقيها، وسيقترح FoodAI نسخة صحية منها.",
+    recipeSearchLabel:"اسم الوصفة أو مكوناتها",
+    recipeSearchPlaceholder:"مثال: ألفريدو الدجاج بالكريمة، أو الصقي المكونات وطريقة التحضير.",
+    recipeGoalLabel:"ما التغيير الذي تفضلينه؟",
+    recipeGoalBalanced:"متوازنة / صحية أكثر",recipeGoalCalories:"سعرات حرارية أقل",recipeGoalProtein:"بروتين أكثر",
+    recipeGoalCarbs:"كربوهيدرات أقل",recipeGoalVegetarian:"نباتية",recipeGoalSodium:"صوديوم أقل",
+    recipeMakeoverButton:"أنشئي النسخة الصحية",recipeMakeoverLoading:"جارٍ إعداد الوصفة الصحية...",
+    recipeMakeoverError:"تعذر إعداد الوصفة. حاولي مرة أخرى.",
+    recipeIngredients:"المكونات",recipeMethod:"طريقة التحضير",recipeSwaps:"ما الذي تغير ولماذا",
+    recipeNutrition:"القيم الغذائية التقديرية للحصة",recipeServings:"عدد الحصص",recipeDisclaimer:"القيم الغذائية تقديرية بالذكاء الاصطناعي وقد تختلف حسب العلامة التجارية والكمية وطريقة التحضير.",
     copiedList:"تم نسخ قائمة المشتريات.",
     recipeOats:"شوفان بالموز وزبدة الفول السوداني",recipeOatsDesc:"فطور مشبع بالشوفان والموز والحليب.",
     recipeEggs:"توست بالبيض والطماطم",recipeEggsDesc:"فطور سريع بالبيض والطماطم وخبز القمح الكامل.",
@@ -7761,6 +7808,43 @@ function renderShoppingList(){
  const budget=Number(document.getElementById("mealBudget")?.value)||0,status=document.getElementById("budgetStatus");
  if(status){status.className="budget-status "+(budget&&total>budget?"over":"within");status.textContent=budget&&total>budget?t("overBudget"):t("withinBudget");}
 }
+async function makeRecipeHealthier(){
+ const input=document.getElementById("recipeSearchInput");
+ const goal=document.getElementById("recipeDietGoal")?.value||"balanced";
+ const status=document.getElementById("recipeMakeoverStatus");
+ const result=document.getElementById("recipeMakeoverResult");
+ const button=document.getElementById("makeoverRecipeButton");
+ const recipe=(input?.value||"").trim();
+ if(!recipe){showToast(t("recipeSearchLabel"));input?.focus();return;}
+ if(status){status.style.display="block";status.className="budget-status";status.textContent=t("recipeMakeoverLoading");}
+ if(result)result.innerHTML="";
+ if(button)button.disabled=true;
+ try{
+  const response=await fetch("/api/healthier-recipe",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({recipe,goal,language:currentLanguage})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||t("recipeMakeoverError"));
+  const esc=value=>escapeHTML(value||"");
+  const list=items=>Array.isArray(items)?items.map(item=>`<li>${esc(typeof item==="string"?item:item?.item)}${item?.amount?" — "+esc(item.amount):""}</li>`).join(""):"";
+  const nutrition=data.nutrition||{};
+  const nutritionRows=Object.entries(nutrition).filter(([,v])=>v!==null&&v!==undefined&&v!=="").map(([k,v])=>`<div class="shopping-item"><span>${esc(k.replace(/([A-Z])/g," $1"))}</span><strong>${esc(v)}</strong></div>`).join("");
+  result.innerHTML=`<article class="meal-recipe selected" style="padding:18px">
+   <h3>${esc(data.title)}</h3><p>${esc(data.description)}</p>
+   <p><strong>${esc(t("recipeServings"))}:</strong> ${esc(data.servings||"")}</p>
+   <h4>${esc(t("recipeIngredients"))}</h4><ul>${list(data.ingredients)}</ul>
+   <h4>${esc(t("recipeMethod"))}</h4><ol>${list(data.method)}</ol>
+   <h4>${esc(t("recipeSwaps"))}</h4><ul>${list(data.changes)}</ul>
+   ${nutritionRows?`<h4>${esc(t("recipeNutrition"))}</h4><div class="shopping-list">${nutritionRows}</div>`:""}
+   <p class="budget-note" style="margin-top:12px">${esc(t("recipeDisclaimer"))}</p>
+  </article>`;
+  if(status){status.className="budget-status within";status.textContent="";}
+ }catch(error){
+  if(status){status.className="budget-status over";status.textContent=error.message||t("recipeMakeoverError");}
+ }finally{if(button)button.disabled=false;}
+}
+
 function clearMealPlan(){selectedMealRecipes={};saveMealPlan();renderMealRecipes();renderShoppingList();}
 function copyShoppingList(){
  const items={};Object.entries(selectedMealRecipes).forEach(([id,selection])=>{const recipe=MEAL_RECIPES.find(item=>item.id===id);if(!recipe)return;recipe.ingredients.forEach(([key,qty,unit])=>{if(!items[key])items[key]={qty:0,unit};items[key].qty+=qty*(Number(selection.servings)||1);});});
