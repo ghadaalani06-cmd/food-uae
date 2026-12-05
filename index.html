@@ -7896,7 +7896,7 @@ function renderPersonalizedNutrition(){
  weekly.innerHTML=week.length?'<div class="weekly-stats"><div class="weekly-stat"><strong>'+days+'/7</strong><span>'+escapeHTML(t("weeklyDays"))+'</span></div><div class="weekly-stat"><strong>'+week.length+'</strong><span>'+escapeHTML(t("weeklyMealCount"))+'</span></div><div class="weekly-stat"><strong>'+Math.round(totalC/days)+'</strong><span>'+escapeHTML(t("weeklyCalories"))+'</span></div><div class="weekly-stat"><strong>'+Math.round(totalP/days)+'g</strong><span>'+escapeHTML(t("weeklyProtein"))+'</span></div></div>':'<div class="empty">'+escapeHTML(t("weeklyEmpty"))+'</div>';
 }
 function checkNutritionEstimate(n){
- const read=v=>{const x=Number(String(v??"").replace(/[^0-9.-]/g,""));return Number.isFinite(x)?x:null},c=read(n?.calories),p=read(n?.protein),b=read(n?.carbs),f=read(n?.fat),issues=[];
+ const read=v=>{if(v===null||v===undefined||v==="")return null;const x=Number(String(v).replace(/,/g,"").match(/-?\\d+(?:\\.\\d+)?/)?.[0]);return Number.isFinite(x)?x:null},c=read(n?.calories),p=read(n?.protein),b=read(n?.carbs),f=read(n?.fat),issues=[];
  if(c!==null&&(c<20||c>1500))issues.push("calories");
  if(p!==null&&(p<0||p>150))issues.push("protein");
  if(b!==null&&(b<0||b>250))issues.push("carbs");
