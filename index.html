@@ -1414,16 +1414,121 @@ html[dir="rtl"] .history-top{
 .shopping-total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-weight:800}.shopping-total strong{font-size:20px;color:var(--primary)}
 @media(max-width:800px){.planner-budget-row,.meal-recipe-grid{grid-template-columns:1fr}.planner-filter{align-items:stretch;flex-direction:column}.planner-filter select{width:100%}}
 
+
+/* =========================
+   LANDING PAGE & SUPABASE AUTH
+========================= */
+#foodaiLanding{min-height:100vh;padding:28px 20px 60px;background:radial-gradient(circle at 12% 8%,rgba(109,93,252,.16),transparent 30%),radial-gradient(circle at 90% 20%,rgba(236,72,153,.12),transparent 28%),#f8f7ff}
+.landing-wrap{width:min(1120px,100%);margin:0 auto}
+.landing-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 34px}
+.landing-logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:900;letter-spacing:-.6px}
+.landing-logo-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#6d5dfc,#ec4899);color:white;font-size:25px;box-shadow:0 8px 22px #6d5dfc33}
+.landing-nav-actions{display:flex;align-items:center;gap:10px}
+.landing-btn{border:0;border-radius:13px;padding:12px 19px;font-weight:800;background:#6d5dfc;color:white;box-shadow:0 8px 20px #6d5dfc30}
+.landing-btn.secondary{background:white;color:#5748e8;border:1px solid #e7e2ff;box-shadow:none}
+.landing-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center;padding:48px 0 66px}
+.landing-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:#eeeaff;color:#5748e8;font-size:13px;font-weight:800}
+.landing-hero h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-2.7px;margin:20px 0 18px;color:#19172b}
+.landing-hero h1 span{background:linear-gradient(110deg,#6d5dfc,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.landing-hero p{font-size:18px;line-height:1.75;color:#69677d;max-width:590px;margin:0 0 26px}
+.landing-hero-art{min-height:350px;border-radius:34px;padding:28px;display:grid;place-items:center;background:linear-gradient(145deg,#6d5dfc,#9b72f5 60%,#ef8dbb);box-shadow:0 28px 70px #6955d733;position:relative;overflow:hidden}
+.landing-food-card{width:min(340px,100%);background:#ffffffed;border:1px solid #ffffffa8;border-radius:26px;padding:22px;box-shadow:0 20px 45px #34206b35;transform:rotate(-3deg)}
+.landing-food-emoji{font-size:76px;text-align:center;padding:10px}
+.landing-food-card h3{margin:8px 0 5px;font-size:21px}.landing-food-card p{font-size:13px;margin:0;color:#777}
+.landing-macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.landing-macros span{background:#f5f2ff;border-radius:12px;padding:10px 5px;text-align:center;font-size:12px;color:#6d5dfc;font-weight:800}
+.landing-features{padding:32px 0 20px}
+.landing-section-title{text-align:center;font-size:clamp(28px,4vw,38px);letter-spacing:-1px;margin:0 0 12px}
+.landing-section-sub{text-align:center;color:#77748a;margin:0 auto 28px;max-width:620px;line-height:1.65}
+.landing-feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.landing-feature{background:white;border:1px solid #eeecf5;border-radius:20px;padding:22px;box-shadow:0 8px 25px #21174b08}
+.landing-feature-icon{width:48px;height:48px;border-radius:15px;background:#f0edff;display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.landing-feature h3{font-size:16px;margin:0 0 8px}.landing-feature p{font-size:13px;line-height:1.6;color:#77748a;margin:0}
+.landing-how{margin-top:42px;padding:34px;border-radius:26px;background:#211b43;color:white}
+.landing-how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}
+.landing-step{display:flex;gap:13px;align-items:flex-start}.landing-step b{width:34px;height:34px;flex:none;border-radius:11px;background:#ffffff20;display:grid;place-items:center;color:#d8d0ff}
+.landing-step strong{display:block;margin:2px 0 6px}.landing-step span{font-size:13px;line-height:1.55;color:#c8c3dc}
+.landing-footer{text-align:center;color:#8a8799;font-size:13px;padding-top:30px}
+#foodaiAuthPanel{display:none;min-height:100vh;padding:24px;background:radial-gradient(circle at top left,#eeeaff,transparent 42%),#f8f7ff;place-items:center}
+.auth-card{width:min(440px,100%);background:white;border:1px solid #eeecf5;border-radius:26px;padding:30px;box-shadow:0 22px 70px #21174b14}
+.auth-back{border:0;background:transparent;color:#6d5dfc;font-weight:800;padding:0;margin-bottom:22px}
+.auth-card h2{font-size:29px;letter-spacing:-.8px;margin:0 0 8px}.auth-sub{color:#77748a;line-height:1.6;margin:0 0 22px}
+.auth-field{display:block;margin:14px 0}.auth-field span{display:block;font-size:13px;font-weight:800;margin-bottom:7px;color:#454258}
+.auth-field input{width:100%;border:1px solid #e5e2ef;border-radius:12px;padding:13px 14px;outline:none;background:#fff}
+.auth-field input:focus{border-color:#8b7dfb;box-shadow:0 0 0 3px #6d5dfc18}
+.auth-submit{width:100%;border:0;border-radius:13px;background:linear-gradient(110deg,#6d5dfc,#8b5cf6);color:white;font-weight:900;padding:14px;margin-top:8px}
+.auth-switch{border:0;background:transparent;color:#6d5dfc;font-weight:800;padding:14px 0 0;width:100%}
+.auth-message{font-size:13px;line-height:1.5;margin-top:14px;color:#5b5680;min-height:18px}
+.auth-error{color:#c03958}
+#appShell{display:none}
+.auth-user-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:12px 0}
+.auth-user-email{font-size:12px;color:#777}
+.auth-logout{border:1px solid #e7e2ff;border-radius:10px;background:white;color:#6d5dfc;padding:8px 12px;font-weight:800}
+@media(max-width:850px){.landing-hero{grid-template-columns:1fr;gap:28px;padding:24px 0 42px}.landing-hero-art{min-height:280px}.landing-feature-grid{grid-template-columns:repeat(2,1fr)}.landing-how-grid{grid-template-columns:1fr}.landing-hero h1{letter-spacing:-1.8px}}
+@media(max-width:520px){#foodaiLanding{padding:18px 16px 40px}.landing-nav{padding-bottom:20px}.landing-nav-actions{gap:6px}.landing-nav-actions .landing-btn{padding:10px 12px;font-size:12px}.landing-feature-grid{grid-template-columns:1fr}.landing-how{padding:24px 20px}.auth-card{padding:24px 20px}}
+
 </style>
 </head>
 
 <body>
 
-<div class="app">
+
+<!-- FoodAI public landing page -->
+<section id="foodaiLanding">
+ <div class="landing-wrap">
+  <nav class="landing-nav">
+   <div class="landing-logo"><span class="landing-logo-mark">🍎</span><span>FoodAI <small style="display:block;font-size:10px;letter-spacing:1.4px;color:#89859c;font-weight:800">SMART FOOD · BETTER YOU</small></span></div>
+   <div class="landing-nav-actions"><button class="landing-btn secondary" onclick="openFoodAIAuth('login')">Log in</button><button class="landing-btn" onclick="openFoodAIAuth('signup')">Get started</button></div>
+  </nav>
+  <section class="landing-hero">
+   <div><span class="landing-eyebrow">✨ Your everyday AI nutrition companion</span>
+    <h1>Eat smarter.<br><span>Feel better.</span></h1>
+    <p>Make confident food choices with AI-powered food scanning, simple nutrition insights, personalized goals and meal planning — all in one place.</p>
+    <button class="landing-btn" style="padding:15px 24px;font-size:15px" onclick="openFoodAIAuth('signup')">Create your free account&nbsp; →</button>
+   </div>
+   <div class="landing-hero-art"><div class="landing-food-card"><div class="landing-food-emoji">🥑 🥗 🍓</div><h3>Your nutrition, made simple</h3><p>Small daily choices add up to healthier habits.</p><div class="landing-macros"><span>🥚 Protein</span><span>🥬 Balance</span><span>💧 Hydration</span></div></div></div>
+  </section>
+  <section class="landing-features">
+   <h2 class="landing-section-title">Everything you need to eat well</h2><p class="landing-section-sub">Practical tools to help you understand what you eat and build habits that fit your life.</p>
+   <div class="landing-feature-grid">
+    <article class="landing-feature"><div class="landing-feature-icon">📷</div><h3>AI Food Scanner</h3><p>Explore food information and nutrition details with smart scanning tools.</p></article>
+    <article class="landing-feature"><div class="landing-feature-icon">📊</div><h3>Nutrition Dashboard</h3><p>Keep an eye on calories, protein, water and your daily progress.</p></article>
+    <article class="landing-feature"><div class="landing-feature-icon">🎯</div><h3>Personal Goals</h3><p>Set your profile and follow nutrition targets tailored to your goals.</p></article>
+    <article class="landing-feature"><div class="landing-feature-icon">🥘</div><h3>Meal Planner</h3><p>Discover simple recipes and build a shopping list around your budget.</p></article>
+   </div>
+  </section>
+  <section class="landing-how"><h2 class="landing-section-title" style="color:white">A simpler way to get started</h2><div class="landing-how-grid">
+   <div class="landing-step"><b>1</b><div><strong>Create your account</strong><span>Sign up securely to keep your FoodAI experience connected to you.</span></div></div>
+   <div class="landing-step"><b>2</b><div><strong>Set your goals</strong><span>Add your profile details and choose what you want to focus on.</span></div></div>
+   <div class="landing-step"><b>3</b><div><strong>Build better habits</strong><span>Scan, track and plan meals with tools designed for everyday use.</span></div></div>
+  </div></section>
+  <footer class="landing-footer">© 2026 FoodAI · Eat well, live well.</footer>
+ </div>
+</section>
+<section id="foodaiAuthPanel">
+ <div class="auth-card">
+  <button class="auth-back" onclick="closeFoodAIAuth()">← Back to FoodAI</button>
+  <div style="font-size:34px;margin-bottom:12px">🍎</div>
+  <h2 id="authHeading">Welcome back</h2><p class="auth-sub" id="authSubheading">Log in to continue your nutrition journey.</p>
+  <form id="foodaiAuthForm" onsubmit="submitFoodAIAuth(event)">
+   <label class="auth-field" id="authNameWrap" style="display:none"><span>Your name</span><input id="authName" type="text" autocomplete="name" placeholder="Your name"></label>
+   <label class="auth-field"><span>Email address</span><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+   <label class="auth-field"><span>Password</span><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+   <button class="auth-submit" id="authSubmit" type="submit">Log in</button>
+  </form>
+  <button class="auth-switch" id="authSwitch" onclick="toggleFoodAIAuthMode()">New to FoodAI? Create an account</button>
+  <button class="auth-switch" id="authReset" style="padding-top:8px;font-size:12px" onclick="resetFoodAIPassword()">Forgot password?</button>
+  <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+ </div>
+</section>
+
+<div class="app" id="appShell">
 
   <!-- =========================
        HEADER
   ========================== -->
+
+  <div class="auth-user-bar"><span class="auth-user-email" id="authUserEmail"></span><button class="auth-logout" onclick="foodaiLogout()">Log out</button></div>
 
   <header class="header">
 
@@ -2719,6 +2824,7 @@ html[dir="rtl"] .history-top{
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* =========================================================
    FOODAI
@@ -7610,20 +7716,151 @@ function copyShoppingList(){
    INITIALIZE
 ========================================================= */
 
-applyLanguage();
+/* =========================================================
+   SUPABASE AUTHENTICATION
+========================================================= */
+const SUPABASE_URL = "https://ixamlnbwiloljjausfhi.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_6IET7vw0BPfNjMm0bZdyyA_AtekS37m";
+const foodaiSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, storageKey:"foodai-supabase-auth" }
+});
+let foodaiAuthMode = "login";
+let foodaiInitializedUser = null;
+let foodaiActiveUserId = null;
 
-loadProfile();
+/* Scope existing FoodAI browser data to the signed-in account.
+   Supabase's own auth storage key is deliberately left untouched. */
+(function scopeFoodAIStorage(){
+  const originalGet = Storage.prototype.getItem;
+  const originalSet = Storage.prototype.setItem;
+  const originalRemove = Storage.prototype.removeItem;
+  const scopedKey = key => {
+    const k = String(key);
+    if (foodaiActiveUserId && k.startsWith("foodai_") && k !== STORAGE.language) {
+      return "foodai_user_" + foodaiActiveUserId + "_" + k;
+    }
+    return k;
+  };
+  Storage.prototype.getItem = function(key){ return originalGet.call(this, scopedKey(key)); };
+  Storage.prototype.setItem = function(key,value){ return originalSet.call(this, scopedKey(key),value); };
+  Storage.prototype.removeItem = function(key){ return originalRemove.call(this, scopedKey(key)); };
+})();
 
-updateBMI();
-
-updateDashboard();
-
-renderHistory();
-
-restoreSavedProfileAnalysis();
-
-renderMealRecipes();
-renderShoppingList();
+function openFoodAIAuth(mode="login"){
+  foodaiAuthMode = mode;
+  document.getElementById("foodaiLanding").style.display = "none";
+  document.getElementById("foodaiAuthPanel").style.display = "grid";
+  renderFoodAIAuthMode();
+}
+function closeFoodAIAuth(){
+  document.getElementById("foodaiAuthPanel").style.display = "none";
+  document.getElementById("foodaiLanding").style.display = "block";
+  document.getElementById("authMessage").textContent = "";
+}
+function toggleFoodAIAuthMode(){
+  foodaiAuthMode = foodaiAuthMode === "login" ? "signup" : "login";
+  renderFoodAIAuthMode();
+}
+function renderFoodAIAuthMode(){
+  const signup = foodaiAuthMode === "signup";
+  document.getElementById("authHeading").textContent = signup ? "Create your account" : "Welcome back";
+  document.getElementById("authSubheading").textContent = signup ? "Join FoodAI and start building healthier habits." : "Log in to continue your nutrition journey.";
+  document.getElementById("authNameWrap").style.display = signup ? "block" : "none";
+  document.getElementById("authName").required = signup;
+  document.getElementById("authPassword").autocomplete = signup ? "new-password" : "current-password";
+  document.getElementById("authSubmit").textContent = signup ? "Create account" : "Log in";
+  document.getElementById("authSwitch").textContent = signup ? "Already have an account? Log in" : "New to FoodAI? Create an account";
+  document.getElementById("authReset").style.display = signup ? "none" : "block";
+  document.getElementById("authMessage").textContent = "";
+}
+function setFoodAIAuthMessage(message,isError=false){
+  const node=document.getElementById("authMessage");
+  node.textContent=message;
+  node.classList.toggle("auth-error",isError);
+}
+async function submitFoodAIAuth(event){
+  event.preventDefault();
+  const button=document.getElementById("authSubmit");
+  const email=document.getElementById("authEmail").value.trim();
+  const password=document.getElementById("authPassword").value;
+  const name=document.getElementById("authName").value.trim();
+  button.disabled=true;
+  button.textContent=foodaiAuthMode==="signup"?"Creating account…":"Logging in…";
+  setFoodAIAuthMessage("");
+  try{
+    if(foodaiAuthMode==="signup"){
+      const {data,error}=await foodaiSupabase.auth.signUp({
+        email,password,
+        options:{data:{full_name:name},emailRedirectTo:window.location.origin}
+      });
+      if(error) throw error;
+      if(data.session){
+        await activateFoodAIUser(data.session);
+      }else{
+        setFoodAIAuthMessage("Account created. Check your email for the confirmation link, then log in.");
+      }
+    }else{
+      const {data,error}=await foodaiSupabase.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      await activateFoodAIUser(data.session);
+    }
+  }catch(error){
+    setFoodAIAuthMessage(error.message||"Unable to authenticate. Please try again.",true);
+  }finally{
+    button.disabled=false;
+    renderFoodAIAuthMode();
+  }
+}
+async function resetFoodAIPassword(){
+  const email=document.getElementById("authEmail").value.trim();
+  if(!email){setFoodAIAuthMessage("Enter your email address first.",true);return;}
+  const {error}=await foodaiSupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+  setFoodAIAuthMessage(error?error.message:"If an account exists for that email, a password reset link has been sent.",!!error);
+}
+async function activateFoodAIUser(session){
+  if(!session?.user)return;
+  const user=session.user;
+  if(foodaiInitializedUser===user.id)return;
+  foodaiActiveUserId=user.id;
+  foodaiInitializedUser=user.id;
+  document.getElementById("foodaiLanding").style.display="none";
+  document.getElementById("foodaiAuthPanel").style.display="none";
+  document.getElementById("appShell").style.display="block";
+  document.getElementById("authUserEmail").textContent=user.email||"";
+  currentLanguage=localStorage.getItem(STORAGE.language)||"en";
+  applyLanguage();
+  loadProfile();
+  updateBMI();
+  updateDashboard();
+  renderHistory();
+  restoreSavedProfileAnalysis();
+  renderMealRecipes();
+  renderShoppingList();
+}
+async function foodaiLogout(){
+  const {error}=await foodaiSupabase.auth.signOut();
+  if(error){showToast(error.message);return;}
+  foodaiActiveUserId=null;
+  foodaiInitializedUser=null;
+  document.getElementById("appShell").style.display="none";
+  document.getElementById("authUserEmail").textContent="";
+  document.getElementById("foodaiLanding").style.display="block";
+}
+async function initializeFoodAIAuth(){
+  const {data,error}=await foodaiSupabase.auth.getSession();
+  if(error){setFoodAIAuthMessage(error.message,true);}
+  if(data?.session) await activateFoodAIUser(data.session);
+  foodaiSupabase.auth.onAuthStateChange(async(event,session)=>{
+    if(session) await activateFoodAIUser(session);
+    else if(event==="SIGNED_OUT"){
+      foodaiActiveUserId=null;
+      foodaiInitializedUser=null;
+      document.getElementById("appShell").style.display="none";
+      document.getElementById("foodaiLanding").style.display="block";
+    }
+  });
+}
+initializeFoodAIAuth();
 
 </script>
 
