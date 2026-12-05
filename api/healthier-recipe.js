@@ -96,6 +96,26 @@ JSON shape:
       catch { return res.status(502).json({ error: "Gemini returned an invalid recipe format." }); }
     }
 
+    const nutrition = parsed.nutrition && typeof parsed.nutrition === "object" ? parsed.nutrition : {};
+    const numeric = value => {
+      if (value === null || value === undefined || value === "") return null;
+      const match = String(value).replace(/,/g, "").match(/-?\\d+(?:\\.\\d+)?/);
+      return match ? Number(match[0]) : null;
+    };
+    const kcal = numeric(nutrition.calories);
+    const protein = numeric(nutrition.protein);
+    const carbs = numeric(nutrition.carbs);
+    const fat = numeric(nutrition.fat);
+    const warnings = [];
+    if (kcal !== null && (kcal < 20 || kcal > 1500)) warnings.push("calories_out_of_range");
+    if (protein !== null && (protein < 0 || protein > 150)) warnings.push("protein_out_of_range");
+    if (carbs !== null && (carbs < 0 || carbs > 250)) warnings.push("carbs_out_of_range");
+    if (fat !== null && (fat < 0 || fat > 120)) warnings.push("fat_out_of_range");
+    if (kcal !== null && protein !== null && carbs !== null && fat !== null) {
+      const macroKcal = protein * 4 + carbs * 4 + fat * 9;
+      if (Math.abs(kcal - macroKcal) > Math.max(100, kcal * 0.3)) warnings.push("calorie_macro_mismatch");
+    }
+
     return res.status(200).json({
       title: typeof parsed.title === "string" ? parsed.title : "Healthier recipe",
       description: typeof parsed.description === "string" ? parsed.description : "",
@@ -103,7 +123,9 @@ JSON shape:
       ingredients: Array.isArray(parsed.ingredients) ? parsed.ingredients : [],
       method: Array.isArray(parsed.method) ? parsed.method : [],
       changes: Array.isArray(parsed.changes) ? parsed.changes : [],
-      nutrition: parsed.nutrition && typeof parsed.nutrition === "object" ? parsed.nutrition : {}
+      nutrition,
+      nutritionCheck: { passed: warnings.length === 0, warnings },
+      nutritionDisclaimer: "AI-generated estimates are not verified measurements. Confirm portions and ingredients against food labels or a trusted nutrition database."
     });
   } catch (error) {
     console.error("Healthier recipe API error:", error);
