@@ -7834,6 +7834,7 @@ async function activateFoodAIUser(session){
   updateDashboard();
   renderHistory();
   restoreSavedProfileAnalysis();
+  selectedMealRecipes=loadMealPlan();
   renderMealRecipes();
   renderShoppingList();
 }
