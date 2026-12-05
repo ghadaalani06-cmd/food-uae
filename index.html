@@ -2773,7 +2773,7 @@ html[dir="rtl"] .history-top{
       <div class="planner-budget-row">
         <div class="field">
           <label for="mealBudget" data-i18n="weeklyBudget">Budget (AED)</label>
-          <input id="mealBudget" type="number" min="1" step="1" value="100" oninput="renderShoppingList()">
+          <input id="mealBudget" type="number" min="1" step="1" value="100" oninput="renderMealRecipes();renderShoppingList()">
         </div>
         <div class="budget-note" data-i18n="budgetNote">Prices are estimates for UAE groceries and may vary by shop, brand and pack size.</div>
       </div>
@@ -2785,6 +2785,7 @@ html[dir="rtl"] .history-top{
         <h3 data-i18n="mealSuggestions">Meal suggestions</h3>
         <p data-i18n="mealSuggestionsHelp">Open a recipe and select it to add ingredients to your list.</p>
       </div></div>
+      <div id="budgetRecommendations" class="budget-note" style="margin:12px 0" aria-live="polite"></div>
       <div class="planner-filter">
         <label for="mealCategory" data-i18n="filterByMeal">Filter by meal</label>
         <select id="mealCategory" onchange="renderMealRecipes()">
@@ -2913,6 +2914,10 @@ const T = {
     noSelection:"Choose one or more recipes to create your shopping list.",
     withinBudget:"Your selected recipes are within budget.",
     overBudget:"Your selection is over budget. Reduce servings or choose fewer recipes.",
+    budgetLowHint:"Low-budget picks: simple meals using affordable pantry staples (up to AED 5 per serving).",
+    budgetMidHint:"Balanced-budget picks: more variety while keeping meals affordable (up to AED 7.50 per serving).",
+    budgetHighHint:"Flexible-budget picks: explore the full range of meals and ingredients.",
+    budgetNoMatches:"No meals fit this amount yet. Increase your budget to see more options.",
     copiedList:"Shopping list copied.",
     recipeOats:"Banana and peanut butter oats",
     recipeOatsDesc:"A filling breakfast with oats, banana and milk.",
@@ -3157,6 +3162,10 @@ const T = {
     noSelection:"اختاري وصفة واحدة أو أكثر لإنشاء قائمة المشتريات.",
     withinBudget:"الوصفات المختارة ضمن الميزانية.",
     overBudget:"التكلفة أعلى من الميزانية. قللي عدد الحصص أو اختاري وصفات أقل.",
+    budgetLowHint:"اختيارات الميزانية المحدودة: وجبات بسيطة بمكونات اقتصادية ومتوفرة (حتى 5 دراهم للحصة).",
+    budgetMidHint:"اختيارات الميزانية المتوسطة: تنوع أكبر مع الحفاظ على تكلفة مناسبة (حتى 7.50 دراهم للحصة).",
+    budgetHighHint:"اختيارات الميزانية المرنة: استكشفي جميع الوجبات والمكونات المتاحة.",
+    budgetNoMatches:"لا توجد وجبات تناسب هذا المبلغ حالياً. زيدي الميزانية لعرض خيارات أكثر.,"
     copiedList:"تم نسخ قائمة المشتريات.",
     recipeOats:"شوفان بالموز وزبدة الفول السوداني",recipeOatsDesc:"فطور مشبع بالشوفان والموز والحليب.",
     recipeEggs:"توست بالبيض والطماطم",recipeEggsDesc:"فطور سريع بالبيض والطماطم وخبز القمح الكامل.",
@@ -7723,7 +7732,13 @@ function mealMoney(amount){return "AED "+Number(amount||0).toFixed(2);}
 function renderMealRecipes(){
  const host=document.getElementById("mealRecipeList");if(!host)return;
  const filter=document.getElementById("mealCategory")?.value||"all";host.innerHTML="";
- MEAL_RECIPES.filter(recipe=>filter==="all"||recipe.category===filter).forEach(recipe=>{
+ const budget=Number(document.getElementById("mealBudget")?.value)||0;
+ const maxCost=budget>0&&budget<=20?5:budget>20&&budget<=50?7.5:Infinity;
+ const hint=document.getElementById("budgetRecommendations");
+ if(hint){const key=maxCost===5?"budgetLowHint":maxCost===7.5?"budgetMidHint":"budgetHighHint";hint.textContent=t(key);}
+ const matches=MEAL_RECIPES.filter(recipe=>(filter==="all"||recipe.category===filter)&&recipe.cost<=maxCost).sort((a,b)=>a.cost-b.cost);
+ if(!matches.length){host.innerHTML=`<div class="empty">${escapeHTML(t("budgetNoMatches"))}</div>`;return;}
+ matches.forEach(recipe=>{
   const selected=selectedMealRecipes[recipe.id]||null,card=document.createElement("article");
   card.className="meal-recipe"+(selected?" selected":"");
   const ingredients=recipe.ingredients.map(([key,qty,unit])=>`<li>${escapeHTML(mealIngredientName(key))}: ${qty} ${escapeHTML(unit)}</li>`).join("");
