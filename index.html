@@ -1205,6 +1205,21 @@ html[dir="rtl"] .history-top{
   direction:rtl;
 }
 
+/* Personalized dashboard and mobile polish */
+.personal-recommendations{display:grid;gap:10px}
+.personal-recommendation{padding:13px;border:1px solid var(--border);border-radius:14px;background:#fff}
+.personal-recommendation strong{display:block;margin-bottom:5px}
+.personal-recommendation p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.weekly-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.weekly-stat{padding:13px;background:#fafafd;border:1px solid var(--border);border-radius:13px}
+.weekly-stat strong{display:block;font-size:20px}
+.weekly-stat span{font-size:11px;color:var(--muted)}
+.quality-note{margin-top:10px;padding:12px;border-radius:12px;background:#f8f6ff;border:1px solid #e9e4ff;font-size:12px;line-height:1.55;color:#514b70}
+button,.btn,.nav-btn,.quick-btn{touch-action:manipulation}
+input,select,textarea{max-width:100%}
+@media(max-width:600px){.personalized-grid{grid-template-columns:1fr}.weekly-stats{grid-template-columns:1fr 1fr}.btn{min-height:44px}.field input,.field select,.search-input{min-height:44px;font-size:16px}.nav-btn{min-height:44px}.card{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 /* =========================
    MOBILE
 ========================= */
@@ -1740,6 +1755,10 @@ html[dir="rtl"] .history-top{
 
     </div>
 
+    <div class="dashboard-grid personalized-grid">
+      <section class="card"><div class="card-title"><div><h3 data-i18n="personalMealsTitle">Recommended for your goals</h3><p data-i18n="personalMealsHelp">Suggestions adapt to your nutrition goals and recent food log.</p></div></div><div id="personalMealRecommendations" class="personal-recommendations" aria-live="polite"></div></section>
+      <section class="card"><div class="card-title"><div><h3 data-i18n="weeklyTitle">Your 7-day nutrition report</h3><p data-i18n="weeklyHelp">Based on meals you have logged in FoodAI.</p></div></div><div id="weeklyNutritionReport" aria-live="polite"></div></section>
+    </div>
   </main>
 
 
@@ -2955,6 +2974,7 @@ const T = {
     recipeIngredients:"Ingredients",recipeMethod:"Method",recipeSwaps:"What changed and why",
     recipeNutrition:"Estimated nutrition per serving",recipeServings:"Servings",recipeDisclaimer:"Nutrition is an AI estimate and will vary with brands, portions and preparation.",
     copiedList:"Shopping list copied.",
+    personalMealsTitle:"Recommended for your goals",personalMealsHelp:"Suggestions adapt to your nutrition goals and recent food log.",weeklyTitle:"Your 7-day nutrition report",weeklyHelp:"Based on meals you have logged in FoodAI.",weeklyDays:"Days logged",weeklyCalories:"Average calories / logged day",weeklyProtein:"Average protein / logged day",weeklyMealCount:"Meals logged",weeklyEmpty:"Log meals over the week to build your progress report.",recommendationEmpty:"Add your profile goals and log a few meals to unlock tailored suggestions.",recommendationReasonProtein:"A protein-rich option to support your protein goal.",recommendationReasonBalance:"A balanced option with fibre and useful nutrients.",recommendationReasonEnergy:"A practical meal option based on your current log.",accuracyTitle:"Nutrition estimate checks",accuracyPassed:"Basic plausibility checks passed. This does not verify laboratory accuracy.",accuracyReview:"Review this estimate: some values may be inconsistent or outside typical ranges.",accuracyDisclaimer:"AI nutrition values are estimates, not verified measurements. Check ingredient weights and food labels for greater accuracy.",
     recipeOats:"Banana and peanut butter oats",
     recipeOatsDesc:"A filling breakfast with oats, banana and milk.",
     recipeEggs:"Egg and tomato toast",
@@ -3214,6 +3234,7 @@ const T = {
     recipeIngredients:"المكونات",recipeMethod:"طريقة التحضير",recipeSwaps:"ما الذي تغير ولماذا",
     recipeNutrition:"القيم الغذائية التقديرية للحصة",recipeServings:"عدد الحصص",recipeDisclaimer:"القيم الغذائية تقديرية بالذكاء الاصطناعي وقد تختلف حسب العلامة التجارية والكمية وطريقة التحضير.",
     copiedList:"تم نسخ قائمة المشتريات.",
+    personalMealsTitle:"وجبات مقترحة لأهدافك",personalMealsHelp:"تتكيّف الاقتراحات مع أهدافك الغذائية وسجل وجباتك الأخيرة.",weeklyTitle:"تقرير التغذية لآخر 7 أيام",weeklyHelp:"يعتمد على الوجبات التي سجلتها في FoodAI.",weeklyDays:"أيام تم التسجيل فيها",weeklyCalories:"متوسط السعرات لكل يوم مسجل",weeklyProtein:"متوسط البروتين لكل يوم مسجل",weeklyMealCount:"الوجبات المسجلة",weeklyEmpty:"سجّلي وجباتك خلال الأسبوع لعرض تقدمك.",recommendationEmpty:"أضيفي أهداف ملفك وسجّلي بعض الوجبات للحصول على اقتراحات مخصصة.",recommendationReasonProtein:"خيار غني بالبروتين لدعم هدفك اليومي.",recommendationReasonBalance:"خيار متوازن يحتوي على الألياف وعناصر غذائية مفيدة.",recommendationReasonEnergy:"وجبة عملية بناءً على سجلّك الحالي.",accuracyTitle:"فحوصات تقدير القيم الغذائية",accuracyPassed:"اجتازت القيم فحوصات المعقولية الأساسية. هذا لا يؤكد دقتها المخبرية.",accuracyReview:"راجعي هذا التقدير: قد تكون بعض القيم غير متناسقة أو خارج النطاق المعتاد.",accuracyDisclaimer:"القيم الغذائية التي ينتجها الذكاء الاصطناعي تقديرية وليست قياسات مؤكدة. تحققي من أوزان المكونات والملصقات الغذائية لزيادة الدقة.",
     recipeOats:"شوفان بالموز وزبدة الفول السوداني",recipeOatsDesc:"فطور مشبع بالشوفان والموز والحليب.",
     recipeEggs:"توست بالبيض والطماطم",recipeEggsDesc:"فطور سريع بالبيض والطماطم وخبز القمح الكامل.",
     recipeLentils:"شوربة العدس بالخضار",recipeLentilsDesc:"وجبة اقتصادية من العدس والخضار.",
@@ -3454,6 +3475,7 @@ function applyLanguage(){
   }
 
   renderHistory();
+  renderPersonalizedNutrition();
   renderMealRecipes();
   renderShoppingList();
 }
@@ -5192,6 +5214,7 @@ function saveCurrentMeal(){
 
   updateDashboard();
   renderHistory();
+  renderPersonalizedNutrition();
 
   showToast(
     t("mealSaved")
@@ -7596,6 +7619,7 @@ function deleteMeal(id){
 
   renderHistory();
   updateDashboard();
+  renderPersonalizedNutrition();
 }
 
 
@@ -7617,6 +7641,7 @@ function clearHistory(){
 
   renderHistory();
   updateDashboard();
+  renderPersonalizedNutrition();
 
   showToast(
     t("historyCleared")
@@ -7837,6 +7862,7 @@ async function makeRecipeHealthier(){
    <h4>${esc(t("recipeMethod"))}</h4><ol>${list(data.method)}</ol>
    <h4>${esc(t("recipeSwaps"))}</h4><ul>${list(data.changes)}</ul>
    ${nutritionRows?`<h4>${esc(t("recipeNutrition"))}</h4><div class="shopping-list">${nutritionRows}</div>`:""}
+   <div class="quality-note"><strong>${esc(t("accuracyTitle"))}</strong><br>${esc(checkNutritionEstimate(nutrition).passed?t("accuracyPassed"):t("accuracyReview"))}<br>${esc(t("accuracyDisclaimer"))}</div>
    <p class="budget-note" style="margin-top:12px">${esc(t("recipeDisclaimer"))}</p>
   </article>`;
   if(status){status.className="budget-status within";status.textContent="";}
@@ -7852,6 +7878,31 @@ function copyShoppingList(){
  lines.push(`${t("estimatedTotal")}: ${document.getElementById("shoppingTotal")?.textContent||mealMoney(0)}`);
  const content=lines.join("\n");
  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(content).then(()=>showToast(t("copiedList"))).catch(()=>showToast(content));}else{showToast(content);}
+}
+
+
+function renderPersonalizedNutrition(){
+ const meals=getMeals(),goals=getGoals(),host=document.getElementById("personalMealRecommendations"),weekly=document.getElementById("weeklyNutritionReport");
+ if(!host||!weekly)return;
+ const recent=meals.filter(m=>Date.now()-new Date(m.date).getTime()<=14*86400000);
+ const avgProtein=recent.length?recent.reduce((a,m)=>a+Number(m.protein||0),0)/recent.length:0;
+ const avgCalories=recent.length?recent.reduce((a,m)=>a+Number(m.calories||0),0)/recent.length:0;
+ const recipes=[{id:"lentils",protein:18,calories:320,fiber:12},{id:"chicken",protein:38,calories:520,fiber:5},{id:"tuna",protein:29,calories:430,fiber:6},{id:"chickpeas",protein:16,calories:350,fiber:11},{id:"eggs",protein:19,calories:360,fiber:5},{id:"oats",protein:13,calories:390,fiber:8}];
+ const lowProtein=goals.protein&&avgProtein<goals.protein*.8,highCalories=goals.calories&&avgCalories>goals.calories*1.1;
+ const ranked=recipes.map(r=>({...r,score:(lowProtein?r.protein*2:0)+(highCalories?Math.max(0,goals.calories-r.calories)/20:0)+r.fiber})).sort((a,b)=>b.score-a.score).slice(0,3);
+ const reason=lowProtein?"recommendationReasonProtein":highCalories?"recommendationReasonEnergy":"recommendationReasonBalance";
+ host.innerHTML=ranked.map(r=>{const recipe=MEAL_RECIPES.find(x=>x.id===r.id);return recipe?'<article class="personal-recommendation"><strong>'+escapeHTML(t(recipe.name))+'</strong><p>'+escapeHTML(t(reason))+' · '+r.protein+'g protein · '+r.calories+' kcal (approx.)</p></article>':""}).join("")||'<div class="empty">'+escapeHTML(t("recommendationEmpty"))+'</div>';
+ const week=meals.filter(m=>Date.now()-new Date(m.date).getTime()<=7*86400000),days=new Set(week.map(m=>new Date(m.date).toDateString())).size,totalC=week.reduce((a,m)=>a+Number(m.calories||0),0),totalP=week.reduce((a,m)=>a+Number(m.protein||0),0);
+ weekly.innerHTML=week.length?'<div class="weekly-stats"><div class="weekly-stat"><strong>'+days+'/7</strong><span>'+escapeHTML(t("weeklyDays"))+'</span></div><div class="weekly-stat"><strong>'+week.length+'</strong><span>'+escapeHTML(t("weeklyMealCount"))+'</span></div><div class="weekly-stat"><strong>'+Math.round(totalC/days)+'</strong><span>'+escapeHTML(t("weeklyCalories"))+'</span></div><div class="weekly-stat"><strong>'+Math.round(totalP/days)+'g</strong><span>'+escapeHTML(t("weeklyProtein"))+'</span></div></div>':'<div class="empty">'+escapeHTML(t("weeklyEmpty"))+'</div>';
+}
+function checkNutritionEstimate(n){
+ const read=v=>{const x=Number(String(v??"").replace(/[^0-9.-]/g,""));return Number.isFinite(x)?x:null},c=read(n?.calories),p=read(n?.protein),b=read(n?.carbs),f=read(n?.fat),issues=[];
+ if(c!==null&&(c<20||c>1500))issues.push("calories");
+ if(p!==null&&(p<0||p>150))issues.push("protein");
+ if(b!==null&&(b<0||b>250))issues.push("carbs");
+ if(f!==null&&(f<0||f>120))issues.push("fat");
+ if(c!==null&&p!==null&&b!==null&&f!==null&&Math.abs(c-(4*p+4*b+9*f))>Math.max(100,c*.3))issues.push("macro consistency");
+ return {passed:issues.length===0,issues};
 }
 
 /* =========================================================
@@ -8001,6 +8052,7 @@ async function activateFoodAIUser(session){
   updateBMI();
   updateDashboard();
   renderHistory();
+  renderPersonalizedNutrition();
   restoreSavedProfileAnalysis();
   selectedMealRecipes=loadMealPlan();
   renderMealRecipes();
