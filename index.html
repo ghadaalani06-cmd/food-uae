@@ -1448,7 +1448,7 @@ html[dir="rtl"] .history-top{
 .landing-how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}
 .landing-step{display:flex;gap:13px;align-items:flex-start}.landing-step b{width:34px;height:34px;flex:none;border-radius:11px;background:#ffffff20;display:grid;place-items:center;color:#d8d0ff}
 .landing-step strong{display:block;margin:2px 0 6px}.landing-step span{font-size:13px;line-height:1.55;color:#c8c3dc}
-.landing-footer{text-align:center;color:#8a8799;font-size:13px;padding-top:30px}
+.landing-footer{text-align:center;color:#8a8799;font-size:13px;padding-top:30px}\nhtml[dir="rtl"] .landing-hero h1{letter-spacing:0;line-height:1.35}\nhtml[dir="rtl"] .landing-how-grid{direction:rtl}\nhtml[dir="rtl"] .landing-step{text-align:right}\nhtml[dir="rtl"] .landing-logo small{letter-spacing:0}
 #foodaiAuthPanel{display:none;min-height:100vh;padding:24px;background:radial-gradient(circle at top left,#eeeaff,transparent 42%),#f8f7ff;place-items:center}
 .auth-card{width:min(440px,100%);background:white;border:1px solid #eeecf5;border-radius:26px;padding:30px;box-shadow:0 22px 70px #21174b14}
 .auth-back{border:0;background:transparent;color:#6d5dfc;font-weight:800;padding:0;margin-bottom:22px}
@@ -1477,47 +1477,47 @@ html[dir="rtl"] .history-top{
 <section id="foodaiLanding">
  <div class="landing-wrap">
   <nav class="landing-nav">
-   <div class="landing-logo"><span class="landing-logo-mark">🍎</span><span>FoodAI <small style="display:block;font-size:10px;letter-spacing:1.4px;color:#89859c;font-weight:800">SMART FOOD · BETTER YOU</small></span></div>
-   <div class="landing-nav-actions"><button class="landing-btn secondary" onclick="openFoodAIAuth('login')">Log in</button><button class="landing-btn" onclick="openFoodAIAuth('signup')">Get started</button></div>
+   <div class="landing-logo"><span class="landing-logo-mark">🍎</span><span>FoodAI <small data-i18n="landingBrand" style="display:block;font-size:10px;letter-spacing:1.4px;color:#89859c;font-weight:800">SMART FOOD · BETTER YOU</small></span></div>
+   <div class="landing-nav-actions"><button class="landing-btn secondary" onclick="openFoodAIAuth('login')" data-i18n="landingLogin">Log in</button><button class="landing-btn" onclick="openFoodAIAuth('signup')" data-i18n="landingGetStarted">Get started</button><button class="landing-btn secondary" onclick="toggleFoodAILanguage()" id="landingLanguageBtn">العربية</button></div>
   </nav>
   <section class="landing-hero">
-   <div><span class="landing-eyebrow">✨ Your everyday AI nutrition companion</span>
-    <h1>Eat smarter.<br><span>Feel better.</span></h1>
-    <p>Make confident food choices with AI-powered food scanning, simple nutrition insights, personalized goals and meal planning — all in one place.</p>
-    <button class="landing-btn" style="padding:15px 24px;font-size:15px" onclick="openFoodAIAuth('signup')">Create your free account&nbsp; →</button>
+   <div><span class="landing-eyebrow" data-i18n="landingEyebrow">✨ Your everyday AI nutrition companion</span>
+    <h1><span data-i18n="landingHeroTitle" style="background:none;color:inherit">Eat smarter.</span><br><span data-i18n="landingHeroAccent">Feel better.</span></h1>
+    <p data-i18n="landingHeroText">Make confident food choices with AI-powered food scanning, simple nutrition insights, personalized goals and meal planning — all in one place.</p>
+    <button class="landing-btn" style="padding:15px 24px;font-size:15px" onclick="openFoodAIAuth('signup')" data-i18n="landingCreate">Create your free account&nbsp; →</button>
    </div>
-   <div class="landing-hero-art"><div class="landing-food-card"><div class="landing-food-emoji">🥑 🥗 🍓</div><h3>Your nutrition, made simple</h3><p>Small daily choices add up to healthier habits.</p><div class="landing-macros"><span>🥚 Protein</span><span>🥬 Balance</span><span>💧 Hydration</span></div></div></div>
+   <div class="landing-hero-art"><div class="landing-food-card"><div class="landing-food-emoji">🥑 🥗 🍓</div><h3 data-i18n="landingCardTitle">Your nutrition, made simple</h3><p data-i18n="landingCardText">Small daily choices add up to healthier habits.</p><div class="landing-macros"><span data-i18n="landingProtein">🥚 Protein</span><span data-i18n="landingBalance">🥬 Balance</span><span data-i18n="landingHydration">💧 Hydration</span></div></div></div>
   </section>
   <section class="landing-features">
-   <h2 class="landing-section-title">Everything you need to eat well</h2><p class="landing-section-sub">Practical tools to help you understand what you eat and build habits that fit your life.</p>
+   <h2 class="landing-section-title" data-i18n="landingFeaturesTitle">Everything you need to eat well</h2><p class="landing-section-sub" data-i18n="landingFeaturesText">Practical tools to help you understand what you eat and build habits that fit your life.</p>
    <div class="landing-feature-grid">
-    <article class="landing-feature"><div class="landing-feature-icon">📷</div><h3>AI Food Scanner</h3><p>Explore food information and nutrition details with smart scanning tools.</p></article>
-    <article class="landing-feature"><div class="landing-feature-icon">📊</div><h3>Nutrition Dashboard</h3><p>Keep an eye on calories, protein, water and your daily progress.</p></article>
-    <article class="landing-feature"><div class="landing-feature-icon">🎯</div><h3>Personal Goals</h3><p>Set your profile and follow nutrition targets tailored to your goals.</p></article>
-    <article class="landing-feature"><div class="landing-feature-icon">🥘</div><h3>Meal Planner</h3><p>Discover simple recipes and build a shopping list around your budget.</p></article>
+    <article class="landing-feature"><div class="landing-feature-icon">📷</div><h3 data-i18n="landingScannerTitle">AI Food Scanner</h3><p data-i18n="landingScannerText">Explore food information and nutrition details with smart scanning tools.</p></article>
+    <article class="landing-feature"><div class="landing-feature-icon">📊</div><h3 data-i18n="landingDashboardTitle">Nutrition Dashboard</h3><p data-i18n="landingDashboardText">Keep an eye on calories, protein, water and your daily progress.</p></article>
+    <article class="landing-feature"><div class="landing-feature-icon">🎯</div><h3 data-i18n="landingGoalsTitle">Personal Goals</h3><p data-i18n="landingGoalsText">Set your profile and follow nutrition targets tailored to your goals.</p></article>
+    <article class="landing-feature"><div class="landing-feature-icon">🥘</div><h3 data-i18n="landingPlannerTitle">Meal Planner</h3><p data-i18n="landingPlannerText">Discover simple recipes and build a shopping list around your budget.</p></article>
    </div>
   </section>
-  <section class="landing-how"><h2 class="landing-section-title" style="color:white">A simpler way to get started</h2><div class="landing-how-grid">
-   <div class="landing-step"><b>1</b><div><strong>Create your account</strong><span>Sign up securely to keep your FoodAI experience connected to you.</span></div></div>
-   <div class="landing-step"><b>2</b><div><strong>Set your goals</strong><span>Add your profile details and choose what you want to focus on.</span></div></div>
-   <div class="landing-step"><b>3</b><div><strong>Build better habits</strong><span>Scan, track and plan meals with tools designed for everyday use.</span></div></div>
+  <section class="landing-how"><h2 class="landing-section-title" style="color:white" data-i18n="landingHowTitle">A simpler way to get started</h2><div class="landing-how-grid">
+   <div class="landing-step"><b>1</b><div><strong data-i18n="landingStep1Title">Create your account</strong><span data-i18n="landingStep1Text">Sign up securely to keep your FoodAI experience connected to you.</span></div></div>
+   <div class="landing-step"><b>2</b><div><strong data-i18n="landingStep2Title">Set your goals</strong><span data-i18n="landingStep2Text">Add your profile details and choose what you want to focus on.</span></div></div>
+   <div class="landing-step"><b>3</b><div><strong data-i18n="landingStep3Title">Build better habits</strong><span data-i18n="landingStep3Text">Scan, track and plan meals with tools designed for everyday use.</span></div></div>
   </div></section>
-  <footer class="landing-footer">© 2026 FoodAI · Eat well, live well.</footer>
+  <footer class="landing-footer" data-i18n="landingFooter">© 2026 FoodAI · Eat well, live well.</footer>
  </div>
 </section>
 <section id="foodaiAuthPanel">
  <div class="auth-card">
-  <button class="auth-back" onclick="closeFoodAIAuth()">← Back to FoodAI</button>
+  <button class="auth-back" onclick="closeFoodAIAuth()" data-i18n="authBack">← Back to FoodAI</button>
   <div style="font-size:34px;margin-bottom:12px">🍎</div>
-  <h2 id="authHeading">Welcome back</h2><p class="auth-sub" id="authSubheading">Log in to continue your nutrition journey.</p>
+  <h2 id="authHeading" data-i18n="authLoginTitle">Welcome back</h2><p class="auth-sub" id="authSubheading" data-i18n="authLoginSub">Log in to continue your nutrition journey.</p>
   <form id="foodaiAuthForm" onsubmit="submitFoodAIAuth(event)">
-   <label class="auth-field" id="authNameWrap" style="display:none"><span>Your name</span><input id="authName" type="text" autocomplete="name" placeholder="Your name"></label>
-   <label class="auth-field"><span>Email address</span><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-   <label class="auth-field"><span>Password</span><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+   <label class="auth-field" id="authNameWrap" style="display:none"><span data-i18n="authName">Your name</span><input id="authName" type="text" autocomplete="name" placeholder="Your name"></label>
+   <label class="auth-field"><span data-i18n="authEmail">Email address</span><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+   <label class="auth-field"><span data-i18n="authPassword">Password</span><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
    <button class="auth-submit" id="authSubmit" type="submit">Log in</button>
   </form>
-  <button class="auth-switch" id="authSwitch" onclick="toggleFoodAIAuthMode()">New to FoodAI? Create an account</button>
-  <button class="auth-switch" id="authReset" style="padding-top:8px;font-size:12px" onclick="resetFoodAIPassword()">Forgot password?</button>
+  <button class="auth-switch" id="authSwitch" onclick="toggleFoodAIAuthMode()" data-i18n="authSwitchSignup">New to FoodAI? Create an account</button>
+  <button class="auth-switch" id="authReset" style="padding-top:8px;font-size:12px" onclick="resetFoodAIPassword()" data-i18n="authForgot">Forgot password?</button>
   <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
  </div>
 </section>
@@ -1528,7 +1528,7 @@ html[dir="rtl"] .history-top{
        HEADER
   ========================== -->
 
-  <div class="auth-user-bar"><span class="auth-user-email" id="authUserEmail"></span><button class="auth-logout" onclick="foodaiLogout()">Log out</button></div>
+  <div class="auth-user-bar"><span class="auth-user-email" id="authUserEmail"></span><button class="auth-logout" onclick="foodaiLogout()" data-i18n="authLogout">Log out</button></div>
 
   <header class="header">
 
@@ -2859,6 +2859,27 @@ const T = {
 
     brand:"FoodAI | فود AI",
     tagline:"AI Food & Nutrition Tracker",
+    landingBrand:"SMART FOOD · BETTER YOU",
+    landingLogin:"Log in",landingGetStarted:"Get started",landingEyebrow:"✨ Your everyday AI nutrition companion",
+    landingHeroTitle:"Eat smarter.",landingHeroAccent:"Feel better.",
+    landingHeroText:"Make confident food choices with AI-powered food scanning, simple nutrition insights, personalized goals and meal planning — all in one place.",
+    landingCreate:"Create your free account →",landingCardTitle:"Your nutrition, made simple",landingCardText:"Small daily choices add up to healthier habits.",
+    landingProtein:"🥚 Protein",landingBalance:"🥬 Balance",landingHydration:"💧 Hydration",
+    landingFeaturesTitle:"Everything you need to eat well",landingFeaturesText:"Practical tools to help you understand what you eat and build habits that fit your life.",
+    landingScannerTitle:"AI Food Scanner",landingScannerText:"Explore food information and nutrition details with smart scanning tools.",
+    landingDashboardTitle:"Nutrition Dashboard",landingDashboardText:"Keep an eye on calories, protein, water and your daily progress.",
+    landingGoalsTitle:"Personal Goals",landingGoalsText:"Set your profile and follow nutrition targets tailored to your goals.",
+    landingPlannerTitle:"Meal Planner",landingPlannerText:"Discover simple recipes and build a shopping list around your budget.",
+    landingHowTitle:"A simpler way to get started",landingStep1Title:"Create your account",landingStep1Text:"Sign up securely to keep your FoodAI experience connected to you.",
+    landingStep2Title:"Set your goals",landingStep2Text:"Add your profile details and choose what you want to focus on.",
+    landingStep3Title:"Build better habits",landingStep3Text:"Scan, track and plan meals with tools designed for everyday use.",
+    landingFooter:"© 2026 FoodAI · Eat well, live well.",
+    authBack:"← Back to FoodAI",authLoginTitle:"Welcome back",authLoginSub:"Log in to continue your nutrition journey.",
+    authSignupTitle:"Create your account",authSignupSub:"Join FoodAI and start building healthier habits.",
+    authName:"Your name",authEmail:"Email address",authPassword:"Password",authPasswordHint:"At least 6 characters",
+    authLogin:"Log in",authSignup:"Create account",authSwitchSignup:"New to FoodAI? Create an account",
+    authSwitchLogin:"Already have an account? Log in",authForgot:"Forgot password?",authLogout:"Log out",
+
 
     dashboard:"🏠 Dashboard",
     scanner:"📷 Food Scanner",
@@ -3091,6 +3112,27 @@ const T = {
 
     brand:"فود AI | FoodAI",
     tagline:"متتبع الطعام والتغذية بالذكاء الاصطناعي",
+    landingBrand:"طعام أذكى · حياة أفضل",
+    landingLogin:"تسجيل الدخول",landingGetStarted:"ابدئي الآن",landingEyebrow:"✨ رفيقك اليومي للتغذية بالذكاء الاصطناعي",
+    landingHeroTitle:"تناولي بذكاء.",landingHeroAccent:"واشعري بتحسن.",
+    landingHeroText:"اتخذي خيارات غذائية بثقة باستخدام فحص الطعام بالذكاء الاصطناعي، ومعلومات غذائية مبسطة، وأهداف شخصية، وتخطيط للوجبات — كل ذلك في مكان واحد.",
+    landingCreate:"أنشئي حسابك المجاني ←",landingCardTitle:"تغذيتك بطريقة أبسط",landingCardText:"الخيارات اليومية الصغيرة تصنع عادات صحية أفضل.",
+    landingProtein:"🥚 البروتين",landingBalance:"🥬 التوازن",landingHydration:"💧 الترطيب",
+    landingFeaturesTitle:"كل ما تحتاجينه لتغذية أفضل",landingFeaturesText:"أدوات عملية تساعدك على فهم طعامك وبناء عادات تناسب أسلوب حياتك.",
+    landingScannerTitle:"فاحص الطعام الذكي",landingScannerText:"اكتشفي معلومات الطعام وتفاصيله الغذائية باستخدام أدوات الفحص الذكية.",
+    landingDashboardTitle:"لوحة التغذية",landingDashboardText:"تابعي السعرات والبروتين والماء وتقدمك اليومي.",
+    landingGoalsTitle:"أهدافك الشخصية",landingGoalsText:"أدخلي بياناتك الشخصية واتبعي أهدافاً غذائية تناسب احتياجاتك.",
+    landingPlannerTitle:"مخطط الوجبات",landingPlannerText:"اكتشفي وصفات سهلة وأنشئي قائمة مشتريات تناسب ميزانيتك.",
+    landingHowTitle:"ثلاث خطوات لبداية أسهل",landingStep1Title:"أنشئي حسابك",landingStep1Text:"سجّلي بأمان لربط تجربتك في FoodAI بحسابك.",
+    landingStep2Title:"حددي أهدافك",landingStep2Text:"أضيفي بياناتك الشخصية واختاري ما تريدين التركيز عليه.",
+    landingStep3Title:"ابني عادات أفضل",landingStep3Text:"افحصي الطعام وتابعي وجباتك وخططي لها باستخدام أدواتنا اليومية.",
+    landingFooter:"© 2026 FoodAI · تناولي جيداً، وعيشي بصحة.",
+    authBack:"← العودة إلى FoodAI",authLoginTitle:"مرحباً بعودتك",authLoginSub:"سجّلي الدخول لمتابعة رحلتك نحو تغذية أفضل.",
+    authSignupTitle:"أنشئي حسابك",authSignupSub:"انضمي إلى FoodAI وابدئي ببناء عادات صحية أفضل.",
+    authName:"الاسم",authEmail:"البريد الإلكتروني",authPassword:"كلمة المرور",authPasswordHint:"6 أحرف على الأقل",
+    authLogin:"تسجيل الدخول",authSignup:"إنشاء حساب",authSwitchSignup:"جديدة في FoodAI؟ أنشئي حساباً",
+    authSwitchLogin:"لديك حساب بالفعل؟ سجّلي الدخول",authForgot:"هل نسيتِ كلمة المرور؟",authLogout:"تسجيل الخروج",
+
 
     dashboard:"🏠 الرئيسية",
     scanner:"📷 فحص الطعام",
@@ -3317,6 +3359,7 @@ function t(key){
 function applyLanguage(){
 
   const lang = currentLanguage;
+  applyPublicLanguage();
 
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -7746,6 +7789,30 @@ let foodaiActiveUserId = null;
   Storage.prototype.removeItem = function(key){ return originalRemove.call(this, scopedKey(key)); };
 })();
 
+function applyPublicLanguage(){
+  const lang=currentLanguage==="ar"?"ar":"en";
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("#foodaiLanding [data-i18n],#foodaiAuthPanel [data-i18n]").forEach(el=>{
+    const key=el.getAttribute("data-i18n");
+    if(T[lang]?.[key]) el.textContent=T[lang][key];
+  });
+  const langButton=document.getElementById("landingLanguageBtn");
+  if(langButton) langButton.textContent=lang==="ar"?"English":"العربية";
+  const email=document.getElementById("authEmail");
+  if(email) email.placeholder=lang==="ar"?"name@example.com":"you@example.com";
+  const name=document.getElementById("authName");
+  if(name) name.placeholder=T[lang].authName;
+  const pass=document.getElementById("authPassword");
+  if(pass) pass.placeholder=T[lang].authPasswordHint;
+  if(document.getElementById("authHeading")) renderFoodAIAuthMode();
+}
+function toggleFoodAILanguage(){
+  currentLanguage=currentLanguage==="ar"?"en":"ar";
+  localStorage.setItem(STORAGE.language,currentLanguage);
+  applyPublicLanguage();
+  if(foodaiActiveUserId) applyLanguage();
+}
 function openFoodAIAuth(mode="login"){
   foodaiAuthMode = mode;
   document.getElementById("foodaiLanding").style.display = "none";
@@ -7763,14 +7830,15 @@ function toggleFoodAIAuthMode(){
 }
 function renderFoodAIAuthMode(){
   const signup = foodaiAuthMode === "signup";
-  document.getElementById("authHeading").textContent = signup ? "Create your account" : "Welcome back";
-  document.getElementById("authSubheading").textContent = signup ? "Join FoodAI and start building healthier habits." : "Log in to continue your nutrition journey.";
+  document.getElementById("authHeading").textContent = t(signup ? "authSignupTitle" : "authLoginTitle");
+  document.getElementById("authSubheading").textContent = t(signup ? "authSignupSub" : "authLoginSub");
   document.getElementById("authNameWrap").style.display = signup ? "block" : "none";
   document.getElementById("authName").required = signup;
   document.getElementById("authPassword").autocomplete = signup ? "new-password" : "current-password";
-  document.getElementById("authSubmit").textContent = signup ? "Create account" : "Log in";
-  document.getElementById("authSwitch").textContent = signup ? "Already have an account? Log in" : "New to FoodAI? Create an account";
+  document.getElementById("authSubmit").textContent = t(signup ? "authSignup" : "authLogin");
+  document.getElementById("authSwitch").textContent = t(signup ? "authSwitchLogin" : "authSwitchSignup");
   document.getElementById("authReset").style.display = signup ? "none" : "block";
+  document.getElementById("authReset").textContent = t("authForgot");
   document.getElementById("authMessage").textContent = "";
 }
 function setFoodAIAuthMessage(message,isError=false){
@@ -7827,6 +7895,7 @@ async function activateFoodAIUser(session){
   document.getElementById("foodaiAuthPanel").style.display="none";
   document.getElementById("appShell").style.display="block";
   document.getElementById("authUserEmail").textContent=user.email||"";
+  applyPublicLanguage();
   currentLanguage=localStorage.getItem(STORAGE.language)||"en";
   applyLanguage();
   loadProfile();
