@@ -2866,7 +2866,7 @@ input,select,textarea{max-width:100%}
 
 
 <!-- OCR -->
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -5852,6 +5852,21 @@ document
   });
 
 
+let tesseractLoadPromise=null;
+function ensureTesseract(){
+ if(window.Tesseract)return Promise.resolve(window.Tesseract);
+ if(tesseractLoadPromise)return tesseractLoadPromise;
+ tesseractLoadPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+  script.async=true;
+  script.onload=()=>window.Tesseract?resolve(window.Tesseract):reject(new Error("OCR library did not initialize."));
+  script.onerror=()=>reject(new Error("Could not load the OCR library. Check your connection and try again."));
+  document.head.appendChild(script);
+ });
+ return tesseractLoadPromise;
+}
+
 async function analyzeNutritionLabel(){
 
   if(!labelImageData){
@@ -5868,20 +5883,6 @@ async function analyzeNutritionLabel(){
   }
 
 
-  if(!window.Tesseract){
-
-    setStatus(
-      "labelStatus",
-      currentLanguage === "ar"
-        ? "OCR غير متاح."
-        : "OCR is unavailable.",
-      "error"
-    );
-
-    return;
-  }
-
-
   setStatus(
     "labelStatus",
     t("labelReading"),
@@ -5891,8 +5892,9 @@ async function analyzeNutritionLabel(){
 
   try{
 
+    const OCR = await ensureTesseract();
     const result =
-      await Tesseract.recognize(
+      await OCR.recognize(
         labelImageData,
         "eng"
       );
