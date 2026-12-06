@@ -1482,6 +1482,17 @@ input,select,textarea{max-width:100%}
 @media(max-width:850px){.landing-hero{grid-template-columns:1fr;gap:28px;padding:24px 0 42px}.landing-hero-art{min-height:280px}.landing-feature-grid{grid-template-columns:repeat(2,1fr)}.landing-how-grid{grid-template-columns:1fr}.landing-hero h1{letter-spacing:-1.8px}}
 @media(max-width:520px){#foodaiLanding{padding:18px 16px 40px}.landing-nav{padding-bottom:20px}.landing-nav-actions{gap:6px}.landing-nav-actions .landing-btn{padding:10px 12px;font-size:12px}.landing-feature-grid{grid-template-columns:1fr}.landing-how{padding:24px 20px}.auth-card{padding:24px 20px}}
 
+.landing-recipe-book{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center;margin:26px 0 44px;padding:34px;border:1px solid #e9e4ff;border-radius:28px;background:linear-gradient(125deg,#fff 35%,#f4efff);box-shadow:0 14px 38px #35236b0d}
+.landing-recipe-kicker{display:inline-flex;align-items:center;gap:7px;color:#6d5dfc;font-size:12px;font-weight:900;letter-spacing:.7px}
+.landing-recipe-copy h2{font-size:clamp(27px,4vw,38px);margin:12px 0;color:#211b3b;letter-spacing:-1px}
+.landing-recipe-copy p{max-width:650px;color:#69677d;line-height:1.75;margin:0 0 17px}
+.landing-book-meta{display:flex;flex-wrap:wrap;gap:10px 18px;color:#56516b;font-size:13px;font-weight:700;margin:0 0 20px}
+.landing-book-download{display:block;padding:14px 20px;font-size:14px;cursor:pointer}
+.landing-recipe-copy small{display:block;color:#858197;margin-top:10px;line-height:1.5}
+.landing-recipe-preview{min-height:220px;border-radius:23px;background:linear-gradient(145deg,#d9f7e8,#eee5ff);display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;padding:22px;position:relative;overflow:hidden}
+.landing-recipe-preview div{font-size:55px;filter:drop-shadow(0 7px 7px #34206b18)}
+.landing-recipe-preview strong{width:100%;text-align:center;color:#51428e;font-size:19px;line-height:1.1}
+@media(max-width:700px){.landing-recipe-book{grid-template-columns:1fr;padding:24px 20px;gap:18px}.landing-recipe-preview{min-height:145px}.landing-book-meta{gap:9px 13px}}
 </style>
 </head>
 
@@ -1511,6 +1522,17 @@ input,select,textarea{max-width:100%}
     <article class="landing-feature"><div class="landing-feature-icon">🎯</div><h3 data-i18n="landingGoalsTitle">Personal Goals</h3><p data-i18n="landingGoalsText">Set your profile and follow nutrition targets tailored to your goals.</p></article>
     <article class="landing-feature"><div class="landing-feature-icon">🥘</div><h3 data-i18n="landingPlannerTitle">Meal Planner</h3><p data-i18n="landingPlannerText">Discover simple recipes and build a shopping list around your budget.</p></article>
    </div>
+  </section>
+  <section class="landing-recipe-book">
+   <div class="landing-recipe-copy">
+    <span class="landing-recipe-kicker">📖 <span data-i18n="landingBookKicker">FREE BILINGUAL GUIDE</span></span>
+    <h2 data-i18n="landingBookTitle">Healthy & Easy Recipe Book</h2>
+    <p data-i18n="landingBookText">A practical mini cookbook with quick, nourishing recipes, simple ingredients and clear steps — in English and Arabic.</p>
+    <div class="landing-book-meta"><span>🥗 <span data-i18n="landingBookCount">6 easy recipes</span></span><span>🌍 <span data-i18n="landingBookLangs">English + العربية</span></span><span>⏱️ <span data-i18n="landingBookTime">Mostly 15–25 minutes</span></span></div>
+    <button class="landing-btn landing-book-download" onclick="downloadHealthyRecipeBook()" data-i18n="landingBookDownload">Download recipe book PDF ↓</button>
+    <small data-i18n="landingBookHint">Opens a print-ready book — choose “Save as PDF” in your browser.</small>
+   </div>
+   <div class="landing-recipe-preview" aria-hidden="true"><div>🥑</div><div>🥙</div><div>🥣</div><strong>Healthy<br>made easy</strong></div>
   </section>
   <section class="landing-how"><h2 class="landing-section-title" style="color:white" data-i18n="landingHowTitle">A simpler way to get started</h2><div class="landing-how-grid">
    <div class="landing-step"><b>1</b><div><strong data-i18n="landingStep1Title">Create your account</strong><span data-i18n="landingStep1Text">Sign up securely to keep your FoodAI experience connected to you.</span></div></div>
@@ -2914,7 +2936,7 @@ const T = {
     landingScannerTitle:"AI Food Scanner",landingScannerText:"Explore food information and nutrition details with smart scanning tools.",
     landingDashboardTitle:"Nutrition Dashboard",landingDashboardText:"Keep an eye on calories, protein, water and your daily progress.",
     landingGoalsTitle:"Personal Goals",landingGoalsText:"Set your profile and follow nutrition targets tailored to your goals.",
-    landingPlannerTitle:"Meal Planner",landingPlannerText:"Discover simple recipes and build a shopping list around your budget.",
+    landingPlannerTitle:"Meal Planner",landingPlannerText:"Discover simple recipes and build a shopping list around your budget.",\n    landingBookKicker:"FREE BILINGUAL GUIDE",landingBookTitle:"Healthy & Easy Recipe Book",landingBookText:"A practical mini cookbook with quick, nourishing recipes, simple ingredients and clear steps — in English and Arabic.",landingBookCount:"6 easy recipes",landingBookLangs:"English + العربية",landingBookTime:"Mostly 15–25 minutes",landingBookDownload:"Download recipe book PDF ↓",landingBookHint:"Opens a print-ready book — choose “Save as PDF” in your browser.",
     landingHowTitle:"A simpler way to get started",landingStep1Title:"Create your account",landingStep1Text:"Sign up securely to keep your FoodAI experience connected to you.",
     landingStep2Title:"Set your goals",landingStep2Text:"Add your profile details and choose what you want to focus on.",
     landingStep3Title:"Build better habits",landingStep3Text:"Scan, track and plan meals with tools designed for everyday use.",
@@ -3183,7 +3205,7 @@ const T = {
     landingScannerTitle:"فاحص الطعام الذكي",landingScannerText:"اكتشفي معلومات الطعام وتفاصيله الغذائية باستخدام أدوات الفحص الذكية.",
     landingDashboardTitle:"لوحة التغذية",landingDashboardText:"تابعي السعرات والبروتين والماء وتقدمك اليومي.",
     landingGoalsTitle:"أهدافك الشخصية",landingGoalsText:"أدخلي بياناتك الشخصية واتبعي أهدافاً غذائية تناسب احتياجاتك.",
-    landingPlannerTitle:"مخطط الوجبات",landingPlannerText:"اكتشفي وصفات سهلة وأنشئي قائمة مشتريات تناسب ميزانيتك.",
+    landingPlannerTitle:"مخطط الوجبات",landingPlannerText:"اكتشفي وصفات سهلة وأنشئي قائمة مشتريات تناسب ميزانيتك.",\n    landingBookKicker:"دليل مجاني باللغتين",landingBookTitle:"كتاب وصفات صحية وسهلة",landingBookText:"كتاب وصفات عملي وصغير يضم أطباقاً مغذية وسريعة بمكونات بسيطة وخطوات واضحة، باللغتين العربية والإنجليزية.",landingBookCount:"٦ وصفات سهلة",landingBookLangs:"العربية + English",landingBookTime:"معظمها خلال ١٥–٢٥ دقيقة",landingBookDownload:"تنزيل كتاب الوصفات PDF ↓",landingBookHint:"سيفتح الكتاب بتنسيق جاهز للطباعة — اختاري «حفظ بتنسيق PDF» من المتصفح.",
     landingHowTitle:"ثلاث خطوات لبداية أسهل",landingStep1Title:"أنشئي حسابك",landingStep1Text:"سجّلي بأمان لربط تجربتك في FoodAI بحسابك.",
     landingStep2Title:"حددي أهدافك",landingStep2Text:"أضيفي بياناتك الشخصية واختاري ما تريدين التركيز عليه.",
     landingStep3Title:"ابني عادات أفضل",landingStep3Text:"افحصي الطعام وتابعي وجباتك وخططي لها باستخدام أدواتنا اليومية.",
@@ -8068,6 +8090,22 @@ async function foodaiLogout(){
   document.getElementById("appShell").style.display="none";
   document.getElementById("authUserEmail").textContent="";
   document.getElementById("foodaiLanding").style.display="block";
+}
+function downloadHealthyRecipeBook(){
+  const w=window.open("","_blank");
+  if(!w){alert(currentLanguage==="ar"?"يرجى السماح بالنوافذ المنبثقة لتنزيل كتاب الوصفات.":"Please allow pop-ups to create your recipe book PDF.");return;}
+  const recipes=[
+    {en:"Rainbow Chickpea Salad",ar:"سلطة الحمص الملونة",time:"15 min · 15 دقيقة",enIng:"1 cup cooked chickpeas, cucumber, tomato, bell pepper, parsley, lemon juice, 1 tsp olive oil.",arIng:"كوب حمص مطبوخ، خيار، طماطم، فلفل رومي، بقدونس، عصير ليمون، ملعقة صغيرة زيت زيتون.",enSteps:"1. Rinse and drain the chickpeas. 2. Chop the vegetables and parsley. 3. Toss everything with lemon and olive oil.",arSteps:"١. اغسلي الحمص وصفيه. ٢. قطّعي الخضروات والبقدونس. ٣. اخلطي المكونات مع الليمون وزيت الزيتون."},
+    {en:"Creamy Overnight Oats",ar:"شوفان ليلي كريمي",time:"5 min + chill · ٥ دقائق + تبريد",enIng:"½ cup rolled oats, ½ cup milk or unsweetened plant milk, ¼ cup plain yogurt, berries, 1 tsp chia seeds.",arIng:"نصف كوب شوفان، نصف كوب حليب أو حليب نباتي غير محلى، ربع كوب زبادي سادة، توت، ملعقة صغيرة بذور شيا.",enSteps:"1. Stir oats, milk, yogurt and chia in a jar. 2. Cover and refrigerate overnight. 3. Add berries before serving.",arSteps:"١. اخلطي الشوفان والحليب والزبادي والشيا في مرطبان. ٢. غطيه وضعيه في الثلاجة طوال الليل. ٣. أضيفي التوت قبل التقديم."},
+    {en:"One-Pan Lemon Chicken",ar:"دجاج بالليمون في مقلاة واحدة",time:"25 min · ٢٥ دقيقة",enIng:"1 chicken breast, 1 zucchini, 1 bell pepper, 1 tsp olive oil, lemon, garlic, black pepper and oregano.",arIng:"صدر دجاج، حبة كوسا، فلفل رومي، ملعقة صغيرة زيت زيتون، ليمون، ثوم، فلفل أسود وأوريغانو.",enSteps:"1. Slice chicken and vegetables. 2. Cook chicken in oil until fully cooked through. 3. Add vegetables, garlic, lemon and herbs; sauté until tender.",arSteps:"١. قطّعي الدجاج والخضروات. ٢. اطهي الدجاج بالزيت حتى ينضج تماماً. ٣. أضيفي الخضروات والثوم والليمون والأعشاب وقلّبي حتى تلين."},
+    {en:"Avocado Egg Toast",ar:"توست الأفوكادو والبيض",time:"10 min · ١٠ دقائق",enIng:"2 slices whole-grain bread, ½ avocado, 2 eggs, lemon juice, cherry tomatoes and pepper.",arIng:"شريحتان خبز حبوب كاملة، نصف حبة أفوكادو، بيضتان، عصير ليمون، طماطم كرزية وفلفل.",enSteps:"1. Toast the bread. 2. Mash avocado with lemon and pepper. 3. Cook eggs as desired, spread avocado on toast and top with eggs and tomatoes.",arSteps:"١. حمّصي الخبز. ٢. اهرسي الأفوكادو مع الليمون والفلفل. ٣. اطهي البيض حسب الرغبة، ووزعي الأفوكادو على الخبز ثم أضيفي البيض والطماطم."},
+    {en:"Quick Lentil Soup",ar:"شوربة العدس السريعة",time:"25 min · ٢٥ دقيقة",enIng:"½ cup red lentils, ½ onion, 1 carrot, 2 cups low-sodium vegetable broth or water, cumin and lemon.",arIng:"نصف كوب عدس أحمر، نصف بصلة، جزرة، كوبان مرق خضار قليل الصوديوم أو ماء، كمون وليمون.",enSteps:"1. Rinse lentils. 2. Simmer lentils, chopped onion, carrot and broth with cumin for 18–20 minutes. 3. Blend if desired and finish with lemon.",arSteps:"١. اغسلي العدس. ٢. اتركي العدس والبصل والجزر والمرق مع الكمون على نار هادئة لمدة ١٨–٢٠ دقيقة. ٣. اخلطي الشوربة إذا رغبتِ وأضيفي الليمون."},
+    {en:"Greek Yogurt Berry Bowl",ar:"وعاء الزبادي اليوناني والتوت",time:"5 min · ٥ دقائق",enIng:"¾ cup plain Greek yogurt, ½ cup mixed berries, 2 tbsp oats, 1 tbsp chopped nuts and cinnamon.",arIng:"ثلاثة أرباع كوب زبادي يوناني سادة، نصف كوب توت مشكل، ملعقتان كبيرتان شوفان، ملعقة مكسرات مفرومة ورشة قرفة.",enSteps:"1. Spoon yogurt into a bowl. 2. Top with berries, oats and nuts. 3. Finish with cinnamon and serve.",arSteps:"١. ضعي الزبادي في وعاء. ٢. أضيفي التوت والشوفان والمكسرات. ٣. رشي القرفة وقدميه."}
+  ];
+  const cards=recipes.map((r,i)=>'<article class="recipe"><div class="recipe-head"><span>RECIPE '+(i+1)+' · الوصفة '+(i+1)+'</span><span>'+r.time+'</span></div><div class="two"><section><h2>'+r.en+'</h2><h3>Ingredients</h3><p>'+r.enIng+'</p><h3>Method</h3><p>'+r.enSteps+'</p></section><section class="arabic" dir="rtl" lang="ar"><h2>'+r.ar+'</h2><h3>المكونات</h3><p>'+r.arIng+'</p><h3>الطريقة</h3><p>'+r.arSteps+'</p></section></div></article>').join("");
+  w.document.open();
+  w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FoodAI · Healthy & Easy Recipe Book | كتاب وصفات صحية وسهلة</title><style>*{box-sizing:border-box}body{font-family:Arial,"Noto Naskh Arabic",sans-serif;color:#242238;margin:0;line-height:1.65}.cover{padding:58px 8%;background:linear-gradient(135deg,#eeeaff,#e3f7eb);min-height:250px}.cover h1{font-size:34px;margin:10px 0}.cover p{font-size:16px}.wrap{max-width:900px;margin:auto;padding:25px}.recipe{padding:22px 0;border-bottom:1px solid #ddd;break-inside:avoid}.recipe-head{display:flex;justify-content:space-between;color:#6754d8;font-size:12px;font-weight:bold;letter-spacing:.4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.two h2{font-size:21px;margin:12px 0 8px;color:#4f3db5}.two h3{font-size:14px;margin:12px 0 3px}.two p{margin:0;font-size:13px}.arabic{text-align:right;font-family:Arial,"Noto Naskh Arabic",sans-serif}.note{background:#f7f5ff;border-radius:10px;padding:14px;margin-top:24px;font-size:12px}@media(max-width:600px){.two{grid-template-columns:1fr}.wrap{padding:18px}.cover{padding:36px 7%}}@media print{@page{size:A4;margin:14mm}.cover{min-height:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}.recipe{break-inside:avoid}.wrap{max-width:none;padding:0}.note{break-inside:avoid}}</style></head><body><header class="cover"><div>🍎 FOODAI · فود AI</div><h1>Healthy & Easy Recipe Book<br><span dir="rtl">كتاب وصفات صحية وسهلة</span></h1><p>6 nourishing everyday recipes · ٦ وصفات مغذية وسهلة للحياة اليومية</p><p>Simple ingredients • Clear steps • English + Arabic<br><span dir="rtl">مكونات بسيطة • خطوات واضحة • العربية والإنجليزية</span></p></header><main class="wrap">'+cards+'<div class="note"><strong>FoodAI note · ملاحظة من فود AI</strong><br>Nutrition needs vary. These recipes are general inspiration; portions and nutrition values depend on ingredients and preparation. Adjust ingredients for allergies, dietary needs and personal preferences.<br><span dir="rtl">تختلف الاحتياجات الغذائية من شخص لآخر. هذه الوصفات أفكار عامة، وقد تختلف الكميات والقيم الغذائية حسب المكونات وطريقة التحضير. عدّلي المكونات بما يناسب الحساسية والاحتياجات الغذائية والتفضيلات الشخصية.</span></div></main><script>window.onload=function(){setTimeout(function(){window.focus();window.print()},350)};<\/script></body></html>');
+  w.document.close();
 }
 async function initializeFoodAIAuth(){
   const {data,error}=await foodaiSupabase.auth.getSession();
