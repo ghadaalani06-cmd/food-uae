@@ -52,7 +52,9 @@ export default function App() {
   const persist = async (nextProfile=profile,nextMeals=meals) => {
     await Promise.all([AsyncStorage.setItem(KEYS.profile,JSON.stringify(nextProfile)),AsyncStorage.setItem(KEYS.meals,JSON.stringify(nextMeals))]);
     if(session?.user?.id) {
-      const snapshot = { foodai_profile: nextProfile, foodai_meals: nextMeals };
+      const {data:existing,error:readError} = await supabase.from('foodai_user_data').select('data').eq('user_id',session.user.id).maybeSingle();
+      if(readError) { console.warn('FoodAI cloud read:',readError.message); return; }
+      const snapshot = { ...(existing?.data || {}), foodai_profile: nextProfile, foodai_meals: nextMeals };
       const {error} = await supabase.from('foodai_user_data').upsert({user_id:session.user.id,data:snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});
       if(error) console.warn('FoodAI cloud sync:',error.message);
     }
@@ -72,6 +74,7 @@ export default function App() {
     const result = create ? await supabase.auth.signUp({email,password}) : await supabase.auth.signInWithPassword({email,password});
     setBusy(false);
     if(result.error) Alert.alert(t.error,result.error.message);
+    else if(result.data.user?.id && result.data.session) await loadCloud(result.data.user.id);
     else if(create && !result.data.session) Alert.alert(t.brand,'Check your email to confirm your account.');
   };
   const signOut = async()=>{await supabase.auth.signOut();setSession(null);};
