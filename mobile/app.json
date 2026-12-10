@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "FoodAI UAE",
+    "slug": "foodai-uae",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "foodai",
+    "splash": {
+      "backgroundColor": "#f7f8f3"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.foodai.uae"
+    },
+    "android": {
+      "package": "com.foodai.uae",
+      "adaptiveIcon": {
+        "backgroundColor": "#f7f8f3"
+      }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FoodAI needs photo access to analyse your meals.",
+          "cameraPermission": "FoodAI needs camera access to scan your food."
+        }
+      ]
+    ]
+  }
+}
