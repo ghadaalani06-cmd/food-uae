@@ -6,9 +6,6 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "scheme": "foodai",
-    "splash": {
-      "backgroundColor": "#f7f8f3"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.foodai.uae"
