@@ -1,35 +1,45 @@
 # FoodAI | فود AI
 
-FoodAI is a bilingual (English and Arabic) food and nutrition companion. It brings food scanning, nutrition tracking, personal goals and practical meal planning into one web app.
+FoodAI is a bilingual (English and Arabic) food and nutrition companion. It brings AI-assisted food recognition, packaged-food lookups, nutrition tracking, personal goals and practical meal planning into one responsive web app.
 
 **Live app:** https://food-uae-six.vercel.app  
 **Repository:** https://github.com/ghadaalani06-cmd/food-uae
 
-## What it includes
+## Features
 
-- **AI food photo analysis** — upload or take a meal photo to identify foods and estimate nutrition, ingredients and serving details.
-- **Barcode scanning** — look up packaged foods using a barcode.
-- **Nutrition-label reader** — upload a product label and extract the visible nutrition facts.
-- **Food database** — search foods and add items to your food log.
-- **Nutrition dashboard** — review daily calories, protein, water and BMI, plus progress toward goals.
-- **Personal profile and goals** — calculate estimated BMI, BMR, TDEE and suggested daily nutrition targets from profile details.
-- **Meal history** — revisit logged meals and their nutrition information.
-- **Personalized insights** — see meal suggestions and a seven-day nutrition report based on logged data.
-- **Meal planner** — explore meal ideas, work with a food budget and prepare a shopping list.
-- **AI recipe makeover** — adapt a recipe for preferences such as balanced eating, higher protein, vegetarian meals or lower sodium.
-- **Bilingual recipe collection** — browse healthy recipe ideas and generate a print-ready PDF.
-- **English and Arabic interface** — includes right-to-left layout support for Arabic.
+- **AI food photo scanner** — take or upload a meal photo, identify likely foods and view estimated calories, macronutrients, ingredients and serving details.
+- **Barcode scanner** — look up packaged products using their barcode.
+- **Nutrition-label reader** — extract visible nutrition facts from a label photo with AI-assisted analysis and OCR support.
+- **Food database** — search the Open Food Facts catalogue and add matching foods to your meal log.
+- **Nutrition dashboard** — review daily calories, protein, water and BMI, track progress against goals, and see a seven-day nutrition report.
+- **Personal profile and goals** — calculate estimated BMI, BMR and daily energy needs, then use AI-suggested or custom calorie, protein and hydration targets.
+- **Meal history** — save meals from scans, revisit nutrition details and manage logged meals.
+- **Personalized insights** — get meal suggestions informed by profile goals and recent food logs.
+- **Budget-friendly meal planner** — explore practical meal ideas, set a grocery budget in AED, select recipes and combine ingredients into a shopping list.
+- **AI recipe makeover** — adapt a recipe for balanced eating, lower calories, higher protein, lower carbohydrates, vegetarian preferences or lower sodium.
+- **Bilingual recipe book** — generate a print-ready collection of 150 healthy and easy recipe ideas in English and Arabic.
+- **English and Arabic interface** — includes Arabic right-to-left layout support.
 
-## Tech stack
+## Technology
 
-- HTML, CSS and vanilla JavaScript
-- Vercel serverless functions (Node.js)
-- Supabase Authentication
-- Google Gemini API for AI-powered food, label, profile and recipe analysis
+- HTML, CSS and vanilla JavaScript for the application interface.
+- Vercel serverless functions for backend API routes.
+- Supabase Authentication for account sign-in and session management.
+- Google Gemini API for food, nutrition-label, profile and recipe analysis.
+- Hugging Face Transformers.js for in-browser food image classification.
+- Tesseract.js for browser-based OCR support.
+- Open Food Facts for packaged-food and barcode product data.
 
-The app is intentionally lightweight: the main interface is served from `index.html`, while server-side AI requests live in `api/`.
+The main application is served from `index.html`. Backend AI endpoints are implemented as serverless functions in `api/`. Browser libraries are loaded from public CDNs.
 
-## Run locally
+## Requirements
+
+- A Supabase project with Authentication configured.
+- A Google Gemini API key.
+- Node.js and the Vercel CLI for local development.
+- A modern browser with JavaScript enabled. Some image and barcode capabilities depend on browser support and device permissions.
+
+## Local development
 
 1. Clone the repository:
 
@@ -44,36 +54,41 @@ The app is intentionally lightweight: the main interface is served from `index.h
    npm install --global vercel
    ```
 
-3. Add the required environment variable to a local `.env` file or configure it in your Vercel project:
+3. Create a local `.env` file and add your Gemini API key:
 
    ```env
    GEMINI_API_KEY=your_google_gemini_api_key
    ```
 
-   Optional model override:
+   Optionally choose a Gemini model:
 
    ```env
    GEMINI_MODEL=gemini-2.5-flash
    ```
 
-4. Start the local Vercel development server:
+   The API code defaults to `gemini-2.5-flash` when `GEMINI_MODEL` is not set.
+
+4. Configure the Supabase project URL and publishable key in the Supabase configuration section near the end of `index.html`. The values currently in the repository identify its configured Supabase project; use your own project's values when deploying your own instance.
+
+5. In the Supabase dashboard, enable the authentication methods you intend to use and add your local development URL and deployed app URL to the allowed site/redirect URL settings.
+
+6. Start the local Vercel development server:
 
    ```bash
    vercel dev
    ```
 
-   Open the local URL printed by Vercel.
+   Open the local URL printed by the CLI. Running the HTML file directly from disk will not provide the serverless `/api/*` endpoints.
 
-> Do not commit API keys or other private credentials. The Gemini key is read by server-side functions and should only be stored in environment variables.
+> Keep `GEMINI_API_KEY` private. Store it in local environment configuration or Vercel environment variables; never place it in frontend JavaScript or commit it to the repository. The Supabase publishable key is intended for client-side use, but access must still be controlled through the Supabase project's authentication and security configuration.
 
-## Deployment
+## Deployment on Vercel
 
-1. Import the GitHub repository into Vercel.
-2. Add `GEMINI_API_KEY` under **Project Settings → Environment Variables** for the environments you use.
-3. Optionally set `GEMINI_MODEL` to select a supported Gemini model.
-4. Deploy. Vercel serves `index.html` and exposes the functions in `api/` automatically.
-
-The Supabase project URL and publishable key are configured in the frontend. Make sure the corresponding Supabase project is active and that its Authentication settings allow your app's deployed URL and local development URL. Configure the desired email/password sign-in and redirect settings in the Supabase dashboard.
+1. Import this GitHub repository into Vercel.
+2. Add `GEMINI_API_KEY` in **Project Settings → Environment Variables** for the environments you want to use.
+3. Optionally add `GEMINI_MODEL` to override the default model.
+4. Confirm that the Supabase project is active and its allowed site/redirect URLs include the deployed domain.
+5. Deploy. Vercel serves `index.html` and exposes the JavaScript files in `api/` as serverless functions.
 
 ## API endpoints
 
@@ -88,9 +103,13 @@ All endpoints accept POST requests and return JSON.
 
 The AI endpoints require `GEMINI_API_KEY`. They return an error if the key is missing or the upstream analysis cannot be completed.
 
-## Notes on nutrition information
+## Data and nutrition notes
 
-Food-photo analysis and AI-generated recipe values are estimates, not laboratory measurements. Nutrition-label extraction reflects what is legible in the supplied image. Check serving sizes and product packaging, and use professional guidance for individual medical or dietary needs. FoodAI is an informational tool and does not diagnose or treat medical conditions.
+- Supabase is used for authentication. FoodAI profile and meal-tracking data are persisted in browser storage and scoped to the signed-in account on that device; they are not a cross-device cloud meal database.
+- Food database and barcode product information are retrieved from Open Food Facts.
+- Food-photo analysis, AI-generated recipe nutrition and other model-derived values are estimates, not laboratory measurements.
+- Nutrition-label extraction depends on image quality and the legibility of the printed label. Check serving sizes and packaging for important values.
+- FoodAI is an informational tool. It does not diagnose or treat medical conditions; seek qualified professional guidance for individual medical or dietary needs.
 
 ## Project structure
 
