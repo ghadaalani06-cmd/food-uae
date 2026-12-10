@@ -7971,6 +7971,7 @@ let foodaiCloudSyncReady = false;
 let foodaiCloudSyncApplying = false;
 let foodaiCloudSyncTimer = null;
 let foodaiCloudSyncPromise = null;
+let foodaiCloudSyncDirty = false;
 let foodaiCloudSyncErrorShown = false;
 
 function foodaiParseStoredValue(value){
@@ -8022,6 +8023,7 @@ function foodaiApplyCloudSnapshot(snapshot){
 }
 function scheduleFoodAICloudSync(){
   if(!foodaiActiveUserId || !foodaiCloudSyncReady || foodaiCloudSyncApplying) return;
+  foodaiCloudSyncDirty=true;
   clearTimeout(foodaiCloudSyncTimer);
   foodaiCloudSyncTimer=setTimeout(()=>syncFoodAICloudData(),700);
 }
@@ -8030,11 +8032,13 @@ async function syncFoodAICloudData(){
   if(foodaiCloudSyncPromise) return foodaiCloudSyncPromise;
   const userId=foodaiActiveUserId;
   const snapshot=foodaiLocalSnapshot();
+  foodaiCloudSyncDirty=false;
   foodaiCloudSyncPromise=(async()=>{
     const {error}=await foodaiSupabase.from(FOODEAI_CLOUD_TABLE).upsert({
       user_id:userId,data:snapshot,updated_at:new Date().toISOString()
     },{onConflict:"user_id"});
     if(error){
+      foodaiCloudSyncDirty=true;
       console.error("FoodAI cloud sync failed:",error);
       if(!foodaiCloudSyncErrorShown){
         foodaiCloudSyncErrorShown=true;
@@ -8077,11 +8081,13 @@ function refreshFoodAIViews(){
 }
 async function refreshFoodAICloudData(){
   if(!foodaiActiveUserId || !foodaiCloudSyncReady) return;
-  await syncFoodAICloudData();
+  if(foodaiCloudSyncDirty) await syncFoodAICloudData();
+  if(foodaiCloudSyncDirty) return;
+  const userId=foodaiActiveUserId;
   const {data,error}=await foodaiSupabase.from(FOODEAI_CLOUD_TABLE)
-    .select("data").eq("user_id",foodaiActiveUserId).maybeSingle();
+    .select("data").eq("user_id",userId).maybeSingle();
   if(error){console.error("FoodAI cloud refresh failed:",error);return;}
-  if(data?.data){
+  if(data?.data && foodaiActiveUserId===userId){
     foodaiApplyCloudSnapshot(data.data);
     refreshFoodAIViews();
   }
@@ -8231,6 +8237,7 @@ async function foodaiLogout(){
   const {error}=await foodaiSupabase.auth.signOut();
   if(error){showToast(error.message);return;}
   foodaiCloudSyncReady=false;
+  foodaiCloudSyncDirty=false;
   clearTimeout(foodaiCloudSyncTimer);
   foodaiActiveUserId=null;
   foodaiInitializedUser=null;
