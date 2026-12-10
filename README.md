@@ -131,3 +131,29 @@ Issues and pull requests are welcome. For a proposed change, include a clear des
 ## License
 
 No license is currently specified in this repository. All rights reserved unless the repository owner adds a license.
+
+
+## Supabase cloud sync (required for multiple devices)
+
+FoodAI signs users in with Supabase Auth. User nutrition data is synchronized through the `public.foodai_user_data` table so the same account can see the same saved information on desktop and mobile.
+
+### One-time database setup
+
+1. Open your Supabase project: https://supabase.com/dashboard/project/ixamlnbwiloljjausfhi
+2. Open **SQL Editor** and create a new query.
+3. Copy and run the SQL from [`supabase/schema.sql`](supabase/schema.sql).
+4. Reload FoodAI and sign in on the device that already contains your saved data. It will upload that device's existing profile, meals, profile analysis and meal-planner selections to the cloud.
+5. Sign in with the same account on your other device. The app loads the account's cloud data automatically.
+
+The table uses Supabase Row Level Security. Each authenticated user can read and modify only the row whose `user_id` matches their own Supabase Auth ID. Never disable RLS or expose a service-role key in the browser.
+
+### Data included in cloud sync
+
+- Profile details and nutrition goals
+- Saved meals and meal history
+- Saved AI profile analysis
+- Meal planner selections
+
+Changes are uploaded shortly after saving. When the app regains focus or becomes visible again, it also refreshes from Supabase. The language preference remains local to each device.
+
+**Important:** Existing browser data is not automatically available in Supabase until the database setup above is completed and the user signs in again on the device holding that data. Keep that original browser data until you have confirmed it appears on the other device.
