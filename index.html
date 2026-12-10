@@ -7964,6 +7964,133 @@ let foodaiAuthMode = "login";
 let foodaiInitializedUser = null;
 let foodaiActiveUserId = null;
 
+/* Cross-device account data lives in Supabase, not only this browser. */
+const FOODEAI_CLOUD_TABLE = "foodai_user_data";
+const FOODEAI_CLOUD_KEYS = [STORAGE.profile, STORAGE.meals, STORAGE.profileAnalysis, MEAL_PLAN_STORAGE_KEY];
+let foodaiCloudSyncReady = false;
+let foodaiCloudSyncApplying = false;
+let foodaiCloudSyncTimer = null;
+let foodaiCloudSyncPromise = null;
+let foodaiCloudSyncErrorShown = false;
+
+function foodaiParseStoredValue(value){
+  if(value===null || value===undefined) return null;
+  try{return JSON.parse(value);}catch{return null;}
+}
+function foodaiLocalSnapshot(){
+  const snapshot={};
+  for(const key of FOODEAI_CLOUD_KEYS){
+    const value=foodaiParseStoredValue(localStorage.getItem(key));
+    if(value!==null) snapshot[key]=value;
+  }
+  return snapshot;
+}
+function foodaiMergeMeals(cloudMeals,localMeals){
+  const merged=new Map();
+  for(const meal of [...(Array.isArray(cloudMeals)?cloudMeals:[]),...(Array.isArray(localMeals)?localMeals:[])]){
+    const key=String(meal?.id ?? [meal?.date,meal?.name,meal?.calories].join("|"));
+    merged.set(key,meal);
+  }
+  return [...merged.values()].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+}
+function foodaiMergeSnapshots(cloud={},local={}){
+  const merged={...cloud};
+  for(const key of FOODEAI_CLOUD_KEYS){
+    if(key===STORAGE.meals){
+      if(cloud[key]!==undefined || local[key]!==undefined) merged[key]=foodaiMergeMeals(cloud[key],local[key]);
+    }else if(key===MEAL_PLAN_STORAGE_KEY){
+      merged[key]={...(cloud[key]||{}),...(local[key]||{})};
+    }else if(cloud[key]===undefined && local[key]!==undefined){
+      merged[key]=local[key];
+    }
+  }
+  return merged;
+}
+function foodaiApplyCloudSnapshot(snapshot){
+  foodaiCloudSyncApplying=true;
+  try{
+    for(const key of FOODEAI_CLOUD_KEYS){
+      if(Object.prototype.hasOwnProperty.call(snapshot,key)){
+        localStorage.setItem(key,JSON.stringify(snapshot[key]));
+      }else{
+        localStorage.removeItem(key);
+      }
+    }
+  }finally{
+    foodaiCloudSyncApplying=false;
+  }
+}
+function scheduleFoodAICloudSync(){
+  if(!foodaiActiveUserId || !foodaiCloudSyncReady || foodaiCloudSyncApplying) return;
+  clearTimeout(foodaiCloudSyncTimer);
+  foodaiCloudSyncTimer=setTimeout(()=>syncFoodAICloudData(),700);
+}
+async function syncFoodAICloudData(){
+  if(!foodaiActiveUserId || !foodaiCloudSyncReady) return;
+  if(foodaiCloudSyncPromise) return foodaiCloudSyncPromise;
+  const userId=foodaiActiveUserId;
+  const snapshot=foodaiLocalSnapshot();
+  foodaiCloudSyncPromise=(async()=>{
+    const {error}=await foodaiSupabase.from(FOODEAI_CLOUD_TABLE).upsert({
+      user_id:userId,data:snapshot,updated_at:new Date().toISOString()
+    },{onConflict:"user_id"});
+    if(error){
+      console.error("FoodAI cloud sync failed:",error);
+      if(!foodaiCloudSyncErrorShown){
+        foodaiCloudSyncErrorShown=true;
+        showToast("Cloud sync needs setup. See README.md → Supabase cloud sync.");
+      }
+      throw error;
+    }
+    foodaiCloudSyncErrorShown=false;
+  })();
+  try{await foodaiCloudSyncPromise;}catch(error){}finally{foodaiCloudSyncPromise=null;}
+}
+async function loadFoodAICloudData(){
+  foodaiCloudSyncReady=false;
+  const userId=foodaiActiveUserId;
+  const {data,error}=await foodaiSupabase.from(FOODEAI_CLOUD_TABLE)
+    .select("data").eq("user_id",userId).maybeSingle();
+  if(error){
+    console.error("FoodAI cloud load failed:",error);
+    foodaiCloudSyncErrorShown=true;
+    showToast("Cloud sync needs setup. Run the SQL in README.md first.");
+    foodaiCloudSyncReady=true;
+    return false;
+  }
+  const merged=foodaiMergeSnapshots(data?.data||{},foodaiLocalSnapshot());
+  foodaiApplyCloudSnapshot(merged);
+  foodaiCloudSyncReady=true;
+  await syncFoodAICloudData();
+  return true;
+}
+function refreshFoodAIViews(){
+  loadProfile();
+  updateBMI();
+  updateDashboard();
+  renderHistory();
+  renderPersonalizedNutrition();
+  restoreSavedProfileAnalysis();
+  selectedMealRecipes=loadMealPlan();
+  renderMealRecipes();
+  renderShoppingList();
+}
+async function refreshFoodAICloudData(){
+  if(!foodaiActiveUserId || !foodaiCloudSyncReady) return;
+  await syncFoodAICloudData();
+  const {data,error}=await foodaiSupabase.from(FOODEAI_CLOUD_TABLE)
+    .select("data").eq("user_id",foodaiActiveUserId).maybeSingle();
+  if(error){console.error("FoodAI cloud refresh failed:",error);return;}
+  if(data?.data){
+    foodaiApplyCloudSnapshot(data.data);
+    refreshFoodAIViews();
+  }
+}
+window.addEventListener("focus",()=>refreshFoodAICloudData());
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible") refreshFoodAICloudData();
+});
+
 /* Scope existing FoodAI browser data to the signed-in account.
    Supabase's own auth storage key is deliberately left untouched. */
 (function scopeFoodAIStorage(){
@@ -7978,8 +8105,14 @@ let foodaiActiveUserId = null;
     return k;
   };
   Storage.prototype.getItem = function(key){ return originalGet.call(this, scopedKey(key)); };
-  Storage.prototype.setItem = function(key,value){ return originalSet.call(this, scopedKey(key),value); };
-  Storage.prototype.removeItem = function(key){ return originalRemove.call(this, scopedKey(key)); };
+  Storage.prototype.setItem = function(key,value){
+    originalSet.call(this, scopedKey(key),value);
+    if(String(key).startsWith("foodai_") && String(key)!==STORAGE.language) scheduleFoodAICloudSync();
+  };
+  Storage.prototype.removeItem = function(key){
+    originalRemove.call(this, scopedKey(key));
+    if(String(key).startsWith("foodai_") && String(key)!==STORAGE.language) scheduleFoodAICloudSync();
+  };
 })();
 
 function applyPublicLanguage(){
@@ -8088,22 +8221,17 @@ async function activateFoodAIUser(session){
   document.getElementById("foodaiAuthPanel").style.display="none";
   document.getElementById("appShell").style.display="block";
   document.getElementById("authUserEmail").textContent=user.email||"";
+  await loadFoodAICloudData();
   applyPublicLanguage();
   currentLanguage=localStorage.getItem(STORAGE.language)||"en";
   applyLanguage();
-  loadProfile();
-  updateBMI();
-  updateDashboard();
-  renderHistory();
-  renderPersonalizedNutrition();
-  restoreSavedProfileAnalysis();
-  selectedMealRecipes=loadMealPlan();
-  renderMealRecipes();
-  renderShoppingList();
+  refreshFoodAIViews();
 }
 async function foodaiLogout(){
   const {error}=await foodaiSupabase.auth.signOut();
   if(error){showToast(error.message);return;}
+  foodaiCloudSyncReady=false;
+  clearTimeout(foodaiCloudSyncTimer);
   foodaiActiveUserId=null;
   foodaiInitializedUser=null;
   document.getElementById("appShell").style.display="none";
