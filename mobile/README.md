@@ -28,7 +28,7 @@ Set the Supabase URL and publishable key in `.env`. Use the same Supabase projec
 - Daily water tracking
 - AI food photo scanner using the existing Vercel `/api/analyze` endpoint
 - Nutrition-label photo reader using `/api/analyze-label`
-- Barcode product lookup and searchable Open Food Facts database
+- Live camera barcode scanning, manual barcode lookup and searchable Open Food Facts database
 - Editable nutrition estimates and meal logging
 - Personal profile with BMI, BMR, estimated daily energy needs, calorie/protein/hydration targets
 - AI profile insights using `/api/analyze-profile`
