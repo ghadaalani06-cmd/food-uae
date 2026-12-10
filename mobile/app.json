@@ -26,6 +26,12 @@
           "photosPermission": "FoodAI needs photo access to analyse your meals.",
           "cameraPermission": "FoodAI needs camera access to scan your food."
         }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "FoodAI uses the camera to scan food and product barcodes."
+        }
       ]
     ]
   }
